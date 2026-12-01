@@ -324,8 +324,8 @@ case '/[city]/wedding-decoration/product/[productName]': {
         break;
 
       case '/[city]':
-        eventName = 'decoration_citypage_whatsapp_click';
-        productNameEvent = 'decoration_citypage_whatsapp_click';
+        eventName = 'main_landing_city_whatsapp_click';
+        productNameEvent = 'main_landing_city_whatsapp_click';
         message = addCityToMessage(cityPageMessage, formattedCity);
         break;
 
