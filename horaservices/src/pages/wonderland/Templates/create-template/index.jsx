@@ -26,9 +26,7 @@ const TEMPLATE_ASSETS_BASE = TEMPLATE_ASSESTS_URL_BASE;
 // ─── Image cache ───────────────────────────────────────────────────────────────
 const imageCache = new Map();
 
-// ─── FIX: Preload image immediately using just templateId (before API response)
-// bgImageName pattern: templateId + some extension — we try to resolve from cache first
-// OR we build the URL as soon as API gives bgImageName
+// Preload the background image so repeat visits are instant
 const prefetchBgImage = (bgImageName, cacheKey) => {
   if (!bgImageName) return;
   if (imageCache.has(cacheKey)) return;
@@ -44,6 +42,30 @@ const toText = (val) => (val ?? "").toString();
 const escapeRegex = (value) =>
   toText(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+
+const replaceFirstInText = (html, value, replacement) => {
+  if (!value) return html;
+  const parts = html.split(/(<[^>]*>)/);
+  let inStyle = false;
+  let done = false;
+
+  return parts
+    .map((part) => {
+      if (done) return part;
+      if (part.startsWith("<")) {
+        if (/^<style[\s>]/i.test(part)) inStyle = true;
+        else if (/^<\/style/i.test(part)) inStyle = false;
+        return part;
+      }
+      if (inStyle) return part;
+      const index = part.indexOf(value);
+      if (index === -1) return part;
+      done = true;
+      return part.slice(0, index) + replacement + part.slice(index + value.length);
+    })
+    .join("");
+};
+
 const wrapEditable = (html = "", formData = {}) => {
   let rendered = html.replace(
     /<span class="editable"[^>]*>([\s\S]*?)<\/span>/g,
@@ -53,8 +75,9 @@ const wrapEditable = (html = "", formData = {}) => {
   ["name", "eventType", "name2"].forEach((field) => {
     const value = toText(formData[field]);
     if (!value) return;
-    rendered = rendered.replace(
-      new RegExp(escapeRegex(value)),
+    rendered = replaceFirstInText(
+      rendered,
+      value,
       `<span class="editable" data-field="${field}">${value}</span>`,
     );
   });
@@ -107,8 +130,9 @@ const renderTemplate = (templateHtml = "", rawData = {}, formData) => {
     (field) => {
       const value = toText(rawData[field]);
       if (!value) return;
-      rendered = rendered.replace(
-        new RegExp(escapeRegex(value)),
+      rendered = replaceFirstInText(
+        rendered,
+        value,
         `<span class="editable" data-field="${field}">${value}</span>`,
       );
     },
@@ -128,6 +152,81 @@ const setCaretAtEnd = (node) => {
   selection.addRange(range);
 };
 
+const saveCaretPosition = (el) => {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return 0;
+  const range = selection.getRangeAt(0);
+  return range.startOffset;
+};
+
+const restoreCaretPosition = (el, offset) => {
+  try {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    let node = el;
+    if (el.childNodes.length > 0) {
+      node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE) || el;
+    }
+    const textLength = node.textContent?.length ?? 0;
+    const safeOffset = Math.min(offset, textLength);
+    range.setStart(node, safeOffset);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  } catch (err) {
+    console.warn("restoreCaretPosition failed on device:", err);
+  }
+};
+
+const bakeObjectFit = async (container) => {
+  const restores = [];
+  const images = [...container.querySelectorAll("img.template-image")];
+
+  for (const img of images) {
+    try {
+      const nw = img.naturalWidth;
+      const nh = img.naturalHeight;
+      const bw = img.clientWidth;
+      const bh = img.clientHeight;
+      if (!nw || !nh || !bw || !bh) continue;
+
+      const ratio = Math.max(bw / nw, bh / nh);
+      const sw = bw / ratio;
+      const sh = bh / ratio;
+      const sx = (nw - sw) / 2;
+      const sy = (nh - sh) / 2;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bw * 2);
+      canvas.height = Math.round(bh * 2);
+      canvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      const croppedUrl = canvas.toDataURL("image/png");
+
+      const prevSrc = img.getAttribute("src");
+      const prevFit = img.style.objectFit;
+      img.src = croppedUrl;
+      img.style.objectFit = "fill";
+      await img.decode?.().catch(() => {});
+
+      restores.push(() => {
+        img.setAttribute("src", prevSrc);
+        img.style.objectFit = prevFit;
+      });
+    } catch (err) {
+      // cross-origin image without CORS: leave it as is
+      console.warn("bakeObjectFit skipped:", err);
+    }
+  }
+
+  return () => restores.forEach((restore) => restore());
+};
+
+const PLACEHOLDERS = {
+  name: "Name Here",
+  address: "Address Here",
+  name2: "Name 2",
+};
+
 /* ---------- component ---------- */
 const DynamicTemplateRenderer = () => {
   const router = useRouter();
@@ -139,21 +238,22 @@ const DynamicTemplateRenderer = () => {
 
   const templateId = searchParams.get("templateId") || "";
   const eventId = searchParams.get("id");
-  const frompanel = searchParams.get("frompanel")
+  const frompanel = searchParams.get("frompanel");
 
-  // const loadUserId = () =>
-  //   typeof window !== "undefined" ?  safeGetItem("userID") : null;
   const loadToken = () =>
     typeof window !== "undefined" ? safeGetItem("token") : null;
 
-  // const userId = loadUserId();
   const token = loadToken();
 
   const [templateLoading, setTemplateLoading] = useState(true);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageSrc, setImageSrc] = useState(null);
   const [imgBlurred, setImgBlurred] = useState(true);
-  const [hostId, setHostId] = useState('')
+  const [hostId, setHostId] = useState("");
+
+  // Scale between the template's original width and the width actually shown on screen.
+  // Also exposed to the template CSS as --s (builder uses var(--s) for left/padding/gap/stroke).
+  const [sizeScale, setSizeScale] = useState(1);
 
   const loading = templateLoading || !imageLoaded;
 
@@ -296,7 +396,7 @@ const DynamicTemplateRenderer = () => {
         return;
       }
       try {
-        // ✅ FIX: Set imageSrc IMMEDIATELY from cache if available (before API call)
+        // Use cached background immediately (before API call)
         const cachedSrc = imageCache.get(`bg_${templateId}`);
         if (cachedSrc) {
           setImageSrc(cachedSrc);
@@ -328,10 +428,10 @@ const DynamicTemplateRenderer = () => {
 
         const bgImageName = template.configs?.bgImageName || "";
 
-        // ✅ FIX: Inject preload link immediately
+        // Inject preload link immediately
         if (bgImageName && typeof document !== "undefined") {
           const existingPreload = document.head.querySelector(
-            `link[rel="preload"][href*="${bgImageName}"]`
+            `link[rel="preload"][href*="${bgImageName}"]`,
           );
           if (!existingPreload) {
             const preloadLink = document.createElement("link");
@@ -343,13 +443,11 @@ const DynamicTemplateRenderer = () => {
           }
         }
 
-        // ✅ FIX: Set imageSrc immediately (only if not already set from cache)
         const src = `${TEMPLATE_ASSETS_BASE}/${bgImageName}`;
         if (!cachedSrc) {
           setImageSrc(src);
         }
 
-        // Prefetch into module cache for repeat visits
         prefetchBgImage(bgImageName, `bg_${templateId}`);
 
         setTemplateMeta({
@@ -401,7 +499,7 @@ const DynamicTemplateRenderer = () => {
         );
         const { data } = await res.json();
         if (!active || res.status !== 200 || !data) return;
-        setHostId(data?.userId)
+        setHostId(data?.userId);
 
         const formattedDate = data.eventDate
           ? new Date(data.eventDate).toISOString().split("T")[0]
@@ -412,14 +510,8 @@ const DynamicTemplateRenderer = () => {
 
         setFormData((prev) => ({
           ...prev,
-          name: applyCase(
-            data.names?.one || "",
-            templateMeta?.nameCase,
-          ),
-          name2: applyCase(
-            data.names?.two || "",
-            templateMeta?.name2Case,
-          ),
+          name: applyCase(data.names?.one || "", templateMeta?.nameCase),
+          name2: applyCase(data.names?.two || "", templateMeta?.name2Case),
           eventType: applyCase(
             data.eventType || "",
             templateMeta?.eventTypeCase,
@@ -449,8 +541,13 @@ const DynamicTemplateRenderer = () => {
     return () => {
       active = false;
     };
-  }, [eventId, token, templateMeta?.nameCase, templateMeta?.name2Case, templateMeta?.addressCase]);
-  // ✅ FIX: Added templateMeta dependencies so applyCase runs with correct case config
+  }, [
+    eventId,
+    token,
+    templateMeta?.nameCase,
+    templateMeta?.name2Case,
+    templateMeta?.addressCase,
+  ]);
 
   /* --- render HTML --- */
   useEffect(() => {
@@ -469,17 +566,27 @@ const DynamicTemplateRenderer = () => {
     );
   }, [templateMeta?.jsCode, templatePayload, scaledData, formData]);
 
+  /*
+    Scale = (width actually shown on screen) / (template's original width).
+    We read the real container width, NOT min(window.innerWidth, 480), because
+    the wrapper has padding, so the image is narrower than 480px.
+    Same formula as the builder preview, so both look identical.
+  */
   const handleImageLoad = useCallback(() => {
     if (!imgRef.current || !templateMeta?.templateInfo) return;
     const info = templateMeta.templateInfo;
     if (!info.templateWidth || !info.templateHeight) return;
 
-    const effectiveWidth = Math.min(window.innerWidth, 480);
+    const effectiveWidth =
+      templateRef.current?.clientWidth ||
+      imgRef.current?.clientWidth ||
+      Math.min(window.innerWidth, 480);
     const scale = effectiveWidth / info.templateWidth;
+
+    setSizeScale(scale);
 
     setScaledData({
       imgHeight: scale * info.templateHeight,
-      // ✅ FIX: removed duplicate nameFontSize key (was declared twice)
       nameFontSize: scale * info.templateNameSize,
       nameLineHeight:
         scale * info.templateNameSize + info.templateNamelineHeight,
@@ -497,20 +604,23 @@ const DynamicTemplateRenderer = () => {
       imgCircleWidth: scale * info.templateCircleWidth,
       dayFontSize: scale * info.templatedayfontSize,
       dayPosition: scale * info.templatedayposition,
-      // ✅ nameFontSize only once (above), name2 separately
       name2FontSize: scale * (info.templateName2Size || info.templateNameSize),
-      name2Position: scale * (info.templateName2Position || info.templateNamePosition),
+      name2Position:
+        scale * (info.templateName2Position || info.templateNamePosition),
     });
 
     setImgBlurred(false);
     setImageLoaded(true);
   }, [templateMeta?.templateInfo]);
 
-  const PLACEHOLDERS = {
-    name: "Name Here",
-    address: "Address Here",
-    name2: "Name 2",
-  };
+  // Recalculate when the screen is resized / rotated
+  useEffect(() => {
+    const node = templateRef.current;
+    if (!node || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => handleImageLoad());
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [handleImageLoad]);
 
   const handleEditableClick = useCallback(
     (field, node) => {
@@ -536,8 +646,15 @@ const DynamicTemplateRenderer = () => {
           ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey;
         if (printable && node.innerText.length >= charLimit) {
           const allowed = [
-            "Backspace", "Delete", "ArrowLeft", "ArrowRight",
-            "ArrowUp", "ArrowDown", "Home", "End", "Tab",
+            "Backspace",
+            "Delete",
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End",
+            "Tab",
           ];
           if (!allowed.includes(ev.key)) {
             ev.preventDefault();
@@ -625,12 +742,12 @@ const DynamicTemplateRenderer = () => {
       node.addEventListener("paste", onPaste);
       node.addEventListener("blur", onBlur);
     },
-    [formData, templateMeta?.charLimits, templateMeta?.name2Case],
+    [formData, templateMeta],
   );
 
   useEffect(() => {
     const container = templateRef.current;
-    if (!container) return;
+    if (!container) return undefined;
 
     const handleClick = (e) => {
       const editable = e.target.closest?.(".editable");
@@ -662,9 +779,15 @@ const DynamicTemplateRenderer = () => {
 
     setSaving(true);
 
-    const blob = await captureElementAsImage(templateRef.current, [
-      ".hide-in-download",
-    ]);
+    const restorePhotos = await bakeObjectFit(templateRef.current);
+    let blob;
+    try {
+      blob = await captureElementAsImage(templateRef.current, [
+        ".hide-in-download",
+      ]);
+    } finally {
+      restorePhotos();
+    }
 
     if (!blob) {
       setSaving(false);
@@ -681,10 +804,11 @@ const DynamicTemplateRenderer = () => {
     reader.onloadend = async () => {
       try {
         await saveTemplate(`template_${eventId}`, reader.result);
-        if(frompanel == 'true'){
+        if (frompanel === "true") {
           router.replace(`/wonderland/invite?eventid=${eventId}&frompanel=true`);
+        } else {
+          router.replace(`/wonderland/invite?eventid=${eventId}`);
         }
-        router.replace(`/wonderland/invite?eventid=${eventId}`);
       } catch (err) {
         console.error("Failed to save template in IndexedDB:", err);
       }
@@ -713,7 +837,10 @@ const DynamicTemplateRenderer = () => {
 
   const handleSave = async () => {
     if (!hostId) {
-      setErrorModal({ open: true, message: "User not logged in or UserId missing." });
+      setErrorModal({
+        open: true,
+        message: "User not logged in or UserId missing.",
+      });
       return;
     }
     const errors = [];
@@ -728,7 +855,10 @@ const DynamicTemplateRenderer = () => {
       renderedHTML.includes("Type your address");
 
     if (addressExistsInTemplate) {
-      if (!formData.address?.trim() || formData.address === "Type your address") {
+      if (
+        !formData.address?.trim() ||
+        formData.address === "Type your address"
+      ) {
         errors.push("Address is required");
       }
     }
@@ -760,7 +890,7 @@ const DynamicTemplateRenderer = () => {
             Authorization: token || "",
           },
           body: JSON.stringify({
-            userId : hostId,
+            userId: hostId,
             eventType: formData.eventType,
             names: {
               one: formData.name,
@@ -780,38 +910,15 @@ const DynamicTemplateRenderer = () => {
 
       await handleDownload();
     } catch (err) {
-      setErrorModal({ open: true, message: err.message || "Something went wrong" });
+      setErrorModal({
+        open: true,
+        message: err.message || "Something went wrong",
+      });
       setSaving(false);
       setIsSaved(false);
       document.body.classList.remove("saved-mode");
     } finally {
       document.body.classList.remove("saved-mode");
-    }
-  };
-
-  const saveCaretPosition = (el) => {
-    const selection = window.getSelection();
-    if (!selection || !selection.rangeCount) return 0;
-    const range = selection.getRangeAt(0);
-    return range.startOffset;
-  };
-
-  const restoreCaretPosition = (el, offset) => {
-    try {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      let node = el;
-      if (el.childNodes.length > 0) {
-        node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE) || el;
-      }
-      const textLength = node.textContent?.length ?? 0;
-      const safeOffset = Math.min(offset, textLength);
-      range.setStart(node, safeOffset);
-      range.collapse(true);
-      selection.removeAllRanges();
-      selection.addRange(range);
-    } catch (err) {
-      console.warn("restoreCaretPosition failed on device:", err);
     }
   };
 
@@ -834,9 +941,11 @@ const DynamicTemplateRenderer = () => {
       const imageUrl = URL.createObjectURL(response.data);
       setUploadedImage(imageUrl);
       setOriginalImage(imageUrl);
-    } catch (error) {
-      console.error("Background removal error:", error);
-      alert("Error connecting to server. Make sure your Python backend is running on port 8000.");
+    } catch (err) {
+      console.error("Background removal error:", err);
+      alert(
+        "Error connecting to server. Make sure your Python backend is running on port 8000.",
+      );
     }
   };
 
@@ -868,6 +977,7 @@ const DynamicTemplateRenderer = () => {
           ref={templateRef}
           className="template-container"
           style={{
+            "--s": sizeScale,
             position: "relative",
             opacity: loading ? 0 : 1,
             pointerEvents: loading ? "none" : "auto",
