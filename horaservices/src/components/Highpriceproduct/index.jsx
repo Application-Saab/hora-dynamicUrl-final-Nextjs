@@ -7,7 +7,11 @@ import "./highpriceproduct.css";
 import CustomizationModal from "../CustomizationModal";
 import ArrowIcon from "../../assets/decor_grid_arrow_icon.svg";
 import { videoPlaybackManager } from "@/utils/videoPlaybackManager";
-import { isVideoEntry, PRIORITY_DESIGN_TYPES, resolveMediaUrl } from "@/utils/DecorationGridHelpers";
+import {
+  isVideoEntry,
+  PRIORITY_DESIGN_TYPES,
+  resolveMediaUrl,
+} from "@/utils/DecorationGridHelpers";
 
 const HighPriceProduct = ({ data, onCardClick, getHref, catValue }) => {
   const [selectedItem, setSelectedItem] = useState(null);
@@ -255,14 +259,16 @@ const HighPriceProduct = ({ data, onCardClick, getHref, catValue }) => {
               <p className="highproductName highVideoTitle">{displayName}</p>
 
               <div className="highpriceRow highVideoPriceRow">
-                <p className="highdiscountedPrice highVideoFinalPrice">
-                  ₹{highest.price}
-                </p>
-                {highest.discountedPrice && (
-                  <p className="highoriginalPrice highVideoOldPrice">
-                    ₹{Math.floor(highest.discountedPrice)}
-                  </p>
-                )}
+                <div>
+                  <span className="highdiscountedPrice highVideoFinalPrice">
+                    ₹{highest.price}
+                  </span>
+                  {highest.discountedPrice && (
+                    <span className="highoriginalPrice highVideoOldPrice">
+                      ₹{Math.floor(highest.discountedPrice)}
+                    </span>
+                  )}
+                </div>
                 {highest.discountDifference > 0 && (
                   <div className="highdiscountBadge">
                     <p>₹{highest.discountDifference?.toFixed(0)} off</p>
@@ -375,10 +381,18 @@ const HighPriceProduct = ({ data, onCardClick, getHref, catValue }) => {
               )}
             </div>
 
-            <div className="highviewMoreRow">
-              <p className="highviewMore">View More</p>
-              <div className="highviewMoreArrow">
-                <Image src={ArrowIcon} alt="View More" className="view-img" />
+            <div
+              style={{
+                width: "100%",
+                display: "flex",
+                justifyContent: "center",
+              }}
+            >
+              <div className="highviewMoreRow">
+                <p className="highviewMore">View More</p>
+                <div className="highviewMoreArrow">
+                  <Image src={ArrowIcon} alt="View More" className="view-img" />
+                </div>
               </div>
             </div>
           </div>

@@ -1,42 +1,3 @@
-export const birthdayData = [
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1711523339422.png',
-    title: 'Purple Pastel Ring',
-    price: '₹3699',
-    rating: 4.8,
-    slug:'purple-pastel-ring',
-   
-  },
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1711607894360.png',
-    title: 'Lovely Birthday Decoration',
-    price: '₹1871',
-    rating: null,
-    slug:'lovely-birthday-decoration',
-    },
-
-
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1718187454994.png',
-    title: 'Flamingo Theme Light Decor',
-    price: '₹8214',
-    rating: 4.7,
-    slug:'flamingo-theme-light-decor',
- },
-  {
-    Image: "https://horaservices.com/api/uploads/compressed_webp/1st Birthday Decoration-1747226092055.webp",
-    title: '1st Birthday Decoration',
-    price: '₹5813',
-    rating: null,
-    slug:'1st-birthday-decoration',
- },
-
-
-
-];
-
 export const firstNightData = [
   {
     Image: 'https://horaservices.com/api/uploads/attachment-1712942470417.png',
@@ -115,103 +76,6 @@ export const haldiAndMehndiData = [
     rating: 4.3,
     link: "/balloon-decoration/product/haldi-decoration-stage",
   },
-];
-
-export const AnniversaryData = [
-  {
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1725952817496.png',
-  title: 'Silver n White Elegance Circle Decor',
-  price: '₹5289',
-  rating: 4.8,
-  slug:'silver-n-white-elegance-circle-decor',
-  // link: '/balloon-decoration/product/silver-n-white-elegance-circle-decor',
-},
-{
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713183105255.png',
-  title: 'Blue & White Room Decor',
-  price: '₹1404',
-  rating: 4.7,
-  slug:'blue-&-white-room-decor',
-  // link: '/balloon-decoration/product/blue-&-white-room-decor',
-},
-{
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713184150845.png',
-  title: 'Canopy Decoration For Anniversary',
-  price: '₹4680',
-  rating: null,
-  slug:'canopy-decoration-for-anniversary',
-  // link: '/balloon-decoration/product/canopy-decoration-for-anniversary',
-},
-
-{
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1706470349030.png',
-  title: 'Hearty Balloon Wall',
-  price: '₹2457',
-  rating: null,
-  slug:'hearty-balloon-wall',
-  // link: '/balloon-decoration/product/hearty-balloon-wall',
-},
-
-
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1706461267921.png',
-    title: 'Lavender Rose Extravaganza Anniversary Decor',
-    price: '₹3509',
-    rating: 4.6,
-    slug:'lavender-rose-extravaganza-anniversary-decor',
-    // link: "/balloon-decoration/product/Lavender-Rose-Extravaganza-Anniversary-Decor",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1706460114319.png',
-    title: 'White & Gold Enchantment Anniversary Decoration',
-    price: '₹2924',
-    rating: 4.2,
-    slug:'white-&-gold-enchantment-anniversary-decoration',
-    // link: "/balloon-decoration/product/White-&-Gold-Enchantment-Anniversary-Decoration",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713965416898.png',
-    title: 'Anniversary Decoration With Ring Shape',
-    price: '₹4972',
-    rating: 4.5,
-    slug:'anniversary-decoration-with-ring-shape',
-    // link: "/balloon-decoration/product/Anniversary-Decoration-With-Ring-Shape",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1725953653670.png',
-    title: 'Rose and Gold Heaven Balloon Decor',
-    price: '₹9770',
-    rating: 4.5,
-    slug:'rose-and-gold-heaven-balloon-decor',
-    // link: "/balloon-decoration/product/Rose-and-Gold-Heaven-Balloon-Decor",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713189291302.png',
-    title: 'Bed Decoration For First Night',
-    price: '₹3323',
-    rating: 4.0,
-    slug:'bed-decoration-for-first-night',
-    // link: "/balloon-decoration/product/Bed-Decoration-For-First-Night",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1718046543520.png',
-    title: 'Floral Anniversary Decor',
-    price: '₹5148',
-    rating: 4.5,
-    slug:'floral-anniversary-decor',
-    // link: "/balloon-decoration/product/Floral-Anniversary-Decor",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1725951536862.png',
-    title: 'Golden n White Petals Balloon decor',
-    price: '₹3358',
-    rating: 4.8,
-    slug:'golden-n-white-petals-balloon-decor',
-    // link: "/balloon-decoration/product/Golden-n-White-Petals-Balloon-decor",
-  },
-
-
 ];
 
 export const bacheloretteData = [
@@ -299,53 +163,6 @@ export const KidsBirthdayData = [
   },
 ];
 
-export const BabyShowerData = [
-  {
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713379644112.png',
-  title: 'White Theme Oh Baby Decoration',
-  price: '₹6435',
-  rating: 4.2,
-  slug:'white-theme-oh-baby-decoration',
-  // link: '/balloon-decoration/product/white-theme-oh-baby-decoration',
-},
-
- {
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1712999690964.png',
-  title: 'Baby Shower Theme Girl & Boy',
-  price: '₹2457',
-  rating: 4.5,
-  slug:'baby-shower-theme-girl-&-boy',
-  // link: '/balloon-decoration/product/baby-shower-theme-girl-&-boy',
-},
-
-
- {
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1706462018502.png',
-  title: 'Half and Half Baby Shower Decoration',
-  price: '₹2316',
-  rating: 4.2,
-  slug:'half-and-half-baby-shower-decoration',
-  // link: '/balloon-decoration/product/half-and-half-baby-shower-decoration',
-},
-
- {
-  Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1715096721974.png',
-  title: 'Arch Baby Shower Decoration',
-  price: '₹2925',
-  rating: 4.8,
-  slug:'arch-baby-shower-decoration',
-},
-
-  // {
-  //   Image: 'https://horaservices.com/api/uploads/attachment-1726062561916.png',
-  //   title: 'Teddys wonderLand pink deocr',
-  //   price: '₹6329',
-  //   rating: 4.5,
-  //   link:"/balloon-decoration/product/Teddy%27s-Wonderland-Pink-Decor",
-  // },
-
-];
-
 export const WelcomebabyData = [
   {
     Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713382130916.png',
@@ -392,61 +209,6 @@ export const WelcomebabyData = [
   },
 ];
 
-export const PremiumData = [
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1711768797751.png',
-    title: 'Pretty Ur Party Boss Baby Theme',
-    price: '₹11256',
-    rating: null,
-    slug:'pretty-ur-party-boss-baby-theme',
-    // link: '/balloon-decoration/product/pretty-ur-party-boss-baby-theme',
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1711711395150.png',
-    title: 'Silver & White Theme Birthday Decor',
-    price: '₹7428',
-    rating: null,
-    slug:'silver-&-white-theme-birthday-decor',
-    // link: '/balloon-decoration/product/silver-&-white-theme-birthday-decor',
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1713005111181.png',
-    title: 'Birthday Decor With Cocomelon Setup',
-    price: '₹10261',
-    rating: 4.4,
-    slug:'birthday-decor-with-cocomelon-setup',
-    // link: "/balloon-decoration/product/birthday-decor-with-cocomelon-setup",
-  },
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1712938054361.png',
-    title: 'Boy & Girl Baby Shower Theme',
-    price: '₹8950',
-    rating: 4.6,
-    slug:'boy-&-girl-baby-shower-theme',
-    // link: "/balloon-decoration/product/boy-&-girl-baby-shower-theme",
-  },
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1706463835447.png',
-    title: 'Multi Balloon Round Ring',
-    price: '₹5464',
-    rating: 4.7,
-    slug:'multi-balloon-round-ring',
-    // link: "/balloon-decoration/product/multi-balloon-round-ring",
-  },
-
-  {
-    Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1711528712533.png',
-    title: 'Unicorn Theme Birthday Surprise',
-    price: '₹8657',
-    rating: 4.6,
-    slug:'Unicorn-Theme-Birthday-Surprise',
-    // link: "/balloon-decoration/product/Unicorn-Theme-Birthday-Surprise",
-  },
-
-];
-
 export const BallonBData = [
   {
     Image: 'https://horaservices.com/api/uploads/compressed_images/attachment-1705949316251.png',
@@ -486,3 +248,298 @@ export const BallonBData = [
   },
 
 ];
+
+export const PremiumData = [
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1711768797751.png",
+    title: "Pretty Ur Party Boss Baby Theme",
+    price: "₹11256",
+    rating: null,
+    slug: "pretty-ur-party-boss-baby-theme",
+    featured_images: [
+      { fileName: "attachment-1711768797751.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1711711395150.png",
+    title: "Silver & White Theme Birthday Decor",
+    price: "₹7428",
+    rating: null,
+    slug: "silver-&-white-theme-birthday-decor",
+    featured_images: [
+      { fileName: "attachment-1711711395150.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713005111181.png",
+    title: "Birthday Decor With Cocomelon Setup",
+    price: "₹10261",
+    rating: 4.4,
+    slug: "birthday-decor-with-cocomelon-setup",
+    featured_images: [
+      { fileName: "attachment-1713005111181.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1712938054361.png",
+    title: "Boy & Girl Baby Shower Theme",
+    price: "₹8950",
+    rating: 4.6,
+    slug: "boy-&-girl-baby-shower-theme",
+    featured_images: [
+      { fileName: "attachment-1712938054361.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1706463835447.png",
+    title: "Multi Balloon Round Ring",
+    price: "₹5464",
+    rating: 4.7,
+    slug: "multi-balloon-round-ring",
+    featured_images: [
+      { fileName: "attachment-1706463835447.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1711528712533.png",
+    title: "Unicorn Theme Birthday Surprise",
+    price: "₹8657",
+    rating: 4.6,
+    slug: "Unicorn-Theme-Birthday-Surprise",
+    featured_images: [
+      { fileName: "attachment-1711528712533.png", mediaType: "image" },
+    ],
+  },
+];
+
+export const BabyShowerData = [
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713379644112.png",
+    title: "White Theme Oh Baby Decoration",
+    price: "₹6435",
+    rating: 4.2,
+    slug: "white-theme-oh-baby-decoration",
+    featured_images: [
+      { fileName: "attachment-1713379644112.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1712999690964.png",
+    title: "Baby Shower Theme Girl & Boy",
+    price: "₹2457",
+    rating: 4.5,
+    slug: "baby-shower-theme-girl-&-boy",
+    featured_images: [
+      { fileName: "attachment-1712999690964.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1706462018502.png",
+    title: "Half and Half Baby Shower Decoration",
+    price: "₹2316",
+    rating: 4.2,
+    slug: "half-and-half-baby-shower-decoration",
+    featured_images: [
+      { fileName: "attachment-1706462018502.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1715096721974.png",
+    title: "Arch Baby Shower Decoration",
+    price: "₹2925",
+    rating: 4.8,
+    slug: "arch-baby-shower-decoration",
+    featured_images: [
+      { fileName: "attachment-1715096721974.png", mediaType: "image" },
+    ],
+  },
+];
+
+export const AnniversaryData = [
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1725952817496.png",
+    title: "Silver n White Elegance Circle Decor",
+    price: "₹5289",
+    rating: 4.8,
+    slug: "silver-n-white-elegance-circle-decor",
+    featured_images: [
+      { fileName: "attachment-1725952817496.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713183105255.png",
+    title: "Blue & White Room Decor",
+    price: "₹1404",
+    rating: 4.7,
+    slug: "blue-&-white-room-decor",
+    featured_images: [
+      { fileName: "attachment-1713183105255.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713184150845.png",
+    title: "Canopy Decoration For Anniversary",
+    price: "₹4680",
+    rating: null,
+    slug: "canopy-decoration-for-anniversary",
+    featured_images: [
+      { fileName: "attachment-1713184150845.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1706470349030.png",
+    title: "Hearty Balloon Wall",
+    price: "₹2457",
+    rating: null,
+    slug: "hearty-balloon-wall",
+    featured_images: [
+      { fileName: "attachment-1706470349030.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1706461267921.png",
+    title: "Lavender Rose Extravaganza Anniversary Decor",
+    price: "₹3509",
+    rating: 4.6,
+    slug: "lavender-rose-extravaganza-anniversary-decor",
+    featured_images: [
+      { fileName: "attachment-1706461267921.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1706460114319.png",
+    title: "White & Gold Enchantment Anniversary Decoration",
+    price: "₹2924",
+    rating: 4.2,
+    slug: "white-&-gold-enchantment-anniversary-decoration",
+    featured_images: [
+      { fileName: "attachment-1706460114319.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713965416898.png",
+    title: "Anniversary Decoration With Ring Shape",
+    price: "₹4972",
+    rating: 4.5,
+    slug: "anniversary-decoration-with-ring-shape",
+    featured_images: [
+      { fileName: "attachment-1713965416898.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1725953653670.png",
+    title: "Rose and Gold Heaven Balloon Decor",
+    price: "₹9770",
+    rating: 4.5,
+    slug: "rose-and-gold-heaven-balloon-decor",
+    featured_images: [
+      { fileName: "attachment-1725953653670.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1713189291302.png",
+    title: "Bed Decoration For First Night",
+    price: "₹3323",
+    rating: 4.0,
+    slug: "bed-decoration-for-first-night",
+    featured_images: [
+      { fileName: "attachment-1713189291302.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1718046543520.png",
+    title: "Floral Anniversary Decor",
+    price: "₹5148",
+    rating: 4.5,
+    slug: "floral-anniversary-decor",
+    featured_images: [
+      { fileName: "attachment-1718046543520.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1725951536862.png",
+    title: "Golden n White Petals Balloon decor",
+    price: "₹3358",
+    rating: 4.8,
+    slug: "golden-n-white-petals-balloon-decor",
+    featured_images: [
+      { fileName: "attachment-1725951536862.png", mediaType: "image" },
+    ],
+  },
+];
+
+export const birthdayData = [
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1711523339422.png",
+    title: "Purple Pastel Ring",
+    price: "₹3699",
+    rating: 4.8,
+    slug: "purple-pastel-ring",
+    featured_images: [
+      { fileName: "attachment-1711523339422.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1711607894360.png",
+    title: "Lovely Birthday Decoration",
+    price: "₹1871",
+    rating: null,
+    slug: "lovely-birthday-decoration",
+    featured_images: [
+      { fileName: "attachment-1711607894360.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_images/attachment-1718187454994.png",
+    title: "Flamingo Theme Light Decor",
+    price: "₹8214",
+    rating: 4.7,
+    slug: "flamingo-theme-light-decor",
+    featured_images: [
+      { fileName: "attachment-1718187454994.png", mediaType: "image" },
+    ],
+  },
+  {
+    Image:
+      "https://horaservices.com/api/uploads/compressed_webp/1st Birthday Decoration-1747226092055.webp",
+    title: "1st Birthday Decoration",
+    price: "₹5813",
+    rating: null,
+    slug: "1st-birthday-decoration",
+    featured_images: [
+      {
+        fileName: "1st Birthday Decoration-1747226092055.webp",
+        mediaType: "image",
+      },
+    ],
+  },
+];
+
+// BabyShowerData
+// PremiumData
+// AnniversaryData
+// birthdayData

@@ -764,3 +764,108 @@ border:1px solid #7e7c7c ;
   letter-spacing: 0;         /* no extra spacing */
   color: rgb(157, 74, 147);  /* purple */
 }
+
+
+/* ================= DECORATION CHECKOUT MULTI-MEDIA & VIDEO BOX ================= */
+.decor-checkout-media-box {
+  position: relative;
+  width: 170px;
+  height: 200px;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.18) 0px 1px 2px;
+  overflow: hidden;
+  background-color: #f7f3f7;
+}
+
+.decor-checkout-media-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.decor-checkout-media-track::-webkit-scrollbar {
+  display: none;
+}
+
+.decor-checkout-media-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.decor-checkout-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.decor-checkout-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.decor-checkout-video-mirror {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(16px) brightness(0.75) saturate(1.2);
+  transform: scale(1.1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decor-checkout-video-contain {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  display: block;
+}
+
+.decor-checkout-media-dots {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 4;
+  padding: 2px 5px;
+}
+
+.decor-checkout-media-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.decor-checkout-media-dot.active {
+  width: 14px;
+  height: 5px;
+  border-radius: 10px;
+  background: #97538c;
+}
