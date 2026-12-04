@@ -12,7 +12,7 @@ const TopBanner = ({ image, alt = "Banner", fromVenue = false }) => {
         height={400}
         className="bannerImg"
         priority
-        style={{borderRadius: fromVenue ? "8px" : "0px"}}
+        style={{borderRadius: fromVenue ? "7px" : "0px"}}
       />
     </div>
   );

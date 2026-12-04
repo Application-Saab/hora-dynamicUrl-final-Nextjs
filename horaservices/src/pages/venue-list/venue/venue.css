@@ -367,6 +367,8 @@
 .venue-container {
   max-width: 480px;
   margin: auto;
+  padding-inline: clamp(5.7px, 1.781vw, 8.55px);
+  padding-top: clamp(5.7px, 1.781vw, 8.55px);
 }
 .enquire-card {
   border-radius: clamp(7.86px, 2.5vw, 9.82px);

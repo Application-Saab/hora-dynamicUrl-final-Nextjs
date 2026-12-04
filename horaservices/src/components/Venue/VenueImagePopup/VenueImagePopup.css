@@ -41,8 +41,9 @@
   gap: 5px;
   padding: 2.14px 10px 2.14px 2.14px;
   border-radius: 33px;
-  border: 1.07px solid #35343D;
-  background: #111013;
+  /* border: 1.07px solid #35343D; */
+  border: none;
+  background: transparent;
   cursor: pointer;
 }
 .venue-img-pop-back-circle {
@@ -114,7 +115,7 @@
 }
 
 .venue-img-pop-thumb-strip {
-  --thumb: 46px;
+  --thumb: 44px;
   --gap: 8px;
   flex-shrink: 0;
   position: relative;
@@ -148,7 +149,7 @@
   height: var(--thumb);
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: #1a1a1a;
   cursor: pointer;

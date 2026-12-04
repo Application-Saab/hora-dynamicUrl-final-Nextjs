@@ -8,8 +8,7 @@ import VenueAvailabilityModal from "../VenueCommon/VenueAvailabilityModal";
 import VenueMapModal from "../VenueCommon/VenueMapModal";
 import { MARKETING_EVENTS, trackWhatsAppButtonClick } from "@/utils/marketingEvents";
 import { trackWAClicks } from "@/utils/storeWhatsappClicks";
-const PHONE = "7338584828";
-// GTM dataLayer push (inline helper — no extra file needed)
+
 const pushToDataLayer = (eventName, params = {}) => {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
@@ -23,18 +22,6 @@ const VenueAddressSection = ({ eventData, userId, visitorId, pincode, hideDateAn
   const venueName = eventData?.venueName;
   const address = eventData?.location;
   const mapLink = eventData?.googleMapLink;
-
-  // Pre-filled WhatsApp message
-  const buildWhatsappLink = () => {
-    const cityName = eventData?.city || city || "";
-    const message = `Hi, I liked your this venue, can you help me in booking process${
-      cityName ? ` in ${cityName}` : ""
-    }.`;
-
-    return `https://wa.me/91${PHONE}?text=${encodeURIComponent(message)}`;
-  };
-
-  const whatsappLink = buildWhatsappLink();
 
   if (!venueName && !address) return null;
 
