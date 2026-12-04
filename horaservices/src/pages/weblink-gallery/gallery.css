@@ -1108,3 +1108,32 @@ margin-bottom: 6px;
   margin-top: 10px;
   object-fit: cover;
 }
+
+.venue-img-pop-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #bfbfbf;
+  font-size: 13px;
+}
+
+.venue-img-pop-action-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #3F3E4C33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.venue-img-pop-footer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20% !important
+}

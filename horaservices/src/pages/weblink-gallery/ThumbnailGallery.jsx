@@ -23,9 +23,13 @@ import {
   GENERATE_CAPSULE_LINK,
 } from "../../utils/apiconstants";
 import CommonImagePopup from "@/components/CommonImagePopup";
+import VenueImagePopup from "@/components/Venue/VenueImagePopup/VenueImagePopup";
+import VenueShareImgPopup from "../../assets/share_venue_image_popup.svg"
 import refreshIcon from "../../assets/refreshIcon.svg";
-import unLike from "../../assets/unLike.svg";
+import unLike from "../../assets/unlike2.svg";
+import save from "../../assets/save.svg"
 import whiteShareIcon from "../../assets/whiteShareIcon.svg";
+import folder from "../../assets/folder.svg"
 import like from "../../assets/like.svg";
 import { createPendingUploadsDb } from "@/utils/pendingUploadsDb";
 import ImageGrid from "@/components/image-galleries/ImageGrid";
@@ -1110,8 +1114,11 @@ const ThumbnailGallery = ({
         galleryKey,
       );
 
-      for (const item of pending) {
-        if (item.status === "done") continue;
+      const uploadItems = pending.filter(item => item.status !== "done");
+
+      for (let i = 0; i < uploadItems.length; i++) {
+        const item = uploadItems[i];
+        const isLastFile = i === uploadItems.length - 1;
 
         try {
           await weblinkUploadsDb.update(item.id, { status: "uploading" });
@@ -1137,6 +1144,7 @@ const ThumbnailGallery = ({
           formData.append("phoneNo", localPhoneNumber || "");
           formData.append("isWeblink", "true");
           formData.append("fileId", item.id);
+          formData.append("isLastFile", String(isLastFile));
 
           const res = await axiosApi.post(
             `${MEDIA_WORKER_URL}/upload`,
@@ -1929,14 +1937,199 @@ const ThumbnailGallery = ({
         style={{ zIndex: 9999 }}
       />
 
-      <CommonImagePopup
+      <VenueImagePopup
         images={popupImages}
         selectedIndex={selectedIndex}
         setSelectedIndex={setSelectedIndex}
         onClose={closePopup}
-        renderActions={(currentImage, index) => (
-          <div>
-            <div style={{ position: "relative" }}>
+        // renderActions={(currentImage, index) => (
+        //   <div>
+        //     <div style={{ position: "relative" }}>
+        //       <Image
+        //         src={multiGroup}
+        //         alt="More"
+        //         width={25}
+        //         height={25}
+        //         onClick={() => setShowActionMenu((prev) => !prev)}
+        //       />
+
+        //       {showActionMenu && (
+        //         <div className="action-menu" ref={actionMenuRef}>
+        //           <div className="action-item">
+        //             <strong>Shared by:</strong>
+        //             <p>{number}</p>
+        //           </div>
+
+        //           <div className="action-inner-container">
+        //             <div
+        //               className="action-item flex"
+        //               onClick={() => {
+        //                 if (!currentImage) return;
+        //                 setFolderSelection(currentImage.folderIds || []);
+        //                 setInitialPopupFolders(currentImage.folderIds || []);
+        //                 setShowAddToFolderPopup(true);
+        //                 setShowActionMenu(false);
+        //               }}
+        //             >
+        //               <Image src={plusVector} width={19} height={15} />
+        //               <span>Add to Folder</span>
+        //             </div>
+        //             {currentImage?.type !== "video" && (
+        //               <div
+        //                 className="action-item flex"
+        //                 onClick={() => {
+        //                   const current = popupImages[selectedIndex];
+        //                   handleDownloadImage(current);
+        //                 }}
+        //               >
+        //                 <Image src={downloadVector} width={19} height={15} />
+        //                 <span>Download</span>
+        //               </div>
+        //             )}
+
+        //             <div
+        //               onClick={() => {
+        //                 const current = popupImages[selectedIndex];
+        //                 if (!current) return;
+        //                 handleImageShare(current?.originalUrl, current?._id);
+        //                 setShowActionMenu(false);
+        //               }}
+        //               className="action-item flex gallery-share-icon"
+        //             >
+        //               <Image src={shareVector} width={19} height={15} />
+        //               <span>Share</span>
+        //             </div>
+        //             {String(rawPhoneNumber) === String(localPhoneNumber) && (
+        //               <div
+        //                 className="action-item flex"
+        //                 onClick={async () => {
+        //                   const currentImage = popupImages[selectedIndex];
+        //                   if (!currentImage?._id) return;
+
+        //                   if (
+        //                     !window.confirm(
+        //                       "Are you sure you want to delete this image?",
+        //                     )
+        //                   )
+        //                     return;
+
+        //                   try {
+        //                     const res = await fetchWithError(
+        //                       `${MEDIA_WORKER_URL}/delete-image/${currentImage._id}`,
+        //                       {
+        //                         method: "DELETE",
+        //                       },
+        //                     );
+
+        //                     if (!res.ok) {
+        //                       const err = await res.text();
+        //                       throw new Error(err);
+        //                     }
+
+        //                     const remaining = popupImages.length - 1;
+
+        //                     setAllThumbnails((prev) =>
+        //                       prev.filter(
+        //                         (img) => img._id !== currentImage._id,
+        //                       ),
+        //                     );
+
+        //                     if (remaining <= 0) {
+        //                       setSelectedIndex(null);
+        //                     } else if (selectedIndex >= remaining) {
+        //                       setSelectedIndex(remaining - 1);
+        //                     }
+
+        //                     setShowActionMenu(false);
+        //                   } catch (err) {
+        //                     console.error("Delete failed:", err);
+        //                     alert("Failed to delete image");
+        //                   }
+        //                 }}
+        //               >
+        //                 <Image src={deleteVector} width={19} height={15} />
+        //                 <span>Delete</span>
+        //               </div>
+        //             )}
+        //           </div>
+        //         </div>
+        //       )}
+        //     </div>
+        //   </div>
+        // )}
+        // renderFooter={(currentImage, index) => {
+        //   const imageId = currentImage?._id;
+        //   const isLiked = likedImages[imageId];
+        //   // && currentImage?.orderById === customerId
+        //   return (
+        //     <div className="imagepopup-footer">
+        //       <div className="imagepopup-footer-left">
+        //         <div>
+        //           <Image
+        //             src={isLiked ? like : unLike}
+        //             alt="Like"
+        //             width={30}
+        //             height={32}
+        //             style={{ filter: "none", cursor: "pointer" }}
+        //             onClick={() => handleLikeToggle(imageId)}
+        //           />
+        //         </div>
+
+        //         <div>
+        //           <Image
+        //             src={whiteShareIcon}
+        //             alt="Share"
+        //             width={30}
+        //             height={32}
+        //             style={{ filter: "none", cursor: "pointer" }}
+        //             onClick={() => {
+        //               if (!currentImage) return;
+        //               handleImageShare(
+        //                 currentImage?.originalUrl,
+        //                 currentImage?._id,
+        //               );
+        //             }}
+        //           />
+        //         </div>
+        //       </div>
+
+        //       {currentImage?.inclusionType && (
+        //         <div style={{ color: "#fff" }} className="image-inclusion-type">
+        //           {currentImage.inclusionType}
+        //         </div>
+        //       )}
+
+        //       {localUserId === customerId && !isPrivateFolder && (
+        //         <div>
+        //           <button
+        //             className="add-locker-btn"
+        //             onClick={() => {
+        //               if (!privateLocker) {
+        //                 setPendingLockerImage(currentImage);
+        //                 setShowLockerPopup(true);
+        //                 return;
+        //               }
+
+        //               handleAddToLocker(currentImage);
+        //             }}
+        //             disabled={isAddingToLocker}
+        //           >
+        //             <span className="add-locker-icon">
+        //               <img src={Lock.src} alt="" />
+        //             </span>
+        //             <span>
+        //               {isAddingToLocker ? "Adding..." : "Add To Locker"}
+        //             </span>
+        //           </button>
+        //         </div>
+        //       )}
+        //     </div>
+        //   );
+        // }}
+
+         renderActions={(currentImage, index) => (
+                          <div style={{ position: "relative" }} ref={actionMenuRef}>
+                            {/* OLD
               <Image
                 src={multiGroup}
                 alt="More"
@@ -1944,180 +2137,209 @@ const ThumbnailGallery = ({
                 height={25}
                 onClick={() => setShowActionMenu((prev) => !prev)}
               />
+              */}
+                            <button
+                              type="button"
+                              className="venue-img-pop-more-btn"
+                              aria-label="More options"
+                              onClick={() => setShowActionMenu((prev) => !prev)}
+                            >
+                              <span />
+                              <span />
+                              <span />
+                            </button>
+        
+                            {showActionMenu && (
+                              <div className="venue-img-pop-menu">
+                                <div className="venue-img-pop-menu-item venue-img-pop-shared-by">
+                                  <strong>Shared by</strong>
+                   <p>{number || "Unknown User"}</p>
+                                </div>
+        
+                                <div className="venue-img-pop-menu-inner">
+                   <div
+                                   onClick={() => {
+                                     if (!currentImage) return;
+                                     setFolderSelection(currentImage.folderIds || []);
+                                     setInitialPopupFolders(currentImage.folderIds || []);
+                                     setShowAddToFolderPopup(true);
+                                     setShowActionMenu(false);
+                                   }}
+                     className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                   >
+                     <Image
+                       src={folder}
+                       alt="Share"
+                       width={19}
+                       height={19}
+                     />
+                     <span>Add To Folder</span>
+                   </div>
+                                  <div
+                                    onClick={() => {
+                                      if (!currentImage) return;
+                       handleImageShare(
+                         currentImage?.originalUrl,
+                         currentImage?._id,
+                       );
+                                      setShowActionMenu(false);
+                                    }}
+                                    className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                                  >
+                                    {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
+                                    <Image
+                                      src={whiteShareIcon}
+                                      alt="Share"
+                                      width={19}
+                                      height={19}
+                                    />
+                                    <span>Share</span>
+                                  </div>
+                   <div
+                     onClick={() => {
+                       if (!currentImage) return;
+                       handleDownloadImage(currentImage);
+                     }}
+                     className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                   >
+                     {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
+                     <Image
+                       src={save}
+                       alt="save"
+                       width={19}
+                       height={19}
+                     />
+                     <span>Download</span>
+                   </div>
+                   <div
+                                     onClick={async () => {
+                                       const currentImage = popupImages[selectedIndex];
+                                       if (!currentImage?._id) return;
 
-              {showActionMenu && (
-                <div className="action-menu" ref={actionMenuRef}>
-                  <div className="action-item">
-                    <strong>Shared by:</strong>
-                    <p>{number}</p>
-                  </div>
+                                       if (
+                                         !window.confirm(
+                                           "Are you sure you want to delete this image?",
+                                         )
+                                       )
+                                         return;
 
-                  <div className="action-inner-container">
-                    <div
-                      className="action-item flex"
-                      onClick={() => {
-                        if (!currentImage) return;
-                        setFolderSelection(currentImage.folderIds || []);
-                        setInitialPopupFolders(currentImage.folderIds || []);
-                        setShowAddToFolderPopup(true);
-                        setShowActionMenu(false);
-                      }}
-                    >
-                      <Image src={plusVector} width={19} height={15} />
-                      <span>Add to Folder</span>
-                    </div>
-                    {currentImage?.type !== "video" && (
-                      <div
-                        className="action-item flex"
-                        onClick={() => {
-                          const current = popupImages[selectedIndex];
-                          handleDownloadImage(current);
+                                       try {
+                                         const res = await fetchWithError(
+                                           `${MEDIA_WORKER_URL}/delete-image/${currentImage._id}`,
+                                           {
+                                             method: "DELETE",
+                                           },
+                                         );
+
+                                         if (!res.ok) {
+                                           const err = await res.text();
+                                           throw new Error(err);
+                                         }
+
+                                         const remaining = popupImages.length - 1;
+
+                                         setAllThumbnails((prev) =>
+                                           prev.filter(
+                                             (img) => img._id !== currentImage._id,
+                                           ),
+                                         );
+
+                                         if (remaining <= 0) {
+                                           setSelectedIndex(null);
+                                         } else if (selectedIndex >= remaining) {
+                                           setSelectedIndex(remaining - 1);
+                                         }
+
+                                         setShowActionMenu(false);
+                                       } catch (err) {
+                                         console.error("Delete failed:", err);
+                                         alert("Failed to delete image");
+                                       }
+                                     }}
+                     className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                   >
+                     {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
+                     <Image
+                       src={deleteVector}
+                       alt="Share"
+                       width={19}
+                       height={19}
+                     />
+                     <span>Delete</span>
+                   </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                        
+                        renderFooter={(currentImage, index) => {
+                          const imageId = currentImage?._id;
+                          const isLiked = likedImages[imageId];
+                          return (
+                            <div className="venue-img-pop-footer-actions">
+                              <button
+                                type="button"
+                                className="venue-img-pop-action-btn"
+                                onClick={() => handleLikeToggle(imageId)}
+                              >
+                                <span className="venue-img-pop-action-circle">
+                                  <Image
+                                    src={isLiked ? like : unLike}
+                                    alt="Share"
+                                    width={13}
+                                    height={16}
+                                  />
+                                </span>
+                                <span style={{ fontSize: "13px", fontWeight: "300" }}>Like</span>
+                              </button>
+
+        
+                              <button
+                                type="button"
+                                className="venue-img-pop-action-btn"
+                                            onClick={() => {
+                                              if (!currentImage) return;
+                                              handleImageShare(
+                                                currentImage?.originalUrl,
+                                                currentImage?._id,
+                                              );
+                                            }}
+                              >
+                                <span className="venue-img-pop-action-circle">
+                                  <Image
+                                    src={VenueShareImgPopup}
+                                    alt="Share"
+                                    width={13}
+                                    height={16}
+                                  />
+                                </span>
+                                <span style={{fontSize: "13px", fontWeight : "300"}}>Share</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                className="venue-img-pop-action-btn"
+                                
+
+                                onClick={() => {
+                                  if (!currentImage) return;
+                                  handleDownloadImage(currentImage);
+                                }}
+                              >
+                                <span className="venue-img-pop-action-circle">
+                                  <Image
+                                    src={save}
+                                    alt="Share"
+                                    width={13}
+                                    height={16}
+                                  />
+                                </span>
+                                <span style={{ fontSize: "13px", fontWeight: "300" }}>Save</span>
+                              </button>
+                            </div>
+                          );
                         }}
-                      >
-                        <Image src={downloadVector} width={19} height={15} />
-                        <span>Download</span>
-                      </div>
-                    )}
-
-                    <div
-                      onClick={() => {
-                        const current = popupImages[selectedIndex];
-                        if (!current) return;
-                        handleImageShare(current?.originalUrl, current?._id);
-                        setShowActionMenu(false);
-                      }}
-                      className="action-item flex gallery-share-icon"
-                    >
-                      <Image src={shareVector} width={19} height={15} />
-                      <span>Share</span>
-                    </div>
-                    {String(rawPhoneNumber) === String(localPhoneNumber) && (
-                      <div
-                        className="action-item flex"
-                        onClick={async () => {
-                          const currentImage = popupImages[selectedIndex];
-                          if (!currentImage?._id) return;
-
-                          if (
-                            !window.confirm(
-                              "Are you sure you want to delete this image?",
-                            )
-                          )
-                            return;
-
-                          try {
-                            const res = await fetchWithError(
-                              `${MEDIA_WORKER_URL}/delete-image/${currentImage._id}`,
-                              {
-                                method: "DELETE",
-                              },
-                            );
-
-                            if (!res.ok) {
-                              const err = await res.text();
-                              throw new Error(err);
-                            }
-
-                            const remaining = popupImages.length - 1;
-
-                            setAllThumbnails((prev) =>
-                              prev.filter(
-                                (img) => img._id !== currentImage._id,
-                              ),
-                            );
-
-                            if (remaining <= 0) {
-                              setSelectedIndex(null);
-                            } else if (selectedIndex >= remaining) {
-                              setSelectedIndex(remaining - 1);
-                            }
-
-                            setShowActionMenu(false);
-                          } catch (err) {
-                            console.error("Delete failed:", err);
-                            alert("Failed to delete image");
-                          }
-                        }}
-                      >
-                        <Image src={deleteVector} width={19} height={15} />
-                        <span>Delete</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-        renderFooter={(currentImage, index) => {
-          const imageId = currentImage?._id;
-          const isLiked = likedImages[imageId];
-          // && currentImage?.orderById === customerId
-          return (
-            <div className="imagepopup-footer">
-              <div className="imagepopup-footer-left">
-                <div>
-                  <Image
-                    src={isLiked ? like : unLike}
-                    alt="Like"
-                    width={30}
-                    height={32}
-                    style={{ filter: "none", cursor: "pointer" }}
-                    onClick={() => handleLikeToggle(imageId)}
-                  />
-                </div>
-
-                <div>
-                  <Image
-                    src={whiteShareIcon}
-                    alt="Share"
-                    width={30}
-                    height={32}
-                    style={{ filter: "none", cursor: "pointer" }}
-                    onClick={() => {
-                      if (!currentImage) return;
-                      handleImageShare(
-                        currentImage?.originalUrl,
-                        currentImage?._id,
-                      );
-                    }}
-                  />
-                </div>
-              </div>
-
-              {currentImage?.inclusionType && (
-                <div style={{ color: "#fff" }} className="image-inclusion-type">
-                  {currentImage.inclusionType}
-                </div>
-              )}
-
-              {localUserId === customerId && !isPrivateFolder && (
-                <div>
-                  <button
-                    className="add-locker-btn"
-                    onClick={() => {
-                      if (!privateLocker) {
-                        setPendingLockerImage(currentImage);
-                        setShowLockerPopup(true);
-                        return;
-                      }
-
-                      handleAddToLocker(currentImage);
-                    }}
-                    disabled={isAddingToLocker}
-                  >
-                    <span className="add-locker-icon">
-                      <img src={Lock.src} alt="" />
-                    </span>
-                    <span>
-                      {isAddingToLocker ? "Adding..." : "Add To Locker"}
-                    </span>
-                  </button>
-                </div>
-              )}
-            </div>
-          );
-        }}
       />
 
       {showExitPopup && (

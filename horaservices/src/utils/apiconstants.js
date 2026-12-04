@@ -1,5 +1,5 @@
 export const BASE_URL = "https://horaservices.com"; 
-export const MEDIA_WORKER_URL = "https://horaservices.com/media-api";
+export const MEDIA_WORKER_URL = "http://localhost:4000";
 export const FACE_FINDER_URL = "https://horaservices.com/face-api";
 export const BG_REMOVER_URL = "https://horaservices.com/bg-remove/remove-bg";
 export const WHATSAPP_TEMPLATE_ENDPOINT = "https://public.doubletick.io/whatsapp/message/template";
