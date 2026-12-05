@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BASE_URL, BG_REMOVER_URL, GET_TEMPLATES_BY_ID, TEMPLATE_ASSESTS_URL_BASE } from "@/utils/apiconstants";
 import "./DynamicTemplateRenderer.css";
@@ -23,59 +23,25 @@ import { safeGetItem } from "@/utils/safeStorage";
 
 const TEMPLATE_ASSETS_BASE = TEMPLATE_ASSESTS_URL_BASE;
 
-const nz = (v, f) =>
-  v === "" || v === null || v === undefined || !Number.isFinite(Number(v)) ? f : Number(v);
-
 // ─── Image cache ───────────────────────────────────────────────────────────────
 const imageCache = new Map();
 
-// Preload the background image so repeat visits are instant.
-// NOTE: the cache key is saved only AFTER the image really loaded (see handleBgLoaded),
-// so a wrong URL is never remembered.
-const prefetched = new Set();
-const prefetchBgImage = (url) => {
-  if (!url || prefetched.has(url) || typeof window === "undefined") return;
-  prefetched.add(url);
+// Preload the background image so repeat visits are instant
+const prefetchBgImage = (bgImageName, cacheKey) => {
+  if (!bgImageName) return;
+  if (imageCache.has(cacheKey)) return;
+  const url = `${TEMPLATE_ASSETS_BASE}/${bgImageName}`;
+  imageCache.set(cacheKey, url);
   const img = new window.Image();
   img.fetchPriority = "high";
   img.src = url;
   img.decode?.().catch(() => {});
 };
 
-// All places the background image might live (same idea as the builder).
-// The <img> moves to the next one on error, so a wrong base URL no longer gives a blank template.
-const buildBgCandidates = (template, bgImageName) => {
-  const base = String(BASE_URL || "").replace(/\/+$/, "");
-  const list = [];
-  const add = (u) => {
-    if (u && typeof u === "string") list.push(u);
-  };
-
-  if (bgImageName) add(`${TEMPLATE_ASSETS_BASE}/${bgImageName}`);
-  add(template?.backgroundUrl);
-
-  if (bgImageName) {
-    const webp = template?.webpUrl;
-    if (typeof webp === "string" && /^https?:\/\//.test(webp)) {
-      try {
-        const { origin } = new URL(webp);
-        const dir = webp.slice(0, webp.lastIndexOf("/"));
-        add(`${origin}/templates/${bgImageName}`);
-        add(`${dir}/${bgImageName}`);
-        add(`${origin}/${bgImageName}`);
-      } catch {
-        /* bad url, ignore */
-      }
-    }
-    add(`${base}/uploads/templates/${bgImageName}`);
-    add(`${base}/templates/${bgImageName}`);
-    add(`${base}/uploads/${bgImageName}`);
-  }
-
-  return [...new Set(list)];
-};
-
 const toText = (val) => (val ?? "").toString();
+const escapeRegex = (value) =>
+  toText(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 
 const replaceFirstInText = (html, value, replacement) => {
   if (!value) return html;
@@ -255,6 +221,24 @@ const bakeObjectFit = async (container) => {
   return () => restores.forEach((restore) => restore());
 };
 
+// Builder preview jaisa hi: string formats poore month span mein jaate hain
+const getDateParts = (dateString, caseNo, split) => {
+  if (split) {
+    const p = splitDateParts(dateString, caseNo);
+    return { full: "", ...p };
+  }
+  const f = dateFormatter(dateString, caseNo);
+  if (f && typeof f === "object") {
+    return {
+      full: f.full || "",
+      day: f.day || "",
+      month: f.month || "",
+      year: String(f.year || ""),
+    };
+  }
+  return { full: f || "", day: "", month: f || "", year: "" };
+};
+
 const PLACEHOLDERS = {
   name: "Name Here",
   address: "Address Here",
@@ -269,9 +253,6 @@ const DynamicTemplateRenderer = () => {
   const templateRef = useRef(null);
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
-  const stageRef = useRef(null); // design-size stage that gets scaled
-  const capturingRef = useRef(false); // true while the download image is being captured
-  const bgQueueRef = useRef([]); // background URLs still to try if the current one fails
 
   const templateId = searchParams.get("templateId") || "";
   const eventId = searchParams.get("id");
@@ -310,29 +291,7 @@ const DynamicTemplateRenderer = () => {
 
   const [templateMeta, setTemplateMeta] = useState(null);
   const [renderedHTML, setRenderedHTML] = useState("");
-  // Design-size values (builder ke numbers jaise ke waise). Screen ke hisaab se scale
-  // poora template ek saath karta hai (transform), isliye yahan koi multiply nahi.
-  const scaledData = useMemo(() => {
-    const info = templateMeta?.templateInfo;
-    if (!info) return null;
-    const v = (x) => nz(x, 0);
-    return {
-      imgHeight: nz(info.templateHeight, 416),
-      nameFontSize: v(info.templateNameSize),
-      namePosition: v(info.templateNamePosition),
-      dateTimeFontSize: v(info.templateDateTimeSize),
-      dateTimePosition: v(info.templateDateTimePosition),
-      addressFontSize: v(info.templateAddressSize),
-      addressPosition: v(info.templateAddressPosition),
-      imgCirclePosition: v(info.templateCirclePosition),
-      imgCircleHeight: v(info.templateCircleHeight),
-      imgCircleWidth: v(info.templateCircleWidth),
-      dayFontSize: v(info.templatedayfontSize),
-      dayPosition: v(info.templatedayposition),
-      name2FontSize: v(info.templateName2Size) || v(info.templateNameSize),
-      name2Position: v(info.templateName2Position) || v(info.templateNamePosition),
-    };
-  }, [templateMeta?.templateInfo]);
+  const [scaledData, setScaledData] = useState(null);
 
   const [uploadedImage, setUploadedImage] = useState(null);
   const [originalImage, setOriginalImage] = useState(null);
@@ -360,23 +319,11 @@ const DynamicTemplateRenderer = () => {
       today.getDate(),
     ).padStart(2, "0")}`;
 
-    // Template built with "Month / Date / Year alag alag": every format gives separate parts
-    const isSplit = Boolean(templateMeta?.jsCode?.includes('class="date-day '));
-    const formatted = isSplit
-      ? splitDateParts(formData.date || fallback, templateMeta?.dateFormatCase || "1")
-      : dateFormatter(formData.date || fallback, templateMeta?.dateFormatCase || "1");
-
-    // String formats (1,2,3,5) -> poori date month span mein, day/year khaali
-    // Object formats (4,6,7)   -> day / month / year alag
-    const dateParts =
-      formatted && typeof formatted === "object"
-        ? {
-            full: formatted.full || "",
-            day: formatted.day || "",
-            month: formatted.month || "",
-            year: String(formatted.year || ""),
-          }
-        : { full: formatted || "", day: "", month: formatted || "", year: "" };
+    const parts = getDateParts(
+      formData.date || fallback,
+      templateMeta?.dateFormatCase || "1",
+      templateMeta?.dateSplit,
+    );
 
     const finalTime = formData.time?.trim()
       ? formData.time
@@ -386,10 +333,10 @@ const DynamicTemplateRenderer = () => {
       eventType: formData.eventType,
       name: applyCase(formData.name || "", templateMeta?.nameCase),
       name2: applyCase(formData.name2 || "", templateMeta?.name2Case),
-      date: applyCase(dateParts.full, templateMeta?.dateCase || "default"),
-      day: dateParts.day,
-      month: applyCase(dateParts.month, templateMeta?.monthCase || "default"),
-      year: dateParts.year,
+      date: applyCase(parts.full, templateMeta?.dateCase || "default"),
+      day: parts.day,
+      month: applyCase(parts.month, templateMeta?.monthCase || "default"),
+      year: parts.year,
       time: finalTime,
       borderColor: templateMeta?.borderColor,
       address: applyCase(formData.address || "", templateMeta?.addressCase),
@@ -399,7 +346,7 @@ const DynamicTemplateRenderer = () => {
   }, [
     formData,
     templateMeta?.dateFormatCase,
-    templateMeta?.jsCode,
+    templateMeta?.dateSplit,
     templateId,
     uploadedImage,
     originalImage,
@@ -510,15 +457,12 @@ const DynamicTemplateRenderer = () => {
           }
         }
 
-        const candidates = buildBgCandidates(template, bgImageName);
-        bgQueueRef.current = cachedSrc
-          ? candidates.filter((u) => u !== cachedSrc)
-          : candidates.slice(1);
+        const src = `${TEMPLATE_ASSETS_BASE}/${bgImageName}`;
         if (!cachedSrc) {
-          setImageSrc(candidates[0] || null);
+          setImageSrc(src);
         }
 
-        prefetchBgImage(cachedSrc || candidates[0]);
+        prefetchBgImage(bgImageName, `bg_${templateId}`);
 
         setTemplateMeta({
           cssCode: cssCode || "",
@@ -527,6 +471,7 @@ const DynamicTemplateRenderer = () => {
           bgImageName,
           charLimits: template.configs?.charLimits || {},
           dateFormatCase: template.configs?.dateFormatCase || "1",
+          dateSplit: (jsCode || "").includes('class="date-day '),
           templateInfo: template.configs?.templateinfo || {},
           cropShape,
           nameCase: template.configs?.nameCase || "default",
@@ -636,43 +581,52 @@ const DynamicTemplateRenderer = () => {
     );
   }, [templateMeta?.jsCode, templatePayload, scaledData, formData]);
 
-  const designW = nz(templateMeta?.templateInfo?.templateWidth, 377);
-  const designH = nz(templateMeta?.templateInfo?.templateHeight, 416);
-
   /*
-    EASY MODE
-    Template hamesha builder ke design size (designW x designH) par banta hai, phir poora
-    ek saath screen ke hisaab se scale hota hai (transform: scale). Isliye builder mein jo
-    position / size / font set kiya, wahi har screen par same proportion mein dikhega.
-    Yahan sirf scale nikalta hai: scale = screen par dikhne wali width / designW.
+    Scale = (width actually shown on screen) / (template's original width).
+    We read the real container width, NOT min(window.innerWidth, 480), because
+    the wrapper has padding, so the image is narrower than 480px.
+    Same formula as the builder preview, so both look identical.
   */
   const handleImageLoad = useCallback(() => {
-    if (capturingRef.current) return; // download capture ke time scale mat badlo
-    const width = templateRef.current?.clientWidth || Math.min(window.innerWidth, 480);
-    if (!width) return;
-    setSizeScale(width / designW);
-  }, [designW]);
+    if (!imgRef.current || !templateMeta?.templateInfo) return;
+    const info = templateMeta.templateInfo;
+    if (!info.templateWidth || !info.templateHeight) return;
 
-  // Background image really loaded
-  const handleBgLoaded = useCallback(() => {
-    if (imageSrc) imageCache.set(`bg_${templateId}`, imageSrc);
-    handleImageLoad();
+    const effectiveWidth =
+      templateRef.current?.clientWidth ||
+      imgRef.current?.clientWidth ||
+      Math.min(window.innerWidth, 480);
+    const scale = effectiveWidth / info.templateWidth;
+
+    setSizeScale(scale);
+
+    setScaledData({
+      imgHeight: scale * info.templateHeight,
+      nameFontSize: scale * info.templateNameSize,
+      nameLineHeight:
+        scale * info.templateNameSize + info.templateNamelineHeight,
+      namePosition: scale * info.templateNamePosition,
+      dateTimeFontSize: scale * info.templateDateTimeSize,
+      dateTimeLineHeight:
+        scale * info.templateDateTimeSize + info.templateDatetimelineHeight,
+      dateTimePosition: scale * info.templateDateTimePosition,
+      addressFontSize: scale * info.templateAddressSize,
+      addressLineHeight:
+        scale * info.templateAddressSize * info.templateAddresslineHeight,
+      addressPosition: scale * info.templateAddressPosition,
+      imgCirclePosition: scale * info.templateCirclePosition,
+      imgCircleHeight: scale * info.templateCircleHeight,
+      imgCircleWidth: scale * info.templateCircleWidth,
+      dayFontSize: scale * info.templatedayfontSize,
+      dayPosition: scale * info.templatedayposition,
+      name2FontSize: scale * (info.templateName2Size || info.templateNameSize),
+      name2Position:
+        scale * (info.templateName2Position || info.templateNamePosition),
+    });
+
     setImgBlurred(false);
     setImageLoaded(true);
-  }, [imageSrc, templateId, handleImageLoad]);
-
-  // Background failed: try the next URL, only give up when none are left
-  const handleBgError = useCallback(() => {
-    imageCache.delete(`bg_${templateId}`);
-    const next = bgQueueRef.current.shift();
-    if (next) {
-      setImageSrc(next);
-      return;
-    }
-    handleImageLoad();
-    setImgBlurred(false);
-    setImageLoaded(true);
-  }, [templateId, handleImageLoad]);
+  }, [templateMeta?.templateInfo]);
 
   // Recalculate when the screen is resized / rotated
   useEffect(() => {
@@ -682,40 +636,6 @@ const DynamicTemplateRenderer = () => {
     observer.observe(node);
     return () => observer.disconnect();
   }, [handleImageLoad]);
-
-  // No background URL at all: do not stay hidden behind the skeleton forever
-  useEffect(() => {
-    if (!templateLoading && !imageSrc) setImageLoaded(true);
-  }, [templateLoading, imageSrc]);
-
-  // Image already finished loading (browser cache) before React attached onLoad
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && imageSrc && img.complete && img.naturalWidth > 0) handleBgLoaded();
-  }, [imageSrc, handleBgLoaded]);
-
-  /*
-    POSITION FIX (border waisa hi rahega, sirf text ki jagah builder jaisi hogi)
-
-    Elements `top` se placed hain. Page CSS in boxes par border + padding-top laga deta hai (fixed px,
-    scale nahi hota), to box ka upar ka kinara wahin rehta hai par text neeche khisak jata hai.
-    Builder mein ye border / padding nahi hota, isliye text wahan upar hota hai.
-    Yahan har box ka border-top + padding-top napke utna hi margin-top (negative) laga dete hain.
-    Box ka border / size / left-right bilkul nahi badalta.
-  */
-  useLayoutEffect(() => {
-    const root = templateRef.current;
-    if (!root) return;
-    root
-      .querySelectorAll(".name, .name2, .time, .address, .date-row, .date-day, .date-month, .date-year")
-      .forEach((el) => {
-        el.style.removeProperty("margin-top");
-        const cs = getComputedStyle(el);
-        const offset =
-          (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
-        if (offset > 0) el.style.setProperty("margin-top", `${-offset}px`, "important");
-      });
-  }, [renderedHTML, sizeScale, loading]);
 
   const handleEditableClick = useCallback(
     (field, node) => {
@@ -874,32 +794,14 @@ const DynamicTemplateRenderer = () => {
 
     setSaving(true);
 
-    // Image screen size par depend na kare: capture ke time design size par le aate hain
-    const node = templateRef.current;
-    const stage = stageRef.current;
-    const prev = {
-      w: node.style.width,
-      h: node.style.height,
-      t: stage ? stage.style.transform : "",
-    };
-    capturingRef.current = true;
-    node.style.width = `${designW}px`;
-    node.style.height = `${designH}px`;
-    if (stage) stage.style.transform = "none";
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    let restorePhotos = () => {};
+    const restorePhotos = await bakeObjectFit(templateRef.current);
     let blob;
     try {
-      restorePhotos = await bakeObjectFit(node);
-      blob = await captureElementAsImage(node, [".hide-in-download"]);
+      blob = await captureElementAsImage(templateRef.current, [
+        ".hide-in-download",
+      ]);
     } finally {
       restorePhotos();
-      node.style.width = prev.w;
-      node.style.height = prev.h;
-      if (stage) stage.style.transform = prev.t;
-      capturingRef.current = false;
-      handleImageLoad();
     }
 
     if (!blob) {
@@ -1043,63 +945,6 @@ const DynamicTemplateRenderer = () => {
     );
   }, [templateMeta?.borderColor]);
 
-  /*
-    Photo box: exact saved size / position (same math as the builder).
-    Parent boxes (.invite-wrapper / .invite-card) are reset too, so page CSS
-    padding / margin / max-width cannot shift the 50% reference point.
-    `transform` is NOT forced here: rotation comes from cssCode and
-    useHeroImageTransform may need to set its own transform.
-  */
-  const heroCss = useMemo(() => {
-    const info = templateMeta?.templateInfo || {};
-    const w = Number(info.templateCircleWidth) || 0;
-    const h = Number(info.templateCircleHeight) || 0;
-    if (!w || !h) return "";
-    const left = Number(info.templateCircleLeft) || 0;
-    const top = Number(info.templateCirclePosition) || 0;
-    return `
-.template-container .invite-wrapper {
-  position: relative !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: flex-start !important;
-}
-.template-container .invite-card {
-  position: relative !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
-}
-.template-container .template-image-wrapper {
-  position: absolute !important;
-  box-sizing: content-box !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  right: auto !important;
-  bottom: auto !important;
-  translate: none !important;
-  left: calc(50% + ${left}px * var(--s, 1) - ${w / 2}px * var(--s, 1)) !important;
-  top: calc(${top}px * var(--s, 1)) !important;
-  width: calc(${w}px * var(--s, 1)) !important;
-  height: calc(${h}px * var(--s, 1)) !important;
-}
-.template-container .template-image {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: cover !important;
-}`;
-  }, [templateMeta?.templateInfo]);
-
   const handleBackgroundRemoval = async (file) => {
     const formDataObj = new FormData();
     formDataObj.append("file", file);
@@ -1143,34 +988,16 @@ const DynamicTemplateRenderer = () => {
           </div>
         )}
 
-        {/* Height = design height x scale (same box as the builder preview). */}
         <div
           ref={templateRef}
           className="template-container"
           style={{
+            "--s": sizeScale,
             position: "relative",
-            width: "100%",
-            height: designH * sizeScale,
-            overflow: "hidden",
             opacity: loading ? 0 : 1,
             pointerEvents: loading ? "none" : "auto",
           }}
         >
-         {/* Stage = builder wala design size. --s = 1, poora stage screen ke hisaab se scale hota hai */}
-         <div
-          ref={stageRef}
-          className="template-stage"
-          style={{
-            "--s": 1,
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: designW,
-            height: designH,
-            transform: `scale(${sizeScale})`,
-            transformOrigin: "top left",
-          }}
-         >
           {imageSrc && (
             <img
               ref={imgRef}
@@ -1179,15 +1006,14 @@ const DynamicTemplateRenderer = () => {
               fetchPriority="high"
               decoding="async"
               loading="eager"
-              onLoad={handleBgLoaded}
-              onError={handleBgError}
+              onLoad={handleImageLoad}
+              onError={() => {
+                setImgBlurred(false);
+                setImageLoaded(true);
+              }}
               style={{
-                position: "absolute",
-                inset: 0,
                 width: "100%",
-                height: "100%",
                 display: "block",
-                objectFit: "fill",
                 filter: imgBlurred ? "blur(12px)" : "none",
                 transform: imgBlurred ? "scale(1.03)" : "scale(1)",
                 transition: "filter 0.35s ease, transform 0.35s ease",
@@ -1204,15 +1030,12 @@ const DynamicTemplateRenderer = () => {
             <style dangerouslySetInnerHTML={{ __html: templateMeta.cssCode }} />
           )}
 
-          {heroCss && <style dangerouslySetInnerHTML={{ __html: heroCss }} />}
-
           {!loading && renderedHTML && (
             <div
               style={{ position: "absolute", inset: 0, zIndex: 2, cursor: "text" }}
               dangerouslySetInnerHTML={{ __html: renderedHTML }}
             />
           )}
-         </div>
         </div>
 
         <input
