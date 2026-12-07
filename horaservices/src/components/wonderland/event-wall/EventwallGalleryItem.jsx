@@ -71,7 +71,7 @@ export const EventwallGalleryItemWonderland = ({
   } else if (!isEventWall) {
     imageUrl =
       thumbnail.type === "image"
-        ? thumbnail.thumbnailImageUrl || thumbnail.originalUrl
+      ? thumbnail.mediumThumbnailUrl || thumbnail.thumbnailImageUrl || thumbnail.originalUrl
         : null;
     previewSrc = thumbnail.type === "video" ? thumbnail.videoClipUrl : null;
     fullVideoSrc = thumbnail.type === "video" ? thumbnail.originalUrl : null;

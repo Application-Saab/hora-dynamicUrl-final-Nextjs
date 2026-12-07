@@ -272,6 +272,8 @@ const ThumbItem = memo(function ThumbItem({ item, index, isActive, onSelect }) {
   const poster =
     item?.postSmallThumbUrl ||
     item?.postWebpUrl ||
+    item?.mediumThumbnailUrl ||
+    item?.videoClipUrl ||
     item?.thumbnailImageUrl ||
     "";
   const video = isVideoItem(item);
