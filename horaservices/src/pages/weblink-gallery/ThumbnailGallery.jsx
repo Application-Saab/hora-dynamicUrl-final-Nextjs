@@ -70,6 +70,7 @@ import {
   safeGetSessionItem,
   safeSetSessionItem,
 } from "@/utils/safeStorage";
+import EventwallMemoryMonitor from "./EventMonitor"
 
 const WEBLINK_OPFS_ROOT_DIR = "weblink-temp-uploads";
 const weblinkUploadsDb = createPendingUploadsDb({
@@ -151,7 +152,7 @@ const ThumbnailGallery = ({
   const [showFloatingBtn, setShowFloatingBtn] = useState(false);
   const buttonsRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [isMobileOrTablet, setIsMobileOrTablet] = useState(false);
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(true);
   const [deviceTracking, setDeviceTracking] = useState(null);
   const [isAddingToLocker, setIsAddingToLocker] = useState(false);
   const [showLockerPopup, setShowLockerPopup] = useState(false);
@@ -220,19 +221,19 @@ const ThumbnailGallery = ({
   };
 
   // iOS Mobile Detection
-  useEffect(() => {
-    const detectIOSMobile = () => {
-      if (typeof navigator !== "undefined") {
-        // Basic check for iPhone, iPad, iPod.
-        // iPadOS 13+ might report as 'MacIntel' but will have touch capabilities.
-        // For "iOS mobile", we primarily care about iPhone/iPod. iPads might be considered tablets.
-        // Sticking to a simpler check for 'iPhone' or 'iPod' for "mobile" specificity.
-        return /iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      }
-      return false;
-    };
-    setIsMobileOrTablet(detectIOSMobile());
-  }, []);
+  // useEffect(() => {
+  //   const detectIOSMobile = () => {
+  //     if (typeof navigator !== "undefined") {
+  //       // Basic check for iPhone, iPad, iPod.
+  //       // iPadOS 13+ might report as 'MacIntel' but will have touch capabilities.
+  //       // For "iOS mobile", we primarily care about iPhone/iPod. iPads might be considered tablets.
+  //       // Sticking to a simpler check for 'iPhone' or 'iPod' for "mobile" specificity.
+  //       return /iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  //     }
+  //     return false;
+  //   };
+  //   setIsMobileOrTablet(detectIOSMobile());
+  // }, []);
 
   // Dynamic ITEMS_PER_PAGE (primarily for mobile/tablets due to pagination)
   const getItemsPerPage = useCallback(() => {
@@ -2311,6 +2312,7 @@ const ThumbnailGallery = ({
         template="guest_login_2"
         link={currentUrl}
       />
+      <EventwallMemoryMonitor />
     </div>
   );
 };
