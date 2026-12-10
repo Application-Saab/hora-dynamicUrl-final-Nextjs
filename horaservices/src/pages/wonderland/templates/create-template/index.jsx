@@ -54,19 +54,22 @@ const replaceFirstInText = (html, value, replacement) => {
   const parts = html.split(/(<[^>]*>)/);
   let inStyle = false;
   let inAge = false; // AGE: age ke number ko day / year ke saath confuse na karein
+  let inSvg = false; // CURVE: SVG ke andar span nahi chalta
   let done = false;
 
   return parts
     .map((part) => {
       if (done) return part;
       if (part.startsWith("<")) {
-        if (/^<style[\s>]/i.test(part)) inStyle = true;
+        if (/^<svg[\s>]/i.test(part)) inSvg = true;
+        else if (/^<\/svg/i.test(part)) inSvg = false;
+        else if (/^<style[\s>]/i.test(part)) inStyle = true;
         else if (/^<\/style/i.test(part)) inStyle = false;
         else if (/^<span[^>]*\bage-value\b/.test(part)) inAge = true;
         else if (inAge && /^<\/span/i.test(part)) inAge = false;
         return part;
       }
-      if (inStyle || inAge) return part;
+      if (inStyle || inAge || inSvg) return part;
       const index = part.indexOf(value);
       if (index === -1) return part;
       done = true;
@@ -95,10 +98,13 @@ const wrapEditable = (html = "", formData = {}) => {
   const wrapBlock = (cls, key) =>
     rendered.replace(
       new RegExp(`<div class="${cls}"([^>]*)>([\\s\\S]*?)</div>`, "g"),
-      (_m, attrs, content) =>
-        `<div class="${cls}"${attrs}>
+      (match, attrs, content) => {
+        // CURVE: curved block mein SVG hota hai, use span mein wrap nahi karte
+        if (content.includes("<svg")) return match;
+        return `<div class="${cls}"${attrs}>
           <span class="editable" data-field="${key}">${content.trim()}</span>
-        </div>`,
+        </div>`;
+      },
     );
 
   rendered = wrapBlock("address", "address");
@@ -108,9 +114,11 @@ const wrapEditable = (html = "", formData = {}) => {
 };
 
 const renderTemplate = (templateHtml = "", rawData = {}, formData) => {
+  // AGE: {{age}} ko editable span mein lapeto, lekin SVG (curved text) ke andar nahi
   const prepared = templateHtml.replace(
-    /{{\s*age\s*}}/g,
-    '<span class="editable age-value" data-field="age">{{age}}</span>',
+    /(<svg[\s\S]*?<\/svg>)|{{\s*age\s*}}/g,
+    (match, svg) =>
+      svg ? svg : '<span class="editable age-value" data-field="age">{{age}}</span>',
   );
 
   const withConditionals = prepared.replace(
@@ -236,6 +244,168 @@ const bakeObjectFit = async (container) => {
   return () => restores.forEach((restore) => restore());
 };
 
+/* ------------------------------------------------------------------
+   CURVED TEXT -> DOWNLOAD FIX
+   html2canvas SVG ko alag image bana ke draw karta hai. Us image mein page ka CSS
+   (font-family, fill, stroke, --curve scaleY, drop-shadow) aur Google Fonts nahi jaate,
+   isliye download mein font / curve bigad jaata tha.
+   Download se pehle har .curve-svg ko ek standalone SVG image se badalte hain jisme:
+     - font base64 embed hai
+     - computed styles inline hain
+     - --curve ka scaleY seedha path ki geometry mein bake hai
+   Capture ke baad original SVG wapas laga dete hain.
+------------------------------------------------------------------- */
+const fontCssCache = new Map();
+const SKIP_SUBSETS =
+  /cyrillic|greek|vietnamese|hebrew|arabic|thai|korean|japanese|chinese|math|symbols/i;
+
+const blobToDataUrl = (blob) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+
+// Google Fonts CSS ko fetch karke har @font-face ka woff2 base64 mein badal deta hai
+const buildEmbeddedFontCss = async (fontUrls = []) => {
+  const chunks = await Promise.all(
+    fontUrls.map(async (url) => {
+      if (fontCssCache.has(url)) return fontCssCache.get(url);
+      let result = "";
+      try {
+        const css = await (await fetch(url)).text();
+        const blocks =
+          css.match(/(?:\/\*[^*]*\*\/\s*)?@font-face\s*\{[^}]*\}/g) || [];
+        const kept = blocks.filter((block) => {
+          const label = (block.match(/\/\*\s*([^*]*?)\s*\*\//) || [])[1] || "";
+          return !SKIP_SUBSETS.test(label);
+        });
+        const converted = await Promise.all(
+          kept.map(async (block) => {
+            const hit = block.match(/url\((['"]?)(https?:[^)'"]+)\1\)/);
+            if (!hit) return block;
+            try {
+              const res = await fetch(hit[2]);
+              const dataUrl = await blobToDataUrl(await res.blob());
+              return block.replace(hit[2], dataUrl);
+            } catch {
+              return "";
+            }
+          }),
+        );
+        result = converted.join("\n");
+      } catch (err) {
+        console.warn("Font embed failed:", url, err);
+      }
+      if (result) fontCssCache.set(url, result);
+      return result;
+    }),
+  );
+  return chunks.join("\n");
+};
+
+const escapeXml = (value) =>
+  toText(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const bakeCurvedText = async (container, fontUrls = []) => {
+  const svgs = [...container.querySelectorAll("svg.curve-svg")];
+  if (!svgs.length) return () => {};
+
+  const fontCss = await buildEmbeddedFontCss(fontUrls);
+  const restores = [];
+
+  for (const svg of svgs) {
+    try {
+      const pathEl = svg.querySelector(".curve-path");
+      const textEl = svg.querySelector("text");
+      const textPath = svg.querySelector("textPath");
+      const rect = svg.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      if (!pathEl || !textEl || !textPath || !rect.width || !vb.width) continue;
+
+      // screen px per SVG unit
+      const sx = rect.width / vb.width;
+
+      // --curve ka scaleY computed matrix se, phir path ki geometry mein bake
+      const transform = getComputedStyle(pathEl).transform;
+      const k = transform && transform !== "none" ? new DOMMatrixReadOnly(transform).d : 1;
+      const nums = (pathEl.getAttribute("d") || "").match(/-?\d*\.?\d+/g)?.map(Number) || [];
+      if (nums.length !== 6) continue;
+      const [x0, y0, cx, cy, x1, y1] = nums;
+      const top = pathEl.getBBox().y; // transform-origin: center top
+      const ty = (y) => Math.round((top + (y - top) * k) * 100) / 100;
+      const bakedD = `M ${x0} ${ty(y0)} Q ${cx} ${ty(cy)} ${x1} ${ty(y1)}`;
+
+      // computed text style
+      const cs = getComputedStyle(textEl);
+      const fontSize = parseFloat(cs.fontSize) || 20;
+      const pad = fontSize * 1.5; // arc ke kinare clip na hon
+      const strokeWidth = parseFloat(cs.strokeWidth) || 0;
+      const textCss = [
+        `font-family: ${cs.fontFamily};`,
+        `font-size: ${fontSize}px;`,
+        `font-weight: ${cs.fontWeight};`,
+        `font-style: ${cs.fontStyle};`,
+        cs.letterSpacing && cs.letterSpacing !== "normal"
+          ? `letter-spacing: ${parseFloat(cs.letterSpacing) / sx}px;`
+          : "",
+        `fill: ${cs.fill};`,
+        strokeWidth > 0
+          ? `stroke: ${cs.stroke}; stroke-width: ${strokeWidth}px; stroke-linejoin: round; paint-order: stroke fill;`
+          : "",
+      ].join(" ");
+
+      // drop-shadow (shadowSize) ko SVG filter bana do
+      const shadow = getComputedStyle(svg).filter.match(
+        /drop-shadow\(\s*(rgba?\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/,
+      );
+      const filterDef = shadow
+        ? `<filter id="sh" x="-30%" y="-60%" width="160%" height="240%"><feDropShadow dx="${
+            Number(shadow[2]) / sx
+          }" dy="${Number(shadow[3]) / sx}" stdDeviation="${
+            Number(shadow[4]) / 2 / sx
+          }" flood-color="${shadow[1]}"/></filter>`
+        : "";
+
+      const imgW = (vb.width + pad * 2) * sx;
+      const imgH = (vb.height + pad * 2) * sx;
+
+      const markup =
+        `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
+        `width="${imgW}" height="${imgH}" viewBox="${vb.x - pad} ${vb.y - pad} ${
+          vb.width + pad * 2
+        } ${vb.height + pad * 2}">` +
+        `<defs><style>${fontCss}\n.t{${textCss}}</style>${filterDef}` +
+        `<path id="p" d="${bakedD}" fill="none"/></defs>` +
+        `<text class="t"${shadow ? ' filter="url(#sh)"' : ""}>` +
+        `<textPath href="#p" xlink:href="#p" startOffset="50%" text-anchor="middle">${escapeXml(
+          textPath.textContent,
+        )}</textPath></text></svg>`;
+
+      const img = new window.Image();
+      img.alt = "";
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+      img.style.cssText = `display:block;width:${imgW}px;height:${imgH}px;max-width:none;margin:${
+        -pad * sx
+      }px ${-pad * sx}px;`;
+      await img.decode();
+
+      svg.replaceWith(img);
+      restores.push(() => img.replaceWith(svg));
+    } catch (err) {
+      // fail hone par original SVG hi rehne do
+      console.warn("bakeCurvedText skipped:", err);
+    }
+  }
+
+  return () => restores.forEach((restore) => restore());
+};
+
 // Builder preview jaisa hi: string formats poore month span mein jaate hain
 const getDateParts = (dateString, caseNo, split) => {
   if (split) {
@@ -260,6 +430,18 @@ const PLACEHOLDERS = {
   name2: "Name 2",
   age: "Age",
 };
+
+// Curved element ka box builder jitna hi rahe (extra padding / min-height na aaye)
+const CURVE_FIX_CSS = `
+.template-container .editborder:has(> .curve-svg) {
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+.template-container .curve-svg {
+  display: block;
+  margin: 0;
+}
+`;
 
 /* ---------- component ---------- */
 const DynamicTemplateRenderer = () => {
@@ -676,9 +858,23 @@ const DynamicTemplateRenderer = () => {
 
   const handleEditableClick = useCallback(
     (field, node) => {
+      // Already editing: listeners dobara add na hon
+      if (node.dataset.editing === "true") return;
+
       const isAge = field === "age";
       const charLimit =
         parseInt(templateMeta?.charLimits?.[field], 10) || (isAge ? 3 : Infinity);
+
+      /*
+        CURVE: curved text SVG ke andar hota hai, wo contentEditable nahi ho sakta.
+        Edit ke waqt SVG hata ke plain text dikhate hain, blur par SVG wapas lagate hain.
+      */
+      const isCurved = !!node.querySelector(".curve-svg");
+      const savedHTML = isCurved ? node.innerHTML : null;
+      if (isCurved) {
+        node.innerText = formData[field] || "";
+      }
+
       node.contentEditable = "true";
       node.dataset.editing = "true";
       node.classList.add("editing");
@@ -691,10 +887,10 @@ const DynamicTemplateRenderer = () => {
 
       if (isEmpty || isPlaceholder) {
         node.innerText = "";
-        setCaretAtEnd(node);
       }
 
       node.focus();
+      setCaretAtEnd(node);
 
       const onKeyDown = (ev) => {
         const printable =
@@ -735,7 +931,7 @@ const DynamicTemplateRenderer = () => {
           ev.preventDefault();
           node.blur();
         } else if (ev.key === "Escape") {
-          node.innerText = formData[field] || (isAge ? PLACEHOLDERS.age : "");
+          node.innerText = formData[field] || (isAge && !isCurved ? PLACEHOLDERS.age : "");
           node.blur();
         }
       };
@@ -799,11 +995,14 @@ const DynamicTemplateRenderer = () => {
           }
         } else if (isAge) {
           value = onlyDigits(value).slice(0, charLimit);
-          // khaali chhoda to placeholder wapas dikhe
-          if (!value) el.innerText = PLACEHOLDERS.age;
+          // khaali chhoda to placeholder wapas dikhe (curved mein SVG wapas aa jayega)
+          if (!value && !isCurved) el.innerText = PLACEHOLDERS.age;
         } else {
           if (value.length > charLimit) value = value.slice(0, charLimit);
         }
+
+        // CURVE: SVG wapas lagao, phir React naya text render kar dega
+        if (isCurved) el.innerHTML = savedHTML;
 
         setFormData((prev) => ({ ...prev, [field]: value }));
 
@@ -835,11 +1034,11 @@ const DynamicTemplateRenderer = () => {
       const field = editable.dataset.field;
       if (!field) return;
 
-      // AGE: prefix / suffix ("th Birthday") par click ho to bhi sirf number wala span edit ho
+      // AGE: prefix / suffix ("th Birthday") par click ho to bhi sirf number wala span edit ho.
+      // Curved age mein inner span hota hi nahi, to div khud edit hoga.
       if (field === "age" && !editable.classList.contains("age-value")) {
         const inner = editable.querySelector('[data-field="age"].age-value');
-        if (!inner) return;
-        editable = inner;
+        if (inner) editable = inner;
       }
 
       if (["date", "day", "month", "year"].includes(field)) {
@@ -866,6 +1065,11 @@ const DynamicTemplateRenderer = () => {
 
     setSaving(true);
 
+    // CURVE: curved text ko standalone SVG image bana do (font + style embed), warna download mein bigadta hai
+    const restoreCurves = await bakeCurvedText(
+      templateRef.current,
+      templateMeta?.fontUrls || [],
+    );
     const restorePhotos = await bakeObjectFit(templateRef.current);
     let blob;
     try {
@@ -874,6 +1078,7 @@ const DynamicTemplateRenderer = () => {
       ]);
     } finally {
       restorePhotos();
+      restoreCurves();
     }
 
     if (!blob) {
@@ -1096,6 +1301,9 @@ const DynamicTemplateRenderer = () => {
               }}
               style={{
                 width: "100%",
+                // Builder jaisa: bg ko template ke (W x H) ratio me hi dikhao, taaki text aur bg same height par rahein
+                height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
+                objectFit: "fill",
                 display: "block",
                 filter: imgBlurred ? "blur(12px)" : "none",
                 transform: imgBlurred ? "scale(1.03)" : "scale(1)",
@@ -1112,6 +1320,9 @@ const DynamicTemplateRenderer = () => {
           {templateMeta?.cssCode && (
             <style dangerouslySetInnerHTML={{ __html: templateMeta.cssCode }} />
           )}
+
+          {/* Curved text ke box ki extra height / padding hatane ke liye */}
+          <style dangerouslySetInnerHTML={{ __html: CURVE_FIX_CSS }} />
 
           {!loading && renderedHTML && (
             <div
