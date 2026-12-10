@@ -6,10 +6,7 @@ import guestIcon from "@/assets/venuelanding/guest.svg";
 import galleryIcon from "@/assets/venuelanding/galleryicon.svg";
 import { FaArrowRightLong } from "react-icons/fa6";
 import Image from "next/image";
-import {
-  BASE_URL,
-  VENUE_PUBLIC_LISTING,
-} from "@/utils/apiconstants";
+import { BASE_URL, VENUE_PUBLIC_LISTING } from "@/utils/apiconstants";
 import { fetchWithError } from "@/utils/fetchWithError";
 import { getPageCache, setPageCache } from "@/utils/scrollDataCache";
 
@@ -22,14 +19,60 @@ const pushToDataLayer = (eventName, params = {}) => {
   window.dataLayer.push({ event: eventName, ...params });
 };
 
-const getCacheKey = (eventType, venueType, guestCapacity, city, locality) =>
+const getLocalityList = (locality) => {
+  if (!locality) return [];
+  if (Array.isArray(locality)) {
+    return locality
+      .map((item) => {
+        if (typeof item === "string") return item.trim();
+        if (item && typeof item === "object") {
+          return (
+            item.name ||
+            item.label ||
+            item.value ||
+            item.locality ||
+            ""
+          ).trim();
+        }
+        return "";
+      })
+      .filter(Boolean);
+  }
+  if (typeof locality === "string") {
+    return locality
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  if (typeof locality === "object") {
+    const val =
+      locality.name ||
+      locality.label ||
+      locality.value ||
+      locality.locality ||
+      "";
+    return val.trim() ? [val.trim()] : [];
+  }
+  return [];
+};
+
+const getCacheKey = (eventType, venueType, guestCapacity, city, localityArr) =>
   `venue-list-${JSON.stringify({
     eventType,
     venueType,
     guestCapacity,
     city,
-    locality: locality || null,
+    locality: localityArr.length > 0 ? [...localityArr].sort() : null,
   })}`;
+
+// const getCacheKey = (eventType, venueType, guestCapacity, city, locality) =>
+//   `venue-list-${JSON.stringify({
+//     eventType,
+//     venueType,
+//     guestCapacity,
+//     city,
+//     locality: locality || null,
+//   })}`;
 
 const getVenueRoute = (city) =>
   city ? `/${city.toLowerCase()}/venue-list/venue` : "/venue-list/venue";
@@ -58,14 +101,15 @@ const VenueList = ({
   search,
   initialVenues = null,
 }) => {
-  const localityValue = getLocalityValue(locality);
+  const localityList = useMemo(() => getLocalityList(locality), [locality]);
+  const localityParam = localityList.join(",");
 
   const cacheKey = getCacheKey(
     eventType,
     venueType,
     guestCapacity,
     city,
-    localityValue,
+    localityList,
   );
 
   const cached = typeof window !== "undefined" ? getPageCache(cacheKey) : null;
@@ -95,7 +139,7 @@ const VenueList = ({
     const message = encodeURIComponent(
       `Hi, give me offline booking support for venue services${
         cityName ? ` in ${cityName}` : ""
-      }.`
+      }.`,
     );
 
     return `https://wa.me/91${WHATSAPP_PHONE}?text=${message}`;
@@ -121,7 +165,7 @@ const VenueList = ({
       venueType,
       guestCapacity,
       city,
-      localityValue,
+      localityList,
     );
     const existing = typeof window !== "undefined" ? getPageCache(key) : null;
 
@@ -145,7 +189,7 @@ const VenueList = ({
     if (venueType && venueType !== "all") params.append("venueType", venueType);
     if (guestCapacity) params.append("guestCapacity", guestCapacity);
     if (city) params.append("city", city);
-    if (localityValue) params.append("locality", localityValue);
+    if (localityParam) params.append("locality", localityParam);
 
     let cancelled = false;
 
@@ -165,7 +209,7 @@ const VenueList = ({
     return () => {
       cancelled = true;
     };
-  }, [eventType, venueType, guestCapacity, city, localityValue]);
+  }, [eventType, venueType, guestCapacity, city, localityParam]);
 
   const filteredVenues = useMemo(() => {
     const q = (search || "").trim().toLowerCase();
@@ -369,14 +413,15 @@ const VenueList = ({
                   </p>
 
                   <div className="venue-card-btn-ctn">
-                    <div onClick={(e) => {
+                    <div
+                      onClick={(e) => {
                         e.stopPropagation();
                         pushToDataLayer("view_venue_package_click", {
                           ...gtmPayload,
                           button_name: "View Package",
                         });
                       }}
-                      >
+                    >
                       <span className="venue-menu-btn">
                         View Package{" "}
                         <FaArrowRightLong className="menu-button-arrow" />

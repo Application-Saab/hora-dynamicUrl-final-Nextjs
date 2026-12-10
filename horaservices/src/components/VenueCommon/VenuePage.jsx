@@ -33,6 +33,7 @@ import {
 import HeadPhoneIcon from "../../assets/venue/calling_headphone_icon.svg";
 import WatsappIcon from "../../assets/venue/check_availability_wa.svg";
 import Image from "next/image";
+import VenueAvailabilityModal from "./VenueAvailabilityModal";
 
 // GTM dataLayer push (inline helper — no extra file needed)
 const pushToDataLayer = (eventName, params = {}) => {
@@ -71,6 +72,7 @@ const VenuePage = ({
   const [skipRsvpCheck, setSkipRsvpCheck] = useState(true);
   const [openTerms, setOpenTerms] = useState(false);
   const [open, setOpen] = useState(false);
+  const [showAvailabilityModal, setShowAvailabilityModal] = useState(false);
 
   const intro = eventDetails?.description || "";
   const words = intro ? intro.split(" ") : [];
@@ -302,21 +304,38 @@ const VenuePage = ({
   const PHONE = "7338584828";
 
   const handleEnquire = () => {
-    trackWhatsAppButtonClick(MARKETING_EVENTS.WHATSAPP_BUTTONS.CHECK_AVAILABILITY_VENUE_INNER, {
+    const gtmPayload = {
+      venue_id: eventDetails?._id || "",
+      venue_name: eventDetails?.venueName || "",
+      venue_city: eventDetails?.city || city || "",
+      venue_locality: eventDetails?.locality || "",
+      page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    };
+    pushToDataLayer("check_availability_click", {
+      ...gtmPayload,
       button_name: "Check Availability",
-      button_type: "check_availibility_venue_address_section",
-      page_path: window.location.pathname,
+      button_type: "whatsapp",
+      button_location: "venue_detail_address_section",
     });
-    trackWAClicks();
-
-    const message = `Hi, I want to book your venue & need more info${
-      propCity ? ` for ${propCity}` : ""
-    }!`;
-
-    window.open(
-      `https://wa.me/91${PHONE}?text=${encodeURIComponent(message)}`,
-      "_blank",
+    trackWhatsAppButtonClick(
+      MARKETING_EVENTS.WHATSAPP_BUTTONS.CHECK_AVAILABILITY_VENUE_INNER,
+      {
+        button_name: "Check Availability",
+        button_type: "check_availibility_venue_address_section",
+        page_path: window.location.pathname,
+      },
     );
+    trackWAClicks();
+    setShowAvailabilityModal(true);
+
+    // const message = `Hi, I want to book your venue & need more info${
+    //   propCity ? ` for ${propCity}` : ""
+    // }!`;
+
+    // window.open(
+    //   `https://wa.me/91${PHONE}?text=${encodeURIComponent(message)}`,
+    //   "_blank",
+    // );
   };
 
   // Sirf tab full loader jab kuch bhi data na ho
@@ -395,7 +414,8 @@ const VenuePage = ({
                         bestRating: "5",
                       },
                       author: { "@type": "Person", name: "Priya S." },
-                      reviewBody: "Absolutely loved the venue! Perfect for our birthday celebration. The staff was helpful and the ambiance was great.",
+                      reviewBody:
+                        "Absolutely loved the venue! Perfect for our birthday celebration. The staff was helpful and the ambiance was great.",
                     },
                     {
                       "@type": "Review",
@@ -405,7 +425,8 @@ const VenuePage = ({
                         bestRating: "5",
                       },
                       author: { "@type": "Person", name: "Rahul M." },
-                      reviewBody: "Great venue for a private event. Spacious, well-decorated, and easy to book through HORA.",
+                      reviewBody:
+                        "Great venue for a private event. Spacious, well-decorated, and easy to book through HORA.",
                     },
                   ],
                 },
@@ -572,7 +593,11 @@ const VenuePage = ({
             </div>
 
             {/* Right: WhatsApp Button */}
-            <button type="button" className="venue-chat-banner-wa-btn" onClick={handleEnquire}>
+            <button
+              type="button"
+              className="venue-chat-banner-wa-btn"
+              onClick={handleEnquire}
+            >
               <Image
                 src={WatsappIcon}
                 alt="WA"
@@ -616,6 +641,13 @@ const VenuePage = ({
         fromVenue={true}
         isOpen={showGuestLoginModal}
         onClose={() => setShowGuestLoginModal(false)}
+      />
+
+      {/* Availability Calendar Popup */}
+      <VenueAvailabilityModal
+        isOpen={showAvailabilityModal}
+        onClose={() => setShowAvailabilityModal(false)}
+        eventData={eventDetails}
       />
     </>
   );

@@ -1039,7 +1039,7 @@ const VenueWallSection = ({
         onClick={() => setShowActionMenu((prev) => !prev)}
       />
       */}
-                    <button
+                    {/* <button
                       type="button"
                       className="venue-img-pop-more-btn"
                       aria-label="More options"
@@ -1048,18 +1048,12 @@ const VenueWallSection = ({
                       <span />
                       <span />
                       <span />
-                    </button>
+                    </button> */}
 
-                    {showActionMenu && (
+                    {/* {showActionMenu && (
                       <div className="venue-img-pop-menu">
-                        {/* <div className="venue-img-pop-menu-item venue-img-pop-shared-by">
-                          <strong>Shared by</strong>
-                          <p>{currentImage?.postByName || "Unknown User"}</p>
-                        </div> */}
-
+                    
                         <div className="venue-img-pop-menu-inner">
-                          {/* ...purana commented Add to Folder / Download / Delete code yahin rahega... */}
-
                           <div
                             onClick={() => {
                               if (!currentImage) return;
@@ -1068,7 +1062,6 @@ const VenueWallSection = ({
                             }}
                             className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
                           >
-                            {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
                             <Image
                               src={whiteShareIcon}
                               alt="Share"
@@ -1079,7 +1072,7 @@ const VenueWallSection = ({
                           </div>
                         </div>
                       </div>
-                    )}
+                    )} */}
                   </div>
                 )}
                 renderFooter={(currentImage, index) => {

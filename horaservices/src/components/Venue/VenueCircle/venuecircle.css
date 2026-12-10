@@ -11,7 +11,7 @@
   /* padding: 8px; */
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  margin-left: 6px;
+  /* margin-left: 6px; */
 }
 
 .venue-scroll::-webkit-scrollbar {

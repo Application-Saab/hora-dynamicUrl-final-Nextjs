@@ -13,7 +13,7 @@ const VenueCircle = ({ active, onSelect, citySlug }) => {
     const path =
       v.id === "all"
         ? `/${cityPart}/venue-list`
-        : `/${cityPart}/venue-list/${v.slug}`;
+        : `/${cityPart}/venue-list?venueType=${v.slug}`;
 
     router.push(path);
   };

@@ -74,13 +74,17 @@
   padding: clamp(4.97px, 1.552vw, 7.45px) clamp(8.14px, 2.545vw, 12.21px);
   box-shadow: 0px 4px 4px 0px #97538c1a;
   cursor: pointer;
+  max-width: 155px;
+  flex-shrink: 0;
 }
 
 .vsb-locality-text {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   color: #924286;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .vsb-dropdown-card {
@@ -159,6 +163,14 @@
   z-index: 10000;
   display: flex;
   align-items: end;
+  justify-content: center;
+}
+
+.vsb-modal-count-badge {
+  margin-left: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #97538c;
 }
 
 .vsb-modal-card {
@@ -234,7 +246,18 @@
   border-radius: 6px !important;
 }
 
+
+
+/* Search Bar + Apply Button Row inside Modal */
+.vsb-modal-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .vsb-modal-input-box {
+  flex: 1;
   height: 42px;
   background: #ffffff;
   border-radius: 10.38px;
@@ -242,9 +265,34 @@
   align-items: center;
   padding: 0 8px;
   gap: 10px;
-  margin-bottom: 12px;
   border: 1.04px solid #e9e9e9;
   box-shadow: 0px 4px 4px 0px #00000005;
+  min-width: 0;
+}
+
+.vsb-modal-apply-btn {
+  height: 42px;
+  padding: 0 16px;
+  background: #97538c;
+  color: #ffffff;
+  border: none;
+  border-radius: 10.38px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0px 4px 8px rgba(151, 83, 140, 0.22);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.vsb-modal-apply-btn:hover {
+  background: #834278;
+}
+
+.vsb-modal-apply-btn:active {
+  transform: scale(0.97);
 }
 
 .vsb-locality-list {
@@ -261,11 +309,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 9.5px 12.54px;
   border: 1px solid #e7dce5;
   border-radius: 10px;
   cursor: pointer;
+  background: #ffffff;
   transition: all 0.15s ease;
+  user-select: none;
 }
 
 .vsb-locality-item:hover {
@@ -273,11 +324,41 @@
   border-color: #924286;
 }
 
+.vsb-locality-item.selected {
+  background: #faf3f9;
+  border-color: #97538c;
+}
+
 .vsb-locality-name {
   font-family: "Inter", sans-serif;
   font-size: 14px;
-  color: #848181;
+  color: #6f6c6c;
   font-weight: 400;
+  flex: 1;
+}
+
+.vsb-locality-item.selected .vsb-locality-name {
+  color: #7b3e74;
+  font-weight: 500;
+}
+
+/* Custom Checkbox inside Locality Box */
+.vsb-locality-checkbox {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  border: 1.5px solid #cbb5c7;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.vsb-locality-checkbox.checked {
+  background: #97538c;
+  border-color: #97538c;
 }
 
 .vsb-section-label {
@@ -341,4 +422,78 @@
 
 .thin-scroll-design::-webkit-scrollbar-thumb:hover {
   background: #97538C;
+}
+
+/* Active Filter Pills Row */
+.vsb-active-filters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 10px auto;
+}
+
+.vsb-pills-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.vsb-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #97538c1a;
+  color: #97538c;
+  border: none;
+  border-radius: 33px;
+  padding: clamp(6px, 1.78vw, 7px) clamp(8px, 2.54vw, 10px);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.vsb-pill-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: #97538c;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* opacity: 0.8; */
+  /* transition: opacity 0.15s ease; */
+}
+
+.vsb-pill-remove:hover {
+  opacity: 1;
+}
+
+.vsb-clear-all-btn {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: #97538c;
+  font-family: "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vsb-clear-all-btn:hover {
+  color: #97538c;
 }

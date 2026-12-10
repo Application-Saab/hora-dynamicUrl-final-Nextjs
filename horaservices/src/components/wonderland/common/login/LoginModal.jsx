@@ -18,6 +18,7 @@ import { useUserDetailsStore } from "@/hooks/UserDetailsContext";
 import axiosApi from "@/utils/axiosApi";
 import { safeGetItem, safeSetItem } from "@/utils/safeStorage";
 import { WHATSAPP_API_TOKEN } from "@/utils/constants";
+import { sendWelcomeMessage } from "@/utils/loginWhatsapplogic";
 
 const LoginModal = ({
   isOpen,
@@ -222,7 +223,7 @@ const LoginModal = ({
   ]);
 
   // Send welcome WhatsApp message
-  const sendWelcomeMessage = async (mobileNumber, link) => {
+  const sendWelcomeMessageCapsule = async (mobileNumber, link) => {
     if (!mobileNumber) return false;
 
     const formattedNumber = mobileNumber.toString().startsWith("+91")
@@ -399,10 +400,14 @@ const LoginModal = ({
             assignVisitorToUserId(data?._id, visitorid);
 
             if (fromCapsule) {
-              sendWelcomeMessage(phone, link);
+              sendWelcomeMessageCapsule(phone, link);
             }
 
-            if (!fromCapsule && !isWonderlandInternational) {
+            if(fromVenue){
+              sendWelcomeMessage(phone);
+            }
+
+            if (!fromCapsule && !isWonderlandInternational && !fromVenue) {
               sendWelcomeMessageWonderland(phone);
             }
 
@@ -575,10 +580,14 @@ const LoginModal = ({
         safeSetItem("userName", data?.name);
 
         if (fromCapsule) {
-          sendWelcomeMessage(phone, link);
+          sendWelcomeMessageCapsule(phone, link);
         }
 
-        if (!fromCapsule && !isWonderlandInternational) {
+        if(fromVenue){
+          sendWelcomeMessage(phone);
+        }
+
+        if (!fromCapsule && !isWonderlandInternational && !fromVenue) {
           sendWelcomeMessageWonderland(phone);
         }
 

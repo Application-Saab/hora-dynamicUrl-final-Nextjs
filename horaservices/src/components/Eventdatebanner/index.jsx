@@ -50,6 +50,7 @@ export default function EventDateBanner({
   pincode,
   city,
   eventTitle = "",
+  fromVenue = false,
 }) {
   const { dateResolved, setDateResolved } = useDateGate();
 
@@ -192,7 +193,7 @@ export default function EventDateBanner({
       </Head>
 
       {showBanner && (
-        <div className="edb-banner">
+        <div className="edb-banner" style={{ width: fromVenue ? "100%" : "95%" }}>
           {/* Background SVG (gradient + balloons illustration) */}
           <Image
             src={bannerBg}
