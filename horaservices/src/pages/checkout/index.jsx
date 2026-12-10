@@ -1,5 +1,11 @@
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useState,
+  useRef,
+  useCallback,
+} from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-time-picker/dist/TimePicker.css";
@@ -42,6 +48,8 @@ import {
   MARKETING_EVENTS,
   trackWhatsAppButtonClick,
 } from "@/utils/marketingEvents";
+import { isVideoEntry, resolveMediaUrl } from "@/utils/DecorationGridHelpers";
+import SmartVideoPlayer from "@/components/SmartVideoPlayer";
 
 // Safe parse helpers
 const safeJsonParse = (value, fallback) => {
@@ -70,6 +78,157 @@ const Checkout = () => {
   const [selectedProduct, setSelectedProduct] = useState({});
   const [selectedCatValue, setSelectedCatValue] = useState({});
   const [selectedAddonsData, setSelectedAddonsData] = useState([]);
+
+  // --- Checkout Product Media Gallery (Videos First -> Images After, Contain + Mirror) ---
+  const [activeMediaSlide, setActiveMediaSlide] = useState(0);
+  const [isMediaPaused, setIsMediaPaused] = useState(false);
+  const checkoutSliderRef = useRef(null);
+  const checkoutVideoRefs = useRef({});
+  const checkoutMirrorRefs = useRef({});
+
+  const checkoutMediaList = useMemo(() => {
+    const vids = [];
+    const imgs = [];
+
+    if (
+      typeof selectedProduct?.featured_image === "string" &&
+      isVideoEntry(selectedProduct.featured_image)
+    ) {
+      const url = resolveMediaUrl(selectedProduct.featured_image);
+      if (url) vids.push({ type: "video", url });
+    }
+
+    const rawList =
+      Array.isArray(selectedProduct?.featured_images) &&
+      selectedProduct.featured_images.length > 0
+        ? selectedProduct.featured_images
+        : Array.isArray(selectedProduct?.featured_image)
+          ? selectedProduct.featured_image
+          : selectedProduct?.featured_image
+            ? [selectedProduct.featured_image]
+            : [];
+
+    rawList.forEach((entry) => {
+      const url = resolveMediaUrl(entry);
+      if (!url) return;
+      if (isVideoEntry(entry)) {
+        if (!vids.some((v) => v.url === url)) {
+          vids.push({ type: "video", url });
+        }
+      } else {
+        imgs.push({ type: "image", url });
+      }
+    });
+
+    const combined = [...vids, ...imgs];
+    return combined.length > 0
+      ? combined
+      : [{ type: "image", url: "/default-image.webp" }];
+  }, [selectedProduct]);
+
+  const isMultiCheckoutMedia = checkoutMediaList.length > 1;
+  const currentCheckoutMedia =
+    checkoutMediaList[activeMediaSlide] || checkoutMediaList[0];
+  const isCurrentCheckoutSlideVideo = currentCheckoutMedia?.type === "video";
+
+  const goToCheckoutSlide = useCallback((index) => {
+    setActiveMediaSlide(index);
+    if (checkoutSliderRef.current) {
+      checkoutSliderRef.current.scrollTo({
+        left: index * checkoutSliderRef.current.clientWidth,
+        behavior: "smooth",
+      });
+    }
+  }, []);
+
+  // Product load/change hone par slide 0 par reset
+  useEffect(() => {
+    setActiveMediaSlide(0);
+    if (checkoutSliderRef.current) {
+      checkoutSliderRef.current.scrollTo({ left: 0, behavior: "auto" });
+    }
+  }, [selectedProduct?._id]);
+
+  // Active slide video play / inactive pause + reset
+  useEffect(() => {
+    checkoutMediaList.forEach((media, idx) => {
+      if (media.type !== "video") return;
+      const mainVid = checkoutVideoRefs.current[idx];
+      const mirrorVid = checkoutMirrorRefs.current[idx];
+
+      if (idx === activeMediaSlide) {
+        if (mainVid) {
+          mainVid.currentTime = 0;
+          mainVid.play().catch(() => {});
+        }
+        if (mirrorVid) {
+          mirrorVid.currentTime = 0;
+          mirrorVid.play().catch(() => {});
+        }
+      } else {
+        if (mainVid) {
+          mainVid.pause();
+          mainVid.currentTime = 0;
+        }
+        if (mirrorVid) {
+          mirrorVid.pause();
+          mirrorVid.currentTime = 0;
+        }
+      }
+    });
+  }, [activeMediaSlide, checkoutMediaList]);
+
+  // Auto-scroll ONLY when current slide is an IMAGE
+  useEffect(() => {
+    if (!isMultiCheckoutMedia || isMediaPaused || isCurrentCheckoutSlideVideo) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      const next = (activeMediaSlide + 1) % checkoutMediaList.length;
+      goToCheckoutSlide(next);
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, [
+    isMultiCheckoutMedia,
+    isMediaPaused,
+    isCurrentCheckoutSlideVideo,
+    activeMediaSlide,
+    checkoutMediaList.length,
+    goToCheckoutSlide,
+  ]);
+
+  const handleCheckoutVideoEnded = (idx) => {
+    if (idx !== activeMediaSlide) return;
+
+    if (checkoutMediaList.length > 1) {
+      const next = (idx + 1) % checkoutMediaList.length;
+      goToCheckoutSlide(next);
+    } else {
+      const mainVid = checkoutVideoRefs.current[idx];
+      const mirrorVid = checkoutMirrorRefs.current[idx];
+      if (mainVid) {
+        mainVid.currentTime = 0;
+        mainVid.play().catch(() => {});
+      }
+      if (mirrorVid) {
+        mirrorVid.currentTime = 0;
+        mirrorVid.play().catch(() => {});
+      }
+    }
+  };
+
+  const handleCheckoutManualScroll = () => {
+    if (!checkoutSliderRef.current) return;
+    const { scrollLeft, clientWidth } = checkoutSliderRef.current;
+    if (clientWidth > 0) {
+      const index = Math.round(scrollLeft / clientWidth);
+      if (index !== activeMediaSlide && index < checkoutMediaList.length) {
+        setActiveMediaSlide(index);
+      }
+    }
+  };
 
   useEffect(() => {
     if (
@@ -805,13 +964,97 @@ const Checkout = () => {
             Product Details
           </h3>
           <div className="">
-            <Image
+            {/* <Image
               className="checkoutRightImg"
               src={getDecorationImageUrl(selectedProduct)}
               alt={selectedProduct?.name || "Decoration product"}
               width={300}
               height={300}
-            />
+            /> */}
+
+            <div
+              className="decor-checkout-media-box"
+              onMouseEnter={() => setIsMediaPaused(true)}
+              onMouseLeave={() => setIsMediaPaused(false)}
+              onTouchStart={() => setIsMediaPaused(true)}
+              onTouchEnd={() => setIsMediaPaused(false)}
+            >
+              <div
+                className="decor-checkout-media-track"
+                ref={checkoutSliderRef}
+                onScroll={handleCheckoutManualScroll}
+              >
+                {checkoutMediaList.map((media, idx) => (
+                  <div className="decor-checkout-media-slide" key={idx}>
+                    {media.type === "video" ? (
+                      <div className="decor-checkout-video-wrap">
+                        {/* Side empty space mirror effect */}
+                        {/* <video
+                          ref={(el) => {
+                            checkoutMirrorRefs.current[idx] = el;
+                          }}
+                          src={media.url}
+                          className="decor-checkout-video-mirror"
+                          muted
+                          playsInline
+                          preload="metadata"
+                          aria-hidden="true"
+                        />
+
+                        <video
+                          ref={(el) => {
+                            checkoutVideoRefs.current[idx] = el;
+                          }}
+                          src={media.url}
+                          className="decor-checkout-video-contain"
+                          muted
+                          playsInline
+                          preload="metadata"
+                          onEnded={() => handleCheckoutVideoEnded(idx)}
+                        /> */}
+                        <SmartVideoPlayer
+                          src={media.url}
+                          isActive={activeMediaSlide === idx}
+                          defaultMuted={true}
+                          showBottomBar={true}
+                          showCenterPlayBtn={true}
+                          // showMutePill={true}
+                          bottomOffset={isMultiCheckoutMedia ? 8 : 8}
+                          onEnded={() => handleCheckoutVideoEnded(idx)}
+                          volumeIconHeight={13}
+                          volumeIconWidth={21}
+                          isCheckoutPage={true}
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        className="decor-checkout-media-img"
+                        src={media.url}
+                        alt={`${selectedProduct?.name || "Decoration product"} - ${idx + 1}`}
+                        width={300}
+                        height={300}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {isMultiCheckoutMedia && (
+                <div className="decor-checkout-media-dots">
+                  {checkoutMediaList.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`decor-checkout-media-dot ${
+                        activeMediaSlide === idx ? "active" : ""
+                      }`}
+                      onClick={() => goToCheckoutSlide(idx)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
 
             <div>
               {/* <label>Product Name :</label> */}

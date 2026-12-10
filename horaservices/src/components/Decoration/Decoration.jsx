@@ -74,7 +74,7 @@ const DecorSlider = dynamic(() => import("@/components/DecorSlider"));
 const ProductSliderSection = dynamic(
   () => import("@/components/ProductSliderSection"),
 );
-const ReviewSlider = dynamic(() => import("@/components/ReviewSection"));
+// const ReviewSlider = dynamic(() => import("@/components/ReviewSection"));
 import {
   birthdayData,
   BabyShowerData,

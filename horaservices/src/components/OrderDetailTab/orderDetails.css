@@ -38,9 +38,9 @@
   padding: 8px;
 }
 .myOrder-decDetailsRight h1 {
- font-family: "Inter", sans-serif;
-font-weight: 600;
-font-size: clamp(15px, calc(18 * 100vw / 393), 21px);
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: clamp(15px, calc(18 * 100vw / 393), 21px);
   color: #312c2c;
   margin-bottom: 5px;
   margin-top: 8px;
@@ -56,41 +56,40 @@ font-size: clamp(15px, calc(18 * 100vw / 393), 21px);
   min-width: 130px;
 }
 
-.order-btn-row{
-display:flex;
-gap:clamp(10px, calc(12 * 100vw / 393), 15px);
-margin-top:10px;
-max-width: 480px;
-    margin: auto;
-
+.order-btn-row {
+  display: flex;
+  gap: clamp(10px, calc(12 * 100vw / 393), 15px);
+  margin-top: 10px;
+  max-width: 480px;
+  margin: auto;
 }
 
-.contact-support-btn{
-flex:1;
-border: clamp(1.5px, calc(2 * 100vw / 393), 2.5px) solid #97538C;
-background:#fff;
-color:#97538C;
-font-weight:600;
-border-radius:clamp(11px, calc(14 * 100vw / 393), 17px);
-padding:clamp(10px, calc(12 * 100vw / 393), 15px) clamp(8px, calc(10 * 100vw / 393), 12px);
-max-width:fit-content;
-font-size:clamp(12px, calc(14 * 100vw / 393), 17px);
-margin:auto;
-cursor:pointer;
+.contact-support-btn {
+  flex: 1;
+  border: clamp(1.5px, calc(2 * 100vw / 393), 2.5px) solid #97538c;
+  background: #fff;
+  color: #97538c;
+  font-weight: 600;
+  border-radius: clamp(11px, calc(14 * 100vw / 393), 17px);
+  padding: clamp(10px, calc(12 * 100vw / 393), 15px)
+    clamp(8px, calc(10 * 100vw / 393), 12px);
+  max-width: fit-content;
+  font-size: clamp(12px, calc(14 * 100vw / 393), 17px);
+  margin: auto;
+  cursor: pointer;
 }
 
-.cancel-order-btn{
-flex:1;
-background:#97538C;
-color:#fff;
-border:none;
-font-weight:600;
-border-radius:clamp(11px, calc(14 * 100vw / 393), 17px);
-padding: 
-clamp(10px, calc(12 * 100vw / 393), 15px)
-clamp(8px, calc(10 * 100vw / 393), 12px);
-font-size: clamp(12px, calc(14 * 100vw / 393), 17px);
-cursor:pointer;
+.cancel-order-btn {
+  flex: 1;
+  background: #97538c;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: clamp(11px, calc(14 * 100vw / 393), 17px);
+  padding: clamp(10px, calc(12 * 100vw / 393), 15px)
+    clamp(8px, calc(10 * 100vw / 393), 12px);
+  font-size: clamp(12px, calc(14 * 100vw / 393), 17px);
+  cursor: pointer;
 }
 .myOrderDetails-heading {
   font-size: 16px;
@@ -98,7 +97,7 @@ cursor:pointer;
   margin-top: 10px;
 }
 .cancellation-policy {
-  background: #E4CDE166;
+  background: #e4cde166;
   padding: 12px;
   border-radius: 14px;
   border: none;
@@ -110,9 +109,9 @@ cursor:pointer;
   gap: 4px;
   align-items: flex-start;
   font-family: "Inter", sans-serif;
-font-weight: 400;
-font-size: clamp(11px, calc(13.17 * 100vw / 393), 15px);
-color: #000000;
+  font-weight: 400;
+  font-size: clamp(11px, calc(13.17 * 100vw / 393), 15px);
+  color: #000000;
 }
 
 .info-icon {
@@ -120,8 +119,8 @@ color: #000000;
 }
 
 .info-icon-img {
-width: clamp(15px, calc(18.81 * 100vw / 393), 23px);
-height: clamp(15px, calc(18.81 * 100vw / 393), 23px);
+  width: clamp(15px, calc(18.81 * 100vw / 393), 23px);
+  height: clamp(15px, calc(18.81 * 100vw / 393), 23px);
   margin-right: 5px;
   flex-shrink: 0;
 }
@@ -133,29 +132,137 @@ height: clamp(15px, calc(18.81 * 100vw / 393), 23px);
   border-top: none;
   border-radius: 10px;
   border-top-left-radius: 0px;
-  border-top-right-radius: 0px ;
+  border-top-right-radius: 0px;
   padding: 8px;
 }
 .myordergoogle-location {
   font-weight: 500;
   cursor: pointer;
   word-wrap: break-word;
-  color: #3856FF;
-  border-bottom: 1px solid #3856FF;
+  color: #3856ff;
+  border-bottom: 1px solid #3856ff;
   font-size: 13.72px;
 }
 .myOrder-cancelOrderBtn {
-  background-color: #97538C;
+  background-color: #97538c;
   color: white;
   border: none;
   padding: 10px 20px;
   border-radius: 9.67px;
   cursor: pointer;
   font-size: 13.54px;
-  margin-bottom: 15px;}
+  margin-bottom: 15px;
+}
 
-    .info-text {
-      flex-grow: 1;
-      min-width: 0;
-      word-break: break-word;
-    }
+.info-text {
+  flex-grow: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* ================= ORDER DETAILS (orderType === 1) MULTI-MEDIA & VIDEO ================= */
+.order-decor-media-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.order-decor-media-track {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.order-decor-media-track::-webkit-scrollbar {
+  display: none;
+}
+
+.order-decor-media-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.order-decor-media-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.order-decor-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 470;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.order-decor-video-mirror {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  filter: blur(20px) brightness(0.75) saturate(1.2);
+  transform: scale(1.12);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.order-decor-video-contain {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  display: block;
+}
+
+.order-decor-media-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 4;
+  padding: 3px 8px;
+}
+
+.order-decor-media-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.order-decor-media-dot.active {
+  width: 20px;
+  height: 7px;
+  border-radius: 10px;
+  background: #97538c;
+}
+
+.order-decor-media-watermark {
+  position: absolute;
+  bottom: 9px;
+  right: 4px;
+  z-index: 5;
+  pointer-events: none;
+}

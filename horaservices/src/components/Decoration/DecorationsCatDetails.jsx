@@ -60,6 +60,7 @@ import { useCity } from "@/utils/cityContext";
 import WhatsAppIcon from "@/app/WhatsAppIconGtm";
 import { ProductPageLoader } from "../PageLoaders/ProductPageLoader";
 import { isVideoEntry, resolveMediaUrl } from "@/utils/DecorationGridHelpers";
+import SmartVideoPlayer from "../SmartVideoPlayer";
 
 // Category-wise reviews. Wedding ke reviews ready ho jayein to yahan add kar do.
 const REVIEWS_BY_CATEGORY = {
@@ -1048,35 +1049,16 @@ function DecorationsCatDetails({
                   onScroll={handleDetailManualScroll}
                 >
                   {detailMediaList.map((media, idx) => (
-                    <div className="detail-carousel-slide" key={idx}>
+                   <div className="detail-carousel-slide" key={idx}>
                       {media.type === "video" ? (
-                        <div className="detail-video-slide-inner">
-                          {/* Blurred X-Axis Mirror Background */}
-                          <video
-                            ref={(el) => {
-                              mirrorRefs.current[idx] = el;
-                            }}
-                            src={media.url}
-                            className="detail-video-mirror-bg"
-                            muted
-                            playsInline
-                            preload="metadata"
-                            aria-hidden="true"
-                          />
-
-                          {/* Full Uncropped Video (Contain) */}
-                          <video
-                            ref={(el) => {
-                              videoRefs.current[idx] = el;
-                            }}
-                            src={media.url}
-                            className="detail-video-contain"
-                            muted
-                            playsInline
-                            preload="metadata"
-                            onEnded={() => handleDetailSlideVideoEnded(idx)}
-                          />
-                        </div>
+                        <SmartVideoPlayer
+                          src={media.url}
+                          isActive={activeSlide === idx}
+                          defaultMuted={false}
+                          showBottomBar={true}
+                          bottomOffset={isMultiMedia ? 8 : 8}
+                          onEnded={() => handleDetailSlideVideoEnded(idx)}
+                        />
                       ) : (
                         <Image
                           src={media.url}
