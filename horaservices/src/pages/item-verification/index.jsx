@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import "../../pages/weblink-gallery/gallery.css";
 import CommonImagePopup from "../../components/CommonImagePopup";
+import { BASE_URL } from "@/utils/apiconstants";
 
 function DesignImageGallery({ images = [] }) {
     const [selectedIndex, setSelectedIndex] = useState(null);
@@ -78,7 +79,7 @@ export default function ItemVerification() {
                 if (itemNames) apiParams.set("itemNames", itemNames);
 
                 const response = await fetch(
-                    `http://localhost:9000/api/decoration/design-images?${apiParams}`
+                    `${BASE_URL}/api/decoration/design-images?${apiParams}`
                 );
 
                 const result = await response.json();
