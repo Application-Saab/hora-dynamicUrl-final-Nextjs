@@ -41,8 +41,9 @@
   gap: 5px;
   padding: 2.14px 10px 2.14px 2.14px;
   border-radius: 33px;
-  border: 1.07px solid #35343D;
-  background: #111013;
+  /* border: 1.07px solid #35343D; */
+  border: none;
+  background: transparent;
   cursor: pointer;
 }
 .venue-img-pop-back-circle {
@@ -114,7 +115,7 @@
 }
 
 .venue-img-pop-thumb-strip {
-  --thumb: 46px;
+  --thumb: 44px;
   --gap: 8px;
   flex-shrink: 0;
   position: relative;
@@ -148,11 +149,11 @@
   height: var(--thumb);
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: #1a1a1a;
   cursor: pointer;
-  opacity: 0.55;
+  /* opacity: 0.55; */
   transition: opacity 0.2s, transform 0.2s, border-color 0.2s;
 }
 .venue-img-pop-thumb-item img,
@@ -216,20 +217,20 @@
   color: #bfbfbf;
   font-size: 13px;
 }
-.venue-img-pop-action-circle {
+/* .venue-img-pop-action-circle {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #3F3E4C33;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(195.12deg, rgba(46, 45, 49, 0.2) 12.48%, rgba(27, 28, 28, 0.2) 64.57%);
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 .venue-img-pop-more-btn {
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.08);

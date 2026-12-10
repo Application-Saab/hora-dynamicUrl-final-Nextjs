@@ -25,6 +25,7 @@ import {
 import CommonImagePopup from "@/components/CommonImagePopup";
 import refreshIcon from "../../assets/refreshIcon.svg";
 import unLike from "../../assets/unLike.svg";
+import camera from "../../assets/camera.svg";
 import save from "../../assets/save.svg"
 import whiteShareIcon from "../../assets/whiteShareIcon.svg";
 import like from "../../assets/like.svg";
@@ -74,6 +75,7 @@ import {
   safeGetSessionItem,
   safeSetSessionItem,
 } from "@/utils/safeStorage";
+import EventwallMemoryMonitor from "./EventwallMemoryMonitor";
 
 const WEBLINK_OPFS_ROOT_DIR = "weblink-temp-uploads";
 const weblinkUploadsDb = createPendingUploadsDb({
@@ -1001,7 +1003,7 @@ const ThumbnailGallery = ({
     if (str.length < 4) return "N/A";
 
     const last4 = str.slice(-4);
-    return `91+ XXXXXX${last4}`;
+    return `+91XXXXXX${last4}`;
   };
 
   useEffect(() => {
@@ -1952,13 +1954,26 @@ const ThumbnailGallery = ({
             </button>
 
             {showActionMenu && (
-              <div className="venue-img-pop-menu">
-                <div className="venue-img-pop-menu-item venue-img-pop-shared-by">
-                  <strong>Shared by</strong>
-                  <p>{number || "Unknown User"}</p>
+              <div className="capsule-img-pop-menu">
+                <div className="capsule-img-pop-menu-item capsule-img-pop-shared-by">
+                  <span className="text">Shared by -:{" "}</span>
+                  <span className="number">{number || "Unknown User"}</span>
                 </div>
 
-                <div className="venue-img-pop-menu-inner">
+                {/* {currentImage?.inclusionType && ( */}
+                  <div className="capsule-inclusionType">
+                  <Image
+                    src={camera}
+                    alt="camera"
+                    width={16.27}
+                    height={12.61}
+                  />
+                  <span className="number">Color Corrected Photos{currentImage.inclusionType}</span>
+                </div>
+                {/* )} */}
+
+
+                <div className="capsule-img-pop-menu-inner">
                   <div
                     onClick={() => {
                       if (!currentImage) return;
@@ -1967,52 +1982,39 @@ const ThumbnailGallery = ({
                       setShowAddToFolderPopup(true);
                       setShowActionMenu(false);
                     }}
-                    className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                    className="capsule-img-pop-menu-item capsule-img-pop-menu-row capsule-img-pop-share-item"
                   >
                     <Image
                       src={folder}
                       alt="Share"
-                      width={19}
-                      height={19}
+                      width={18.27}
+                      height={14.61}
                     />
                     <span>Add To Folder</span>
                   </div>
+                  {String(rawPhoneNumber) === String(localPhoneNumber) && (
                   <div
-                    onClick={() => {
-                      if (!currentImage) return;
-                      handleImageShare(
-                        currentImage?.originalUrl,
-                        currentImage?._id,
-                      );
-                      setShowActionMenu(false);
-                    }}
-                    className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                      onClick={() => {
+                        if (!privateLocker) {
+                          setPendingLockerImage(currentImage);
+                          setShowLockerPopup(true);
+                          return;
+                        }
+
+                        handleAddToLocker(currentImage);
+                      }}
+                    className="capsule-img-pop-menu-item capsule-img-pop-menu-row capsule-img-pop-share-item"
                   >
-                    {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
                     <Image
-                      src={whiteShareIcon}
+                      src={Lock.src}
                       alt="Share"
-                      width={19}
-                      height={19}
+                      width={14}
+                      height={18}
                     />
-                    <span>Share</span>
+                    <span>Add To Locker</span>
                   </div>
-                  <div
-                    onClick={() => {
-                      if (!currentImage) return;
-                      handleDownloadImage(currentImage);
-                    }}
-                    className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
-                  >
-                    {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
-                    <Image
-                      src={save}
-                      alt="save"
-                      width={19}
-                      height={19}
-                    />
-                    <span>Download</span>
-                  </div>
+  )}
+                  {String(rawPhoneNumber) === String(localPhoneNumber) && (
                   <div
                     onClick={async () => {
                       const currentImage = popupImages[selectedIndex];
@@ -2058,17 +2060,18 @@ const ThumbnailGallery = ({
                         alert("Failed to delete image");
                       }
                     }}
-                    className="venue-img-pop-menu-item venue-img-pop-menu-row venue-img-pop-share-item"
+                    className="capsule-img-pop-menu-item capsule-img-pop-menu-row capsule-img-pop-share-item"
                   >
                     {/* OLD: <Image src={shareVector} width={13} height={14} /> */}
                     <Image
                       src={deleteVector}
                       alt="Share"
-                      width={19}
-                      height={19}
+                      width={14}
+                      height={17}
                     />
                     <span>Delete</span>
                   </div>
+  )}
                 </div>
               </div>
             )}
@@ -2079,7 +2082,7 @@ const ThumbnailGallery = ({
           const imageId = currentImage?._id;
           const isLiked = likedImages[imageId];
           return (
-            <div className="venue-img-pop-footer-actions">
+            <div className="capsule-img-pop-footer-actions">
               <button
                 type="button"
                 className="venue-img-pop-action-btn"
@@ -2331,6 +2334,8 @@ const ThumbnailGallery = ({
         template="guest_login_2"
         link={currentUrl}
       />
+
+      <EventwallMemoryMonitor />
     </div>
   );
 };

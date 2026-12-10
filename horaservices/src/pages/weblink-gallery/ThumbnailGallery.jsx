@@ -47,6 +47,7 @@ import Lock from "../../assets/Lock.svg";
 import lockerBannerimage from "../../assets/lockerBanner.svg";
 import LockerPopup from "@/components/image-galleries/LockerPopup";
 import Router from "next/router";
+import EventwallMemoryMonitor from "./EventwallMemoryMonitor";
 
 import {
   deleteFromOPFS,
@@ -2307,6 +2308,8 @@ const ThumbnailGallery = ({
         template="guest_login_2"
         link={currentUrl}
       />
+
+      <EventwallMemoryMonitor />
     </div>
   );
 };
