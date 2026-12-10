@@ -42,11 +42,18 @@ const toText = (val) => (val ?? "").toString();
 const escapeRegex = (value) =>
   toText(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const onlyDigits = (value) => toText(value).replace(/\D/g, "");
+
+const getSavedAge = (data = {}) =>
+  onlyDigits(data?.age ?? data?.names?.age ?? data?.details?.age ?? "");
+
+const hasAgeField = (jsCode = "") => jsCode.includes('data-field="age"');
 
 const replaceFirstInText = (html, value, replacement) => {
   if (!value) return html;
   const parts = html.split(/(<[^>]*>)/);
   let inStyle = false;
+  let inAge = false; // AGE: age ke number ko day / year ke saath confuse na karein
   let done = false;
 
   return parts
@@ -55,9 +62,11 @@ const replaceFirstInText = (html, value, replacement) => {
       if (part.startsWith("<")) {
         if (/^<style[\s>]/i.test(part)) inStyle = true;
         else if (/^<\/style/i.test(part)) inStyle = false;
+        else if (/^<span[^>]*\bage-value\b/.test(part)) inAge = true;
+        else if (inAge && /^<\/span/i.test(part)) inAge = false;
         return part;
       }
-      if (inStyle) return part;
+      if (inStyle || inAge) return part;
       const index = part.indexOf(value);
       if (index === -1) return part;
       done = true;
@@ -67,8 +76,9 @@ const replaceFirstInText = (html, value, replacement) => {
 };
 
 const wrapEditable = (html = "", formData = {}) => {
+  // AGE: age ka span chhod ke baaki purane editable spans hatao
   let rendered = html.replace(
-    /<span class="editable"[^>]*>([\s\S]*?)<\/span>/g,
+    /<span class="editable"(?! age-value)[^>]*>([\s\S]*?)<\/span>/g,
     "$1",
   );
 
@@ -98,7 +108,12 @@ const wrapEditable = (html = "", formData = {}) => {
 };
 
 const renderTemplate = (templateHtml = "", rawData = {}, formData) => {
-  const withConditionals = templateHtml.replace(
+  const prepared = templateHtml.replace(
+    /{{\s*age\s*}}/g,
+    '<span class="editable age-value" data-field="age">{{age}}</span>',
+  );
+
+  const withConditionals = prepared.replace(
     /{{#if (.*?)}}([\s\S]*?){{\/if}}/g,
     (_, key, inner) => {
       const value = rawData[key.trim()];
@@ -243,6 +258,7 @@ const PLACEHOLDERS = {
   name: "Name Here",
   address: "Address Here",
   name2: "Name 2",
+  age: "Age",
 };
 
 /* ---------- component ---------- */
@@ -283,6 +299,7 @@ const DynamicTemplateRenderer = () => {
     eventType: "",
     name: "",
     name2: "",
+    age: "",
     date: "",
     time: "",
     address: "",
@@ -299,12 +316,14 @@ const DynamicTemplateRenderer = () => {
     eventType: 0,
     name: 0,
     name2: 0,
+    age: 0,
     address: 0,
   });
   const [formErrors, setFormErrors] = useState({
     eventType: "",
     name: "",
     name2: "",
+    age: "",
     address: "",
   });
   const [isSaved, setIsSaved] = useState(false);
@@ -333,6 +352,7 @@ const DynamicTemplateRenderer = () => {
       eventType: formData.eventType,
       name: applyCase(formData.name || "", templateMeta?.nameCase),
       name2: applyCase(formData.name2 || "", templateMeta?.name2Case),
+      age: onlyDigits(formData.age),
       date: applyCase(parts.full, templateMeta?.dateCase || "default"),
       day: parts.day,
       month: applyCase(parts.month, templateMeta?.monthCase || "default"),
@@ -360,12 +380,17 @@ const DynamicTemplateRenderer = () => {
   useEffect(() => {
     if (!templateMeta?.charLimits) return;
 
-    const fields = ["eventType", "name", "name2", "address"];
+    const fields = ["eventType", "name", "name2", "age", "address"];
     const updates = {};
     const nextCounts = {};
     let needsUpdate = false;
 
     fields.forEach((field) => {
+      // AGE: jis template mein Age nahi hai, wahan saved age ko mat chhedo
+      if (field === "age" && !templateMeta.hasAge) {
+        nextCounts.age = (formData.age || "").length;
+        return;
+      }
       const limit = parseInt(templateMeta.charLimits[field], 10);
       const value = formData[field] || "";
       if (Number.isFinite(limit) && limit > 0 && value.length > limit) {
@@ -387,6 +412,7 @@ const DynamicTemplateRenderer = () => {
         prev.eventType === nextCounts.eventType &&
         prev.name === nextCounts.name &&
         prev.name2 === nextCounts.name2 &&
+        prev.age === nextCounts.age &&
         prev.address === nextCounts.address
       ) {
         return prev;
@@ -397,8 +423,10 @@ const DynamicTemplateRenderer = () => {
     formData.eventType,
     formData.name,
     formData.name2,
+    formData.age,
     formData.address,
     templateMeta?.charLimits,
+    templateMeta?.hasAge,
   ]);
 
   /* --- fetch template --- */
@@ -472,6 +500,7 @@ const DynamicTemplateRenderer = () => {
           charLimits: template.configs?.charLimits || {},
           dateFormatCase: template.configs?.dateFormatCase || "1",
           dateSplit: (jsCode || "").includes('class="date-day '),
+          hasAge: hasAgeField(jsCode || ""),
           templateInfo: template.configs?.templateinfo || {},
           cropShape,
           nameCase: template.configs?.nameCase || "default",
@@ -522,11 +551,14 @@ const DynamicTemplateRenderer = () => {
         const formattedTime = data.eventTime
           ? formatToAMPM(data.eventTime)
           : "";
+        // AGE: event ke saath saved age (kisi bhi template se save hui ho)
+        const savedAge = getSavedAge(data);
 
         setFormData((prev) => ({
           ...prev,
           name: applyCase(data.names?.one || "", templateMeta?.nameCase),
           name2: applyCase(data.names?.two || "", templateMeta?.name2Case),
+          age: savedAge,
           eventType: applyCase(
             data.eventType || "",
             templateMeta?.eventTypeCase,
@@ -540,6 +572,7 @@ const DynamicTemplateRenderer = () => {
           eventType: data.eventType?.length || 0,
           name: data.names?.one?.length || 0,
           name2: data.names?.two?.length || 0,
+          age: savedAge.length,
           address: data.location?.length || 0,
         });
 
@@ -574,6 +607,7 @@ const DynamicTemplateRenderer = () => {
       name: formData.name || "Name Here",
       address: formData.address || "Address Here",
       name2: formData.name2 || "Name 2",
+      age: onlyDigits(formData.age) || PLACEHOLDERS.age,
     };
 
     setRenderedHTML(
@@ -622,6 +656,9 @@ const DynamicTemplateRenderer = () => {
       name2FontSize: scale * (info.templateName2Size || info.templateNameSize),
       name2Position:
         scale * (info.templateName2Position || info.templateNamePosition),
+      // AGE: builder ke templateAgeSize / templateAgePosition se
+      ageFontSize: scale * (Number(info.templateAgeSize) || 22),
+      agePosition: scale * (Number(info.templateAgePosition) || 0),
     });
 
     setImgBlurred(false);
@@ -639,11 +676,14 @@ const DynamicTemplateRenderer = () => {
 
   const handleEditableClick = useCallback(
     (field, node) => {
+      const isAge = field === "age";
       const charLimit =
-        parseInt(templateMeta?.charLimits?.[field], 10) || Infinity;
+        parseInt(templateMeta?.charLimits?.[field], 10) || (isAge ? 3 : Infinity);
       node.contentEditable = "true";
       node.dataset.editing = "true";
       node.classList.add("editing");
+      // AGE: mobile par number keyboard khule
+      if (isAge) node.inputMode = "numeric";
 
       const placeholder = PLACEHOLDERS[field] || "";
       const isPlaceholder = node.innerText.trim() === placeholder;
@@ -659,6 +699,14 @@ const DynamicTemplateRenderer = () => {
       const onKeyDown = (ev) => {
         const printable =
           ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey;
+
+        // AGE: sirf number type ho
+        if (isAge && printable && !/^\d$/.test(ev.key)) {
+          ev.preventDefault();
+          setFormErrors((prev) => ({ ...prev, age: "Age mein sirf number likho" }));
+          return;
+        }
+
         if (printable && node.innerText.length >= charLimit) {
           const allowed = [
             "Backspace",
@@ -687,7 +735,7 @@ const DynamicTemplateRenderer = () => {
           ev.preventDefault();
           node.blur();
         } else if (ev.key === "Escape") {
-          node.innerText = formData[field] || "";
+          node.innerText = formData[field] || (isAge ? PLACEHOLDERS.age : "");
           node.blur();
         }
       };
@@ -696,6 +744,18 @@ const DynamicTemplateRenderer = () => {
         const el = ev.target;
         const field = el.getAttribute("data-field");
         let text = el.innerText;
+
+        // AGE: mobile keyboard se aaye non-digit characters hatao
+        if (field === "age") {
+          const digits = onlyDigits(text).slice(0, charLimit);
+          if (digits !== text) {
+            const caret = saveCaretPosition(el);
+            el.innerText = digits;
+            restoreCaretPosition(el, Math.min(caret, digits.length));
+          }
+          setCharCounts((prev) => ({ ...prev, age: el.innerText.length }));
+          return;
+        }
 
         if (text.length > charLimit) {
           const trimmed = text.slice(0, charLimit);
@@ -720,7 +780,8 @@ const DynamicTemplateRenderer = () => {
 
       const onPaste = (ev) => {
         ev.preventDefault();
-        const pasted = (ev.clipboardData || window.clipboardData).getData("text");
+        let pasted = (ev.clipboardData || window.clipboardData).getData("text");
+        if (isAge) pasted = onlyDigits(pasted);
         const allowed = Math.max(0, charLimit - node.innerText.length);
         document.execCommand("insertText", false, pasted.slice(0, allowed));
       };
@@ -736,6 +797,10 @@ const DynamicTemplateRenderer = () => {
               minute: "2-digit",
             });
           }
+        } else if (isAge) {
+          value = onlyDigits(value).slice(0, charLimit);
+          // khaali chhoda to placeholder wapas dikhe
+          if (!value) el.innerText = PLACEHOLDERS.age;
         } else {
           if (value.length > charLimit) value = value.slice(0, charLimit);
         }
@@ -765,10 +830,17 @@ const DynamicTemplateRenderer = () => {
     if (!container) return undefined;
 
     const handleClick = (e) => {
-      const editable = e.target.closest?.(".editable");
+      let editable = e.target.closest?.(".editable");
       if (!editable) return;
       const field = editable.dataset.field;
       if (!field) return;
+
+      // AGE: prefix / suffix ("th Birthday") par click ho to bhi sirf number wala span edit ho
+      if (field === "age" && !editable.classList.contains("age-value")) {
+        const inner = editable.querySelector('[data-field="age"].age-value');
+        if (!inner) return;
+        editable = inner;
+      }
 
       if (["date", "day", "month", "year"].includes(field)) {
         setModal((prev) => ({ ...prev, calendar: true }));
@@ -878,6 +950,11 @@ const DynamicTemplateRenderer = () => {
       }
     }
 
+    // AGE: sirf un templates mein zaroori jinme Age element hai
+    if (templateMeta?.hasAge && !onlyDigits(formData.age)) {
+      errors.push("Age is required");
+    }
+
     if (errors.length > 0) {
       setErrorModal({ open: true, message: errors.join("\n") });
       return;
@@ -911,6 +988,12 @@ const DynamicTemplateRenderer = () => {
               one: formData.name,
               two: formData.name2,
             },
+            /*
+              AGE: hamesha bhejo, chahe is template mein Age element ho ya na ho.
+              formData.age event se fetch hoke aata hai, to Age-wala template na ho tab bhi
+              purani age wapas save ho jayegi aur agle template mein mil jayegi.
+            */
+            age: onlyDigits(formData.age),
             eventDate: finalDate,
             eventTime: finalTime,
             location: formData.address,
