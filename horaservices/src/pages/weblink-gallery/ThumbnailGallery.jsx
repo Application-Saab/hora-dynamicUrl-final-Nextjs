@@ -1110,8 +1110,11 @@ const ThumbnailGallery = ({
         galleryKey,
       );
 
-      for (const item of pending) {
-        if (item.status === "done") continue;
+      const uploadItems = pending.filter(item => item.status !== "done");
+
+      for (let i = 0; i < uploadItems.length; i++) {
+        const item = uploadItems[i];
+        const isLastFile = i === uploadItems.length - 1;
 
         try {
           await weblinkUploadsDb.update(item.id, { status: "uploading" });
@@ -1137,6 +1140,7 @@ const ThumbnailGallery = ({
           formData.append("phoneNo", localPhoneNumber || "");
           formData.append("isWeblink", "true");
           formData.append("fileId", item.id);
+          formData.append("isLastFile", String(isLastFile));
 
           const res = await axiosApi.post(
             `${MEDIA_WORKER_URL}/upload`,
