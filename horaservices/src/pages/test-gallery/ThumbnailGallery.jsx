@@ -2092,8 +2092,8 @@ const ThumbnailGallery = ({
                   <Image
                     src={isLiked ? like : unLike}
                     alt="Share"
-                    width={13}
-                    height={16}
+                    width={15}
+                    height={18}
                   />
                 </span>
                 <span style={{ fontSize: "13px", fontWeight: "300" }}>Like</span>
@@ -2136,7 +2136,7 @@ const ThumbnailGallery = ({
                   <Image
                     src={save}
                     alt="Share"
-                    width={13}
+                    width={18}
                     height={16}
                   />
                 </span>
@@ -2335,7 +2335,7 @@ const ThumbnailGallery = ({
         link={currentUrl}
       />
 
-      <EventwallMemoryMonitor />
+      {/* <EventwallMemoryMonitor /> */}
     </div>
   );
 };
