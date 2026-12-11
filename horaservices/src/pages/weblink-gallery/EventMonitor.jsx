@@ -10,6 +10,8 @@ const EventwallMemoryMonitor = () => {
         memoryMB: 0,
     });
 
+
+
     useEffect(() => {
         const calculateMemory = () => {
             const images = [
@@ -20,6 +22,19 @@ const EventwallMemoryMonitor = () => {
 
             const loadedImages = images.filter(
                 (img) => img.complete && img.naturalWidth > 0
+            );
+
+            // Individual image dimensions and estimated memory
+            console.table(
+                loadedImages.map((img) => ({
+                    src: img.currentSrc,
+                    width: img.naturalWidth,
+                    height: img.naturalHeight,
+                    decodedMB: (
+                        (img.naturalWidth * img.naturalHeight * 4) /
+                        (1024 * 1024)
+                    ).toFixed(2),
+                }))
             );
 
             const totalBytes = loadedImages.reduce(
@@ -41,6 +56,7 @@ const EventwallMemoryMonitor = () => {
 
         return () => clearInterval(interval);
     }, []);
+
 
     return (
         <div
