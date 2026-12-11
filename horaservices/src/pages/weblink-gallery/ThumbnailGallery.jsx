@@ -158,6 +158,7 @@ const ThumbnailGallery = ({
   const [pendingLockerImage, setPendingLockerImage] = useState(null);
   const [capsuleBannerImageurl, setCapsulebannerImageurl] = useState("");
   const [isBannerLoading, setIsBannerLoading] = useState(true);
+  const [isIosTestingLink, setIsIosTestingLink] = useState(false);
   const bannerRef = useRef(null);
 
   const bannerSrc = capsuleBannerImageurl || capsuleTopBanner;
@@ -685,6 +686,7 @@ const ThumbnailGallery = ({
         setCapsulebannerImageurl(data?.folders[0]?.capsuleBannerImageUrl);
         setCustomerId(data?.folders[0]?.customerId || "");
         setResolvedFolderName(data?.folders[0]?.folderName || "");
+        setIsIosTestingLink(data?.folders[0]?.isIosTestingLink || false);
         const fetchedThumbnails = (data.thumbnails || []).map(
           (thumb, index) => ({ ...thumb, stableKey: thumb._id || index }),
         );
@@ -1332,7 +1334,7 @@ const ThumbnailGallery = ({
 
   const pageOffset = isMobileOrTablet ? (currentPage - 1) * ITEMS_PER_PAGE : 0;
 
-  const thumbnailsToRender = isMobileOrTablet
+  const thumbnailsToRender = isIosTestingLink ? visibleThumbnails : isMobileOrTablet
     ? currentThumbnailsOnPage
     : visibleThumbnails;
 
@@ -1907,7 +1909,7 @@ const ThumbnailGallery = ({
             {showInternalTitle && <div></div>}
 
             {/* Conditional Pagination Rendering */}
-            {isMobileOrTablet && totalPages > 1 && (
+            {(!isIosTestingLink) && isMobileOrTablet && totalPages > 1 && (
               <div>
                 <PaginationControls
                   currentPage={currentPage}
