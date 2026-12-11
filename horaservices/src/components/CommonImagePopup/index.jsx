@@ -1,11 +1,12 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import Slider from "react-slick";
 import ArrowImg from "../../assets/arrow.svg";
 import nextIcon from "../../assets/nextIcon.svg";
 import Image from "next/image";
 import Crossicon from "../../assets/Crossicon.svg";
 import "./commonPopup.css";
+import {ZoomableImage} from "../Venue/VenueImagePopup/VenueImagePopup";
 
 const PrevArrow = ({ className, onClick }) => (
   <div className={`${className} custom-arrow prev-arrow`} onClick={onClick}>
@@ -26,7 +27,7 @@ const pauseAllVideos = () => {
     video.currentTime = 0;
   });
 };
-
+ 
 const CommonImagePopup = ({
   images = [],
   selectedIndex,
@@ -37,11 +38,19 @@ const CommonImagePopup = ({
   isEventWall = false,
   singleMode = false,
 }) => {
+
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const handleZoomChange = useCallback((z) => {
+    setIsZoomed(z);
+  }, []);
+
+
   const sliderSettings = {
     dots: false,
     arrows: !singleMode,                       
-    swipe: !singleMode,                        
-    draggable: !singleMode,                   
+    swipe: !singleMode && !isZoomed,                        
+    draggable: !singleMode && !isZoomed,                   
     infinite: !singleMode && images.length > 1, 
     speed: 300,
     slidesToShow: 1,
@@ -192,19 +201,15 @@ const CommonImagePopup = ({
                       }}
                     />
                   ) : (
-                    <img
+                      <ZoomableImage
                       src={
                         isEventWall
                           ? item?.postWebpUrl || item?.postUrl
                           : item.thumbnailImageUrl || item.originalUrl
                       }
-                      loading="lazy"
-                      alt={`Media ${idx + 1}`}
-                      style={{
-                        maxHeight: "80vh",
-                        width: "100%",
-                        objectFit: "contain",
-                      }}
+                        alt={`Media ${idx + 1}`}
+                        active={idx === selectedIndex}
+                        onZoomChange={handleZoomChange}
                     />
                   )}
                 </div>

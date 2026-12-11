@@ -63,3 +63,19 @@
     /* filter: invert(90%) sepia(0) saturate(0) hue-rotate(0deg) brightness(90%) contrast(90%); */
     /* margin-left: 10px; */
 }
+
+.popupSliderWrapper .slick-slider,
+.popupSliderWrapper .slick-list,
+.popupSliderWrapper .slick-track,
+.popupSliderWrapper .slick-slide,
+.popupSliderWrapper .slick-slide>div {
+  height: 100%;
+}
+
+.slick-slide-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

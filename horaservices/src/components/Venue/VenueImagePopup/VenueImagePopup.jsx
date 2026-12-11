@@ -17,7 +17,7 @@ const MAX_SCALE = 4;
 const DOUBLE_TAP_SCALE = 2.5;
 const isVideoItem = (item) => item?.type === "video";
 
-const ZoomableImage = memo(function ZoomableImage({
+export const ZoomableImage = memo(function ZoomableImage({
   src,
   alt,
   active,
