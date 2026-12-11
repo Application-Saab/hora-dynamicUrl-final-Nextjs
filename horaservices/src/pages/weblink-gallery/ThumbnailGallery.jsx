@@ -2309,7 +2309,7 @@ const ThumbnailGallery = ({
         link={currentUrl}
       />
 
-      <EventwallMemoryMonitor />
+      {/* <EventwallMemoryMonitor /> */}
     </div>
   );
 };

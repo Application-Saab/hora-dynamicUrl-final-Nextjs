@@ -1944,7 +1944,7 @@ const ThumbnailGallery = ({
 
             <button
               type="button"
-              className="venue-img-pop-more-btn"
+              className="capsule-img-pop-more-btn"
               aria-label="More options"
               onClick={() => setShowActionMenu((prev) => !prev)}
             >
