@@ -50,6 +50,12 @@ import camera from "../../assets/camera.svg";
 import unLike2 from "../../assets/unLike2.svg";
 import save from "../../assets/save.svg";
 import folder from "../../assets/folder.svg";
+import bannerBg from "../../assets/bannerBg.png";
+import qr from "../../assets/qr.svg";
+import share2 from "../../assets/share2.svg";
+import users from "../../assets/users.svg";
+import gallery from "../../assets/gallery.svg";
+import folder2 from "../../assets/folder2.svg";
 import VenueShareImgPopup from "../../assets/share_venue_image_popup.svg"
 import lockerBannerimage from "../../assets/lockerBanner.svg";
 import LockerPopup from "@/components/image-galleries/LockerPopup";
@@ -167,6 +173,9 @@ const ThumbnailGallery = ({
   const [capsuleBannerImageurl, setCapsulebannerImageurl] = useState("");
   const [isBannerLoading, setIsBannerLoading] = useState(true);
   const [isIosTestingLink, setIsIosTestingLink] = useState(false);
+  const [selectForBanner, setSelectForBanner] = useState(false);
+  const [ eventName, setEventName] = useState("");
+  const [eventDate, setEventDate] = useState("");
   const bannerRef = useRef(null);
 
   const bannerSrc = capsuleBannerImageurl || capsuleTopBanner;
@@ -694,6 +703,9 @@ const ThumbnailGallery = ({
         setCapsulebannerImageurl(data?.folders[0]?.capsuleBannerImageUrl);
         setCustomerId(data?.folders[0]?.customerId || "");
         setResolvedFolderName(data?.folders[0]?.folderName || "");
+        setSelectForBanner(data?.folders[0]?.selectedForBanner || false);
+        setEventName(data?.folders[0]?.eventName || "");
+        setEventDate(data?.folders[0]?.eventDate || "");
         setIsIosTestingLink(data?.folders[0]?.isIosTestingLink || false);
         const fetchedThumbnails = (data.thumbnails || []).map(
           (thumb, index) => ({ ...thumb, stableKey: thumb._id || index }),
@@ -1582,9 +1594,9 @@ const ThumbnailGallery = ({
             style={{ display: loading || isBannerLoading ? "none" : "block" }}
           >
             <div>
-              <Image
+              {/* <Image
                 ref={bannerRef}
-                src={bannerSrc}
+                src={bannerBg} 
                 alt="banner"
                 className="top-banner-image"
                 width={800}
@@ -1593,7 +1605,415 @@ const ThumbnailGallery = ({
                 onLoadingComplete={handleImageLoad}
                 onError={handleImageLoad}
                 priority
-              />
+              /> */}
+
+              <div
+                className="banner-wrapper"
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  overflow: "hidden",
+                }}
+              >
+                <Image
+                  ref={bannerRef}
+                  src={bannerBg}
+                  alt="banner"
+                  className="top-banner-image"
+                  width={800}
+                  height={200}
+                  onLoad={handleImageLoad}
+                  onLoadingComplete={handleImageLoad}
+                  onError={handleImageLoad}
+                  priority
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    display: "block",
+                  }}
+                />
+
+                {/* Clickable Edit Button */}
+                <button
+                  type="button"
+                  // onClick={handleEditClick}
+                  aria-label="Edit banner"
+                  style={{
+                    position: "absolute",
+                    top: "7%",
+                    left: "2%",
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    backgroundColor: "#ffffff",
+                    border: "2px solid #7d3c7d",
+                    color: "#7d3c7d",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: 0,
+                    zIndex: 4,
+                    cursor: "pointer",
+                    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.08)",
+                  }}
+                >
+                  {/* Inline SVG pencil icon */}
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                </button>
+
+                {/* Dynamic Photo inside Circle */}
+                {selectForBanner && (
+                  <img
+                    src={selectForBanner}
+                    alt="Event subject"
+                    style={{
+                      position: "absolute",
+                      top: "26%",
+                      left: "8.2%",
+                      width: "31.5%",
+                      aspectRatio: "1 / 1",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      objectPosition: "center top",
+                      zIndex: 2,
+                    }}
+                  />
+                )}
+
+                {/* Dynamic Event Name */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "16%",
+                    left: "44%",
+                    width: "52%",
+                    textAlign: "center",
+                    color: "#97538C",
+                    fontWeight: 800,
+                    fontSize: "clamp(19px, 2.5vw, 30px)",
+                    lineHeight: 1.15,
+                    zIndex: 3,
+                    pointerEvents: "none",
+                  }}
+                >
+                  {/* {eventName} */}
+                  Krishan 1st Birthday Party
+                </div>
+
+                {/* Dynamic Date over Purple Brush */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "42.5%",
+                    left: "48%",
+                    width: "44%",
+                    textAlign: "center",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    fontSize: "clamp(10px, 1.45vw, 18px)",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    zIndex: 3,
+                    pointerEvents: "none",
+                  }}
+                >
+                  {eventDate
+                    ? new Date(eventDate).toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                    })
+                    : ""}
+                </div>
+              </div>
+
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  gap: "8px",
+                  width: "100%",
+                  padding: "10px 4px",
+                  overflowX: "auto",
+                }}
+              >
+                {/* 1. Create Album */}
+                <div
+                  // onClick={handleCreateAlbum}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    flex: "1 1 0",
+                    minWidth: "60px",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "58px",
+                      height: "58px",
+                      borderRadius: "16px",
+                      backgroundColor: "#f4ecf3",
+                      border: "1.5px solid #cfa9cb",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Image
+                      src={folder2}
+                      alt="banner"
+                      className="top-banner-image"
+                      width={800}
+                      height={200}
+                      priority
+                    />
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11.5px",
+                      fontWeight: 500,
+                      color: "#4a4a4a",
+                      whiteSpace: "nowrap",
+                      textAlign: "center",
+                    }}
+                  >
+                    Create Album
+                  </span>
+                </div>
+
+                {/* 2. Add Photos */}
+                <div
+                  // onClick={handleAddPhotos}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    flex: "1 1 0",
+                    minWidth: "60px",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "58px",
+                      height: "58px",
+                      borderRadius: "16px",
+                      backgroundColor: "#f4ecf3",
+                      border: "1.5px solid #cfa9cb",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Image
+                      src={gallery}
+                      alt="banner"
+                      className="top-banner-image"
+                      width={800}
+                      height={200}
+                      priority
+                    />
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11.5px",
+                      fontWeight: 500,
+                      color: "#4a4a4a",
+                      whiteSpace: "nowrap",
+                      textAlign: "center",
+                    }}
+                  >
+                    Add Photos
+                  </span>
+                </div>
+
+                {/* 3. Guest Joined */}
+                <div
+                  // onClick={handleGuestJoined}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    flex: "1 1 0",
+                    minWidth: "60px",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "58px",
+                      height: "58px",
+                      borderRadius: "16px",
+                      backgroundColor: "#f4ecf3",
+                      border: "1.5px solid #cfa9cb",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Image
+                      src={users}
+                      alt="banner"
+                      className="top-banner-image"
+                      width={800}
+                      height={200}
+                      priority
+                    />
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: "-7px",
+                        right: "-8px",
+                        backgroundColor: "#8e4485",
+                        color: "#ffffff",
+                        fontSize: "11px",
+                        fontWeight: 600,
+                        lineHeight: 1,
+                        padding: "4px 7px",
+                        borderRadius: "999px",
+                        minWidth: "24px",
+                        textAlign: "center",
+                      }}
+                    >
+                      { 122}
+                    </span>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11.5px",
+                      fontWeight: 500,
+                      color: "#4a4a4a",
+                      whiteSpace: "nowrap",
+                      textAlign: "center",
+                    }}
+                  >
+                    Guest Joined
+                  </span>
+                </div>
+
+                {/* Vertical Divider */}
+                <div
+                  style={{
+                    width: "1.5px",
+                    height: "46px",
+                    backgroundColor: "#e2d6e1",
+                    alignSelf: "center",
+                    marginBottom: "18px",
+                    flexShrink: 0,
+                  }}
+                />
+
+                {/* 4. Share Capsule */}
+                <div
+                  // onClick={handleShareCapsule}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    flex: "1 1 0",
+                    minWidth: "60px",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "58px",
+                      height: "58px",
+                      borderRadius: "16px",
+                      backgroundColor: "#f7fcf8",
+                      border: "1.5px solid #8bd48e",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1b7a3d">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11.5px",
+                      fontWeight: 500,
+                      color: "#4a4a4a",
+                      whiteSpace: "nowrap",
+                      textAlign: "center",
+                    }}
+                  >
+                    Share Capsule
+                  </span>
+                </div>
+
+                {/* 5. QR Code */}
+                <div
+                  // onClick={handleQrCode}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "6px",
+                    cursor: "pointer",
+                    flex: "1 1 0",
+                    minWidth: "60px",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "58px",
+                      height: "58px",
+                      borderRadius: "16px",
+                      backgroundColor: "#f7fcf8",
+                      border: "1.5px solid #8bd48e",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1b7a3d">
+                      <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z" />
+                    </svg>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11.5px",
+                      fontWeight: 500,
+                      color: "#4a4a4a",
+                      whiteSpace: "nowrap",
+                      textAlign: "center",
+                    }}
+                  >
+                    QR Code
+                  </span>
+                </div>
+              </div>
 
               <div className="thumbnail-gallery-content">
                 <HeaderCards
