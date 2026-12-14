@@ -3,13 +3,21 @@ import html2canvas from "html2canvas";
 /**
  * Captures a DOM element as an image Blob using html2canvas.
  * Automatically handles textareas and hides unwanted elements before capture.
- * 
+ *
  * @param {HTMLElement} elementRef - The DOM element to capture (ref.current)
  * @param {string[]} hideSelectors - (Optional) Array of CSS selectors to temporarily hide
+ * @param {{ scale?: number }} options - (Optional) scale = output pixels / screen pixels.
  * @returns {Promise<Blob|null>} - A Blob of the image, or null if failed
  */
-export const captureElementAsImage = async (elementRef, hideSelectors = []) => {
+export const captureElementAsImage = async (
+  elementRef,
+  hideSelectors = [],
+  options = {},
+) => {
   if (!elementRef) return null;
+
+  const scale = Math.min(4, Math.max(2, Number(options.scale) || 2));
+
   const hiddenElements = [];
   hideSelectors.forEach((selector) => {
     const el = elementRef.querySelector(selector);
@@ -57,9 +65,10 @@ export const captureElementAsImage = async (elementRef, hideSelectors = []) => {
 
   try {
     const canvas = await html2canvas(elementRef, {
-      scale: 2,
+      scale,
       useCORS: true,
       backgroundColor: null,
+      logging: false,
     });
 
     const blob = await new Promise((resolve) => {

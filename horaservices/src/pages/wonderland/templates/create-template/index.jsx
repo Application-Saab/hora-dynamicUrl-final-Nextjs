@@ -15,6 +15,7 @@ import { useHeroImageTransform } from "@/hooks/useHeroImageTransform";
 import ErrorPopup from "@/components/common/ErrorPopup";
 import { getCurrentTimeAMPM, formatToAMPM } from "@/utils/timeFormatters";
 import { saveTemplate } from "@/utils/indexedDB";
+import html2canvas from "html2canvas";
 
 import AlertIcon from "@/assets/wonderland/AlertIcon.svg";
 import { fetchWithError } from "@/utils/fetchWithError";
@@ -201,7 +202,7 @@ const restoreCaretPosition = (el, offset) => {
   }
 };
 
-const bakeObjectFit = async (container) => {
+const bakeObjectFit = async (container, scale = 2) => {
   const restores = [];
   const images = [...container.querySelectorAll("img.template-image")];
 
@@ -220,9 +221,13 @@ const bakeObjectFit = async (container) => {
       const sy = (nh - sh) / 2;
 
       const canvas = document.createElement("canvas");
-      canvas.width = Math.round(bw * 2);
-      canvas.height = Math.round(bh * 2);
-      canvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      // QUALITY: photo ko output resolution par crop karo (pehle fixed 2x tha)
+      canvas.width = Math.round(bw * scale);
+      canvas.height = Math.round(bh * scale);
+      const pctx = canvas.getContext("2d");
+      pctx.imageSmoothingEnabled = true;
+      pctx.imageSmoothingQuality = "high";
+      pctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
       const croppedUrl = canvas.toDataURL("image/png");
 
       const prevSrc = img.getAttribute("src");
@@ -312,7 +317,7 @@ const escapeXml = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const bakeCurvedText = async (container, fontUrls = []) => {
+const bakeCurvedText = async (container, fontUrls = [], scale = 1) => {
   const svgs = [...container.querySelectorAll("svg.curve-svg")];
   if (!svgs.length) return () => {};
 
@@ -377,7 +382,7 @@ const bakeCurvedText = async (container, fontUrls = []) => {
 
       const markup =
         `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
-        `width="${imgW}" height="${imgH}" viewBox="${vb.x - pad} ${vb.y - pad} ${
+        `width="${imgW * scale}" height="${imgH * scale}" viewBox="${vb.x - pad} ${vb.y - pad} ${
           vb.width + pad * 2
         } ${vb.height + pad * 2}">` +
         `<defs><style>${fontCss}\n.t{${textCss}}</style>${filterDef}` +
@@ -404,6 +409,97 @@ const bakeCurvedText = async (container, fontUrls = []) => {
   }
 
   return () => restores.forEach((restore) => restore());
+};
+
+const even = (n) => Math.max(2, Math.round(n / 2) * 2);
+
+const OUTPUT_WIDTH = 1080;
+
+// Overlay ke andar jo element almost poora template dhakta hai, uska background hatao
+const stripBigBackgrounds = (doc, root) => {
+  if (!root) return;
+  const win = doc.defaultView;
+  const rw = root.offsetWidth;
+  const rh = root.offsetHeight;
+  [root, ...root.querySelectorAll("*")].forEach((el) => {
+    // hero photo (img) aur curved text (svg) ko mat chhedo
+    if (el.tagName === "IMG" || el.closest("svg")) return;
+    const big = el.offsetWidth >= rw * 0.8 && el.offsetHeight >= rh * 0.8;
+    if (!big) return;
+    const cs = win.getComputedStyle(el);
+    if (cs.backgroundImage !== "none") {
+      el.style.setProperty("background-image", "none", "important");
+    }
+    el.style.setProperty("background-color", "transparent", "important");
+  });
+};
+
+// Sirf text / photo wali transparent PNG (video aur bg ke bina)
+const captureOverlay = async (node, outputWidth) => {
+  const layer = node.querySelector(".text-layer");
+  if (!layer) return null;
+
+  const canvas = await html2canvas(layer, {
+    backgroundColor: null,
+    scale: outputWidth / Math.max(1, node.clientWidth),
+    width: node.clientWidth,
+    height: node.clientHeight,
+    useCORS: true,
+    logging: false,
+    ignoreElements: (el) =>
+      el.classList?.contains("hide-in-download") || el.tagName === "VIDEO",
+    onclone: (doc) => {
+      doc.querySelectorAll("video.bg-video").forEach((v) => v.remove());
+      // container aur uske saare parents transparent
+      let p = doc.querySelector(".template-container");
+      while (p) {
+        p.style.setProperty("background", "transparent", "important");
+        p = p.parentElement;
+      }
+      doc.documentElement.style.background = "transparent";
+      doc.body.style.background = "transparent";
+      // text layer ke andar ka full-size bg bhi hatao
+      stripBigBackgrounds(doc, doc.querySelector(".template-container .text-layer"));
+    },
+  });
+
+  // Debug: overlay kitna opaque hai? (60% se zyada = video dhak jayegi)
+  try {
+    const d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    let op = 0;
+    for (let i = 3; i < d.length; i += 4 * 16) if (d[i] > 200) op++;
+    const pct = Math.round((op / (d.length / 64)) * 100);
+    console.log("[video] overlay opaque %:", pct);
+    if (pct > 60) console.warn("[video] overlay bahut opaque hai - bg video dhak jayegi");
+  } catch (e) {}
+
+  return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+};
+
+// Poster PNG ke liye: video ki current frame ko <img> bana ke video ki jagah dikhao
+const bakeVideoFrame = async (container) => {
+  const video = container.querySelector("video.bg-video");
+  if (!video || !video.videoWidth) return () => {};
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    const img = new window.Image();
+    img.src = canvas.toDataURL("image/png");
+    img.style.cssText = `display:block;width:100%;height:${video.style.height || "auto"};object-fit:fill;`;
+    await img.decode?.().catch(() => {});
+    video.style.display = "none";
+    video.parentNode.insertBefore(img, video);
+    return () => {
+      img.remove();
+      video.style.display = "block";
+    };
+  } catch (err) {
+    // CORS: canvas tainted -> poster mein background nahi aayega
+    console.warn("bakeVideoFrame skipped:", err);
+    return () => {};
+  }
 };
 
 // Builder preview jaisa hi: string formats poore month span mein jaate hain
@@ -451,6 +547,7 @@ const DynamicTemplateRenderer = () => {
   const templateRef = useRef(null);
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
+  const afterCloseRef = useRef(null);
 
   const templateId = searchParams.get("templateId") || "";
   const eventId = searchParams.get("id");
@@ -474,6 +571,7 @@ const DynamicTemplateRenderer = () => {
   const loading = templateLoading || !imageLoaded;
 
   const [saving, setSaving] = useState(false);
+  const [videoCors, setVideoCors] = useState(true); // true = crossOrigin ke saath try, CORS na ho to false
   const [error, setError] = useState(null);
   const [errorModal, setErrorModal] = useState({ open: false, message: "" });
 
@@ -651,6 +749,7 @@ const DynamicTemplateRenderer = () => {
         const ratioH = parseInt(heroConfig?.cropRatio?.height, 10) || 3;
 
         const bgImageName = template.configs?.bgImageName || "";
+        const bgVideoName = template.configs?.bgVideoName || "";
 
         // Inject preload link immediately
         if (bgImageName && typeof document !== "undefined") {
@@ -667,7 +766,7 @@ const DynamicTemplateRenderer = () => {
           }
         }
 
-        const src = `${TEMPLATE_ASSETS_BASE}/${bgImageName}`;
+        const src = bgImageName ? `${TEMPLATE_ASSETS_BASE}/${bgImageName}` : null;
         if (!cachedSrc) {
           setImageSrc(src);
         }
@@ -679,6 +778,8 @@ const DynamicTemplateRenderer = () => {
           jsCode: jsCode || "",
           fontUrls: fontUrls ? JSON.parse(fontUrls) : [],
           bgImageName,
+          bgVideoName,
+          videoUrl: bgVideoName ? `${TEMPLATE_ASSETS_BASE}/${bgVideoName}` : "",
           charLimits: template.configs?.charLimits || {},
           dateFormatCase: template.configs?.dateFormatCase || "1",
           dateSplit: (jsCode || "").includes('class="date-day '),
@@ -1065,17 +1166,39 @@ const DynamicTemplateRenderer = () => {
 
     setSaving(true);
 
+    const node = templateRef.current;
+    const hasVideo = Boolean(templateMeta?.videoUrl);
+    
+    const bgNativeW = hasVideo
+      ? node.querySelector("video.bg-video")?.videoWidth || 0
+      : imgRef.current?.naturalWidth || 0;
+    const outW = even(Math.min(1920, Math.max(OUTPUT_WIDTH, bgNativeW)));
+    const outH = even((outW * node.clientHeight) / Math.max(1, node.clientWidth));
+    const renderScale = outW / Math.max(1, node.clientWidth);
+
     // CURVE: curved text ko standalone SVG image bana do (font + style embed), warna download mein bigadta hai
     const restoreCurves = await bakeCurvedText(
-      templateRef.current,
+      node,
       templateMeta?.fontUrls || [],
+      renderScale,
     );
-    const restorePhotos = await bakeObjectFit(templateRef.current);
-    let blob;
+    const restorePhotos = await bakeObjectFit(node, renderScale);
+
+    let blob = null;
+    let overlayBlob = null;
     try {
-      blob = await captureElementAsImage(templateRef.current, [
-        ".hide-in-download",
-      ]);
+      if (hasVideo) {
+        // Text layer usi resolution par jis par final video banegi
+        overlayBlob = await captureOverlay(node, outW);
+      }
+      const restoreFrame = hasVideo ? await bakeVideoFrame(node) : () => {};
+      try {
+        blob = await captureElementAsImage(node, [".hide-in-download"], {
+          scale: renderScale,
+        });
+      } finally {
+        restoreFrame();
+      }
     } finally {
       restorePhotos();
       restoreCurves();
@@ -1092,38 +1215,41 @@ const DynamicTemplateRenderer = () => {
       { type: "image/png", lastModified: Date.now() },
     );
 
-    const reader = new FileReader();
-    reader.onloadend = async () => {
-      try {
-        await saveTemplate(`template_${eventId}`, reader.result);
-        if (frompanel === "true") {
-          router.replace(`/wonderland/invite?eventid=${eventId}&frompanel=true`);
-        } else {
-          router.replace(`/wonderland/invite?eventid=${eventId}`);
-        }
-      } catch (err) {
-        console.error("Failed to save template in IndexedDB:", err);
-      }
-    };
-    reader.readAsDataURL(blob);
-
     const form = new FormData();
     form.append("image", file);
     form.append("userId", hostId);
+    if (hasVideo && overlayBlob) {
+      // VIDEO: server is overlay ko bg video ke upar jod ke MP4 banayega (background mein)
+      form.append(
+        "overlay",
+        new File([overlayBlob], `overlay_${eventId || "invite"}.png`, { type: "image/png" }),
+      );
+      form.append("templateId", templateId);
+      form.append("videoWidth", String(outW));
+      form.append("videoHeight", String(outH));
+    }
+
+    // Upload chalta rahega, user ko rukna nahi padega (same tab mein navigation se fetch nahi rukta)
+    fetchWithError(
+      `${BASE_URL}/api/customer/event/event-invites/external-template/${eventId}`,
+      {
+        method: "PUT",
+        headers: { Authorization: token || "" },
+        body: form,
+      },
+    ).catch((err) => console.error("Upload failed:", err));
 
     try {
-      await fetchWithError(
-        `${BASE_URL}/api/customer/event/event-invites/external-template/${eventId}`,
-        {
-          method: "PUT",
-          headers: { Authorization: token || "" },
-          body: form,
-        },
-      );
+      await saveTemplate(`template_${eventId}`, await blobToDataUrl(blob));
     } catch (err) {
-      console.error("Upload failed:", err);
-    } finally {
-      setSaving(false);
+      console.error("Failed to save template in IndexedDB:", err);
+    }
+
+    setSaving(false);
+    if (frompanel === "true") {
+      router.replace(`/wonderland/invite?eventid=${eventId}&frompanel=true`);
+    } else {
+      router.replace(`/wonderland/invite?eventid=${eventId}`);
     }
   };
 
@@ -1286,7 +1412,41 @@ const DynamicTemplateRenderer = () => {
             pointerEvents: loading ? "none" : "auto",
           }}
         >
-          {imageSrc && (
+          {templateMeta?.videoUrl && (
+            <video
+              key={`bg-video-${videoCors}`}
+              ref={imgRef}
+              className="bg-video"
+              src={templateMeta.videoUrl}
+              poster={imageSrc || undefined}
+              crossOrigin={videoCors ? "anonymous" : undefined}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={handleImageLoad}
+              onError={(e) => {
+                console.warn("[bg video] load failed:", templateMeta.videoUrl, e.currentTarget?.error);
+                // CORS header na hone par crossOrigin wali video load nahi hoti: bina uske dobara try
+                // (playback chalega; download par video banane ke liye CORS phir bhi chahiye)
+                if (videoCors) {
+                  setVideoCors(false);
+                  return;
+                }
+                setImgBlurred(false);
+                setImageLoaded(true);
+              }}
+              style={{
+                width: "100%",
+                height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
+                objectFit: "fill",
+                display: "block",
+              }}
+            />
+          )}
+
+          {!templateMeta?.videoUrl && imageSrc && (
             <img
               ref={imgRef}
               src={imageSrc}
@@ -1324,8 +1484,10 @@ const DynamicTemplateRenderer = () => {
           {/* Curved text ke box ki extra height / padding hatane ke liye */}
           <style dangerouslySetInnerHTML={{ __html: CURVE_FIX_CSS }} />
 
+          {/* VIDEO: "text-layer" class se captureOverlay sirf isi div ko capture karta hai */}
           {!loading && renderedHTML && (
             <div
+              className="text-layer"
               style={{ position: "absolute", inset: 0, zIndex: 2, cursor: "text" }}
               dangerouslySetInnerHTML={{ __html: renderedHTML }}
             />
@@ -1343,6 +1505,7 @@ const DynamicTemplateRenderer = () => {
         <div style={{ textAlign: "center", marginTop: "20px" }}>
           <CustomButton title="Submit" onClick={handleSave} />
         </div>
+
       </div>
 
       <CalendarModal
@@ -1367,7 +1530,12 @@ const DynamicTemplateRenderer = () => {
 
       <ErrorPopup
         isOpen={errorModal.open}
-        onClose={() => setErrorModal({ open: false, message: "" })}
+        onClose={() => {
+          setErrorModal({ open: false, message: "" });
+          const next = afterCloseRef.current;
+          afterCloseRef.current = null;
+          next?.();
+        }}
         heading="Missing information"
         message={errorModal.message}
         buttonLabel="OK"

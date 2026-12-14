@@ -33,6 +33,7 @@ const TemplateRenderer = ({
   const { refetchChatRooms } = useChatStore();
   const videoRef = useRef(null);
   const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
+  const [videoRatio, setVideoRatio] = useState(0); // text-baked template video ka asli width / height
   const isVideoFile = (url = "") => {
     return /\.(mp4|webm|ogg|mov)$/i.test(url);
   };
@@ -74,6 +75,13 @@ const TemplateRenderer = ({
     const localKey = `template_${eventDetails?._id || eventDetails?.eventId}`;
 
     const fetchImage = async () => {
+      // Video template: IndexedDB mein sirf poster PNG hoti hai, isliye video URL hamesha pehle
+      const templateVideoUrl = !isVenue ? eventDetails?.externalTemplateVideoUrl : "";
+      if (templateVideoUrl) {
+        setMediaUrl(templateVideoUrl);
+        return;
+      }
+
       const savedImage = await getTemplate(localKey); // Fetch from IndexedDB
       if (savedImage) {
         setMediaUrl(savedImage);
@@ -105,6 +113,19 @@ const TemplateRenderer = ({
       setTemplateSizeClass("share-large-template");
     }
     setImageLoaded(true);
+  };
+
+  // Text-baked template video: wrapper ko video ke asli ratio par rakho (420px fixed height nahi)
+  const isTemplateVideo =
+    !isVenue &&
+    Boolean(eventDetails?.externalTemplateVideoUrl) &&
+    mediaUrl === eventDetails?.externalTemplateVideoUrl;
+
+  const handleVideoMetadata = (e) => {
+    const { videoWidth, videoHeight } = e.target;
+    if (isTemplateVideo && videoWidth && videoHeight) {
+      setVideoRatio(videoWidth / videoHeight);
+    }
   };
 
   const handleDownload = async () => {
@@ -185,7 +206,7 @@ const TemplateRenderer = ({
           try {
             await video.play();
 
-            if (!hasPlayedOnce) {
+            if (!hasPlayedOnce && !isTemplateVideo) {
               setTimeout(() => {
                 video.muted = false;
                 setHasPlayedOnce(true);
@@ -208,7 +229,7 @@ const TemplateRenderer = ({
     return () => {
       observer.disconnect();
     };
-  }, [mediaUrl, hasPlayedOnce]);
+  }, [mediaUrl, hasPlayedOnce, isTemplateVideo]);
 
   return (
     <div
@@ -245,18 +266,33 @@ const TemplateRenderer = ({
             {isVideoFile(mediaUrl) ? (
               <div
                 className="video-wrapper"
-                style={{
-                  height: "420px",
-                  width: "100%",
-                }}
+                style={
+                  isTemplateVideo && videoRatio
+                    ? { aspectRatio: String(videoRatio), width: "100%" }
+                    : { height: "420px", width: "100%" }
+                }
               >
                 <video
                   ref={videoRef}
                   src={mediaUrl}
+                  poster={isTemplateVideo ? eventDetails?.externalTemplateImageUrl : undefined}
                   loop
+                  muted
+                  playsInline
                   preload="metadata"
                   className="default-invite-video"
+                  style={isTemplateVideo ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
+                  onLoadedMetadata={handleVideoMetadata}
+                  autoPlay
                   onLoadedData={() => setImageLoaded(true)}
+                  onError={(e) => {
+                    console.error("[invite video] load failed:", mediaUrl, e.currentTarget?.error);
+                    // video load na ho to poster image dikhao, skeleton par atka na rahe
+                    if (isTemplateVideo && eventDetails?.externalTemplateImageUrl) {
+                      setMediaUrl(eventDetails.externalTemplateImageUrl);
+                    }
+                    setImageLoaded(true);
+                  }}
                 />
               </div>
             ) : (
