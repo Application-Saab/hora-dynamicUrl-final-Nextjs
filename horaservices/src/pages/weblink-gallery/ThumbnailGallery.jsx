@@ -29,6 +29,7 @@ import whiteShareIcon from "../../assets/whiteShareIcon.svg";
 import like from "../../assets/like.svg";
 import { createPendingUploadsDb } from "@/utils/pendingUploadsDb";
 import ImageGrid from "@/components/image-galleries/ImageGrid";
+import TestGrid from "@/components/image-galleries/TestGrid";
 import AddToFolderPopup from "@/components/image-galleries/AddToFolderPopup";
 import {
   assignToSubfolder,
@@ -1866,6 +1867,53 @@ const ThumbnailGallery = ({
               )}
 
             {/* ================= MAIN IMAGE GRID ================= */}
+            {isIosTestingLink ? 
+            (
+                <div style={{ minHeight: "500px" }}>
+                  {isPrivateFolder && lockerBanner}
+                  {imageChunks.map((chunk, index) => (
+                    <React.Fragment key={index}>
+                      <TestGrid
+                        data={chunk}
+                        loading={loading}
+                        isEventWall={false}
+                        handleSelectImage={handleSelectImage}
+                        handleImageClick={(indexOnPage) =>
+                          handleImageClick(pageOffset + index * 6 + indexOnPage)
+                        }
+                        isEditing={isEditing}
+                        isSearchMode={isSearchMode}
+                        activeSubFolderId={activeSubFolderId}
+                        isActualMyPhotos={isActualMyPhotos}
+                        selectedImages={selectedImages}
+                        setSelectedImages={setSelectedImages}
+                      />
+                      {!isPrivateFolder &&
+                        (!isMobileOrTablet || currentPage === 1) &&
+                        banners[index]}
+                    </React.Fragment>
+                  ))}
+
+                  {remainingImages.length > 0 && (
+                    <TestGrid
+                      data={remainingImages}
+                      loading={loading}
+                      isEventWall={false}
+                      handleSelectImage={handleSelectImage}
+                      handleImageClick={(indexOnPage) =>
+                        handleImageClick(pageOffset + 18 + indexOnPage)
+                      }
+                      isEditing={isEditing}
+                      isSearchMode={isSearchMode}
+                      activeSubFolderId={activeSubFolderId}
+                      isActualMyPhotos={isActualMyPhotos}
+                      selectedImages={selectedImages}
+                      setSelectedImages={setSelectedImages}
+                    />
+                  )}
+                </div>
+            ):
+            (
             <div style={{ minHeight: "500px" }}>
               {isPrivateFolder && lockerBanner}
               {imageChunks.map((chunk, index) => (
@@ -1908,7 +1956,7 @@ const ThumbnailGallery = ({
                   setSelectedImages={setSelectedImages}
                 />
               )}
-            </div>
+            </div> )}
           </div>
         </div>
 
