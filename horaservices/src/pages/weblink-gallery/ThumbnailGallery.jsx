@@ -50,7 +50,7 @@ import camera from "../../assets/camera.svg";
 import unLike2 from "../../assets/unLike2.svg";
 import save from "../../assets/save.svg";
 import folder from "../../assets/folder.svg";
-import bannerBg from "../../assets/bannerBg.png";
+import bannerBg from "../../assets/bannerBg.webp";
 import qr from "../../assets/qr.svg";
 import share2 from "../../assets/share2.svg";
 import users from "../../assets/users.svg";
@@ -1680,9 +1680,9 @@ const ThumbnailGallery = ({
                     alt="Event subject"
                     style={{
                       position: "absolute",
-                      top: "26%",
-                      left: "8.2%",
-                      width: "31.5%",
+                      top: "23%",
+                      left: "7.9%",
+                      width: "31.9%",
                       aspectRatio: "1 / 1",
                       borderRadius: "50%",
                       objectFit: "cover",
@@ -1769,7 +1769,7 @@ const ThumbnailGallery = ({
                 >
                   <div
                     style={{
-                      position: "relative",
+                      // position: "relative",
                       width: "58px",
                       height: "58px",
                       borderRadius: "16px",
@@ -1783,9 +1783,9 @@ const ThumbnailGallery = ({
                     <Image
                       src={folder2}
                       alt="banner"
-                      className="top-banner-image"
-                      width={800}
-                      height={200}
+                      className=""
+                      width={20}
+                      height={18}
                       priority
                     />
                   </div>
@@ -1831,9 +1831,9 @@ const ThumbnailGallery = ({
                     <Image
                       src={gallery}
                       alt="banner"
-                      className="top-banner-image"
-                      width={800}
-                      height={200}
+                      className=""
+                      width={18}
+                      height={18.57}
                       priority
                     />
                   </div>
@@ -1879,9 +1879,9 @@ const ThumbnailGallery = ({
                     <Image
                       src={users}
                       alt="banner"
-                      className="top-banner-image"
-                      width={800}
-                      height={200}
+                      className=""
+                      width={22}
+                      height={18}
                       priority
                     />
                     <span
@@ -1928,9 +1928,8 @@ const ThumbnailGallery = ({
                   }}
                 />
 
-                {/* 4. Share Capsule */}
                 <div
-                  // onClick={handleShareCapsule}
+                  // onClick={handleGuestJoined}
                   style={{
                     display: "flex",
                     flexDirection: "column",
@@ -1947,16 +1946,21 @@ const ThumbnailGallery = ({
                       width: "58px",
                       height: "58px",
                       borderRadius: "16px",
-                      backgroundColor: "#f7fcf8",
-                      border: "1.5px solid #8bd48e",
+                      backgroundColor: "#f4ecf3",
+                      border: "1.5px solid #cfa9cb",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1b7a3d">
-                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                    </svg>
+                    <Image
+                      src={share2}
+                      alt="banner"
+                      className=""
+                      width={22}
+                      height={18}
+                      priority
+                    />
                   </div>
                   <span
                     style={{
@@ -1967,13 +1971,12 @@ const ThumbnailGallery = ({
                       textAlign: "center",
                     }}
                   >
-                    Share Capsule
+                    Guest Joined
                   </span>
                 </div>
 
-                {/* 5. QR Code */}
                 <div
-                  // onClick={handleQrCode}
+                  // onClick={handleGuestJoined}
                   style={{
                     display: "flex",
                     flexDirection: "column",
@@ -1990,16 +1993,22 @@ const ThumbnailGallery = ({
                       width: "58px",
                       height: "58px",
                       borderRadius: "16px",
-                      backgroundColor: "#f7fcf8",
-                      border: "1.5px solid #8bd48e",
+                      backgroundColor: "#f4ecf3",
+                      border: "1.5px solid #cfa9cb",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1b7a3d">
-                      <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z" />
-                    </svg>
+                    <Image
+                      src={qr}
+                      alt="banner"
+                      className=""
+                      width={22}
+                      height={18}
+                      priority
+                    />
+
                   </div>
                   <span
                     style={{
@@ -2010,9 +2019,11 @@ const ThumbnailGallery = ({
                       textAlign: "center",
                     }}
                   >
-                    QR Code
+                    Guest Joined
                   </span>
                 </div>
+
+
               </div>
 
               <div className="thumbnail-gallery-content">
