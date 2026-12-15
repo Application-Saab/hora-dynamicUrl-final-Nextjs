@@ -540,7 +540,7 @@ return (
                     src={
                       isEventWall
                         ? item?.postWebpUrl || item?.postUrl
-                        : item.thumbnailImageUrl || item.originalUrl
+                        : item.originalUrl
                     }
                     alt={`Media ${idx + 1}`}
                     active={idx === selectedIndex}
