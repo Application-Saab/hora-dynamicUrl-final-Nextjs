@@ -10,7 +10,7 @@ import LikeFill from "../../assets/LikedFill.svg";
 import Image from "next/image";
 
 const GROUP_SIZE = 6;
-const MAX_LOADED_IMAGES = 100;
+const MAX_LOADED_IMAGES = 350;
 // 16 groups * 6 items = 96 images max (always under 100)
 const MAX_VISIBLE_GROUPS = Math.floor(MAX_LOADED_IMAGES / GROUP_SIZE);
 
