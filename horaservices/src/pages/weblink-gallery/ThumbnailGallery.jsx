@@ -55,7 +55,7 @@ import VenueShareImgPopup from "../../assets/share_venue_image_popup.svg"
 import lockerBannerimage from "../../assets/lockerBanner.svg";
 import LockerPopup from "@/components/image-galleries/LockerPopup";
 import Router from "next/router";
-
+import EventwallMemoryMonitor from "./EventMonitor"
 import {
   deleteFromOPFS,
   getFileFromOPFS,
@@ -2586,6 +2586,8 @@ const ThumbnailGallery = ({
         template="guest_login_2"
         link={currentUrl}
       />
+
+      <EventwallMemoryMonitor/>
     </div>
   );
 };
