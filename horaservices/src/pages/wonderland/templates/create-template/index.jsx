@@ -45,114 +45,115 @@ const DynamicTemplateRenderer = () => {
       style={{ maxWidth: "480px", margin: "0 auto" }}
     >
       <div style={{ padding: "8px", maxWidth: "480px", width: "100%" }}>
-        {loading && (
-          <div style={{ padding: "8px" }}>
-            <TemplatecardSkeleton />
+        <div>
+          {loading && (
+            <div style={{ padding: "8px" }}>
+              <TemplatecardSkeleton />
+            </div>
+          )}
+
+          <div
+            ref={templateRef}
+            className="template-container"
+            style={{
+              "--s": sizeScale,
+              position: "relative",
+              opacity: loading ? 0 : 1,
+              pointerEvents: loading ? "none" : "auto",
+            }}
+          >
+            {templateMeta?.videoUrl && (
+              <video
+                key={`bg-video-${videoCors}`}
+                ref={imgRef}
+                className="bg-video"
+                src={templateMeta.videoUrl}
+                poster={imageSrc || undefined}
+                crossOrigin={videoCors ? "anonymous" : undefined}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onLoadedMetadata={handleImageLoad}
+                onError={(e) => {
+                  console.warn("[bg video] load failed:", templateMeta.videoUrl, e.currentTarget?.error);
+                  // CORS header na hone par bina crossOrigin ke dobara try
+                  if (videoCors) {
+                    setVideoCors(false);
+                    return;
+                  }
+                  setImgBlurred(false);
+                  setImageLoaded(true);
+                }}
+                style={{
+                  width: "100%",
+                  height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
+                  objectFit: "fill",
+                  display: "block",
+                }}
+              />
+            )}
+
+            {!templateMeta?.videoUrl && imageSrc && (
+              <img
+                ref={imgRef}
+                src={imageSrc}
+                alt="bg"
+                fetchPriority="high"
+                decoding="async"
+                loading="eager"
+                onLoad={handleImageLoad}
+                onError={() => {
+                  setImgBlurred(false);
+                  setImageLoaded(true);
+                }}
+                style={{
+                  width: "100%",
+                  // Builder jaisa: bg ko template ke ratio me hi dikhao
+                  height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
+                  objectFit: "fill",
+                  display: "block",
+                  filter: imgBlurred ? "blur(12px)" : "none",
+                  transform: imgBlurred ? "scale(1.03)" : "scale(1)",
+                  transition: "filter 0.35s ease, transform 0.35s ease",
+                  willChange: "filter, transform",
+                }}
+              />
+            )}
+
+            {templateMeta?.fontUrls?.map((url, idx) => (
+              <link key={idx} href={url} rel="stylesheet" />
+            ))}
+
+            {templateMeta?.cssCode && (
+              <style dangerouslySetInnerHTML={{ __html: templateMeta.cssCode }} />
+            )}
+
+            {/* Curved text ke box ki extra height / padding hatane ke liye */}
+            <style dangerouslySetInnerHTML={{ __html: CURVE_FIX_CSS }} />
+
+            {/* VIDEO: "text-layer" class se captureOverlay sirf isi div ko capture karta hai */}
+            {!loading && renderedHTML && (
+              <div
+                className="text-layer"
+                style={{ position: "absolute", inset: 0, zIndex: 2, cursor: "text" }}
+                dangerouslySetInnerHTML={{ __html: renderedHTML }}
+              />
+            )}
           </div>
-        )}
 
-        <div
-          ref={templateRef}
-          className="template-container"
-          style={{
-            "--s": sizeScale,
-            position: "relative",
-            opacity: loading ? 0 : 1,
-            pointerEvents: loading ? "none" : "auto",
-          }}
-        >
-          {templateMeta?.videoUrl && (
-            <video
-              key={`bg-video-${videoCors}`}
-              ref={imgRef}
-              className="bg-video"
-              src={templateMeta.videoUrl}
-              poster={imageSrc || undefined}
-              crossOrigin={videoCors ? "anonymous" : undefined}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedMetadata={handleImageLoad}
-              onError={(e) => {
-                console.warn("[bg video] load failed:", templateMeta.videoUrl, e.currentTarget?.error);
-                // CORS header na hone par crossOrigin wali video load nahi hoti: bina uske dobara try
-                // (playback chalega; download par video banane ke liye CORS phir bhi chahiye)
-                if (videoCors) {
-                  setVideoCors(false);
-                  return;
-                }
-                setImgBlurred(false);
-                setImageLoaded(true);
-              }}
-              style={{
-                width: "100%",
-                height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
-                objectFit: "fill",
-                display: "block",
-              }}
-            />
-          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={handleImageUploadClick}
+          />
 
-          {!templateMeta?.videoUrl && imageSrc && (
-            <img
-              ref={imgRef}
-              src={imageSrc}
-              alt="bg"
-              fetchPriority="high"
-              decoding="async"
-              loading="eager"
-              onLoad={handleImageLoad}
-              onError={() => {
-                setImgBlurred(false);
-                setImageLoaded(true);
-              }}
-              style={{
-                width: "100%",
-                // Builder jaisa: bg ko template ke (W x H) ratio me hi dikhao, taaki text aur bg same height par rahein
-                height: scaledData?.imgHeight ? `${scaledData.imgHeight}px` : "auto",
-                objectFit: "fill",
-                display: "block",
-                filter: imgBlurred ? "blur(12px)" : "none",
-                transform: imgBlurred ? "scale(1.03)" : "scale(1)",
-                transition: "filter 0.35s ease, transform 0.35s ease",
-                willChange: "filter, transform",
-              }}
-            />
-          )}
-
-          {templateMeta?.fontUrls?.map((url, idx) => (
-            <link key={idx} href={url} rel="stylesheet" />
-          ))}
-
-          {templateMeta?.cssCode && (
-            <style dangerouslySetInnerHTML={{ __html: templateMeta.cssCode }} />
-          )}
-
-          {/* Curved text ke box ki extra height / padding hatane ke liye */}
-          <style dangerouslySetInnerHTML={{ __html: CURVE_FIX_CSS }} />
-
-          {/* VIDEO: "text-layer" class se captureOverlay sirf isi div ko capture karta hai */}
-          {!loading && renderedHTML && (
-            <div
-              className="text-layer"
-              style={{ position: "absolute", inset: 0, zIndex: 2, cursor: "text" }}
-              dangerouslySetInnerHTML={{ __html: renderedHTML }}
-            />
-          )}
-        </div>
-
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={handleImageUploadClick}
-        />
-
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <CustomButton title="Submit" onClick={handleSave} />
+          <div style={{ textAlign: "center", marginTop: "20px" }}>
+            <CustomButton title="Submit" onClick={handleSave} />
+          </div>
         </div>
       </div>
 
