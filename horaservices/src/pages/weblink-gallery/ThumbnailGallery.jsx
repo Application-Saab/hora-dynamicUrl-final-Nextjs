@@ -167,8 +167,18 @@ const ThumbnailGallery = ({
   const [pendingLockerImage, setPendingLockerImage] = useState(null);
   const [capsuleBannerImageurl, setCapsulebannerImageurl] = useState("");
   const [isBannerLoading, setIsBannerLoading] = useState(true);
-  const [isIosTestingLink, setIsIosTestingLink] = useState(false);
+  const [isNewOneLink, setIsNewOneLink] = useState(false);
+  const [isFromPanel, setIsFromPanel] = useState(false);
   const bannerRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const params = new URLSearchParams(window.location.search);
+    const fromPanel = params.get("fromPanel");
+
+    setIsFromPanel(fromPanel === "true" || fromPanel === "1");
+  }, []);
 
   const bannerSrc = capsuleBannerImageurl || capsuleTopBanner;
   useEffect(() => {
@@ -695,7 +705,7 @@ const ThumbnailGallery = ({
         setCapsulebannerImageurl(data?.folders[0]?.capsuleBannerImageUrl);
         setCustomerId(data?.folders[0]?.customerId || "");
         setResolvedFolderName(data?.folders[0]?.folderName || "");
-        setIsIosTestingLink(data?.folders[0]?.isIosTestingLink || false);
+        setIsNewOneLink(data?.folders[0]?.isNewOneLink || false);
         const fetchedThumbnails = (data.thumbnails || []).map(
           (thumb, index) => ({ ...thumb, stableKey: thumb._id || index }),
         );
@@ -775,11 +785,9 @@ const ThumbnailGallery = ({
 
   useEffect(() => {
     if (!mainFolderId || !localUserId) return;
-    const params = new URLSearchParams(window.location.search);
-    const fromPanel = params.get("fromPanel");
 
     // Agar panel se aaya hai toh API mat call karo
-    if (fromPanel === "true") return;
+    if (isFromPanel) return;
 
     const isAlreadyViewed = viewedBy?.some((item) => {
       if (typeof item === "string") {
@@ -803,10 +811,7 @@ const ThumbnailGallery = ({
   useEffect(() => {
     if (!mainFolderId || !localUserId || deviceTracking.length >= 2) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const fromPanel = params.get("fromPanel");
-
-    if (fromPanel === "true") return;
+    if (isFromPanel) return;
 
     const sessionKey = `tracked_device_${mainFolderId}_${localUserId}`;
 
@@ -1233,6 +1238,22 @@ const ThumbnailGallery = ({
     processWeblinkUploadQueue,
   ]);
 
+  const handleZoomInTrack = useCallback(async () => {
+    if (!mainFolderId || isFromPanel === "true" || isFromPanel === true) return;
+
+    try {
+      await fetch(`${BASE_URL}/api/internal/track/zoom-in/${mainFolderId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+    } catch (err) {
+      console.error("Failed to track zoom in:", err);
+    }
+  }, [mainFolderId, isFromPanel]);
+
+
   if (error) {
     return (
       <div className="thumbnail-gallery-status text-red-500" role="alert">
@@ -1343,7 +1364,7 @@ const ThumbnailGallery = ({
 
   const pageOffset = isMobileOrTablet ? (currentPage - 1) * ITEMS_PER_PAGE : 0;
 
-  const thumbnailsToRender = isIosTestingLink ? visibleThumbnails : isMobileOrTablet
+  const thumbnailsToRender = isNewOneLink ? visibleThumbnails : isMobileOrTablet
     ? currentThumbnailsOnPage
     : visibleThumbnails;
 
@@ -1867,7 +1888,7 @@ const ThumbnailGallery = ({
               )}
 
             {/* ================= MAIN IMAGE GRID ================= */}
-            {isIosTestingLink ? 
+            {isNewOneLink ? 
             (
                 <div style={{ minHeight: "500px" }}>
                   {isPrivateFolder && lockerBanner}
@@ -1965,7 +1986,7 @@ const ThumbnailGallery = ({
             {showInternalTitle && <div></div>}
 
             {/* Conditional Pagination Rendering */}
-            {(!isIosTestingLink) && isMobileOrTablet && totalPages > 1 && (
+            {(!isNewOneLink) && isMobileOrTablet && totalPages > 1 && (
               <div>
                 <PaginationControls
                   currentPage={currentPage}
@@ -1991,12 +2012,13 @@ const ThumbnailGallery = ({
         style={{ zIndex: 9999 }}
       />
 
-      {isIosTestingLink ? (
+      {isNewOneLink ? (
         <VenueImagePopup
           images={popupImages}
           selectedIndex={selectedIndex}
           setSelectedIndex={setSelectedIndex}
           onClose={closePopup}
+          onZoomIn={handleZoomInTrack}
 
           renderActions={(currentImage, index) => (
             <div style={{ position: "relative" }} ref={actionMenuRef}>
@@ -2212,6 +2234,7 @@ const ThumbnailGallery = ({
         selectedIndex={selectedIndex}
         setSelectedIndex={setSelectedIndex}
         onClose={closePopup}
+        onZoomIn={handleZoomInTrack}
         renderActions={(currentImage, index) => (
           <div>
             <div style={{ position: "relative" }}>

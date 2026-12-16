@@ -22,15 +22,19 @@ export const ZoomableImage = memo(function ZoomableImage({
   alt,
   active,
   onZoomChange,
+  onZoomIn,
 }) {
   const viewportRef = useRef(null);
   const layerRef = useRef(null);
   const t = useRef({ scale: 1, tx: 0, ty: 0 });
   const rafRef = useRef(null);
   const zoomedRef = useRef(false);
+  const zoomInFiredRef = useRef(false);
   const cbRef = useRef(onZoomChange);
+  const zoomInCbRef = useRef(onZoomIn);
   const resetRef = useRef(null);
   cbRef.current = onZoomChange;
+  zoomInCbRef.current = onZoomIn;
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -52,6 +56,12 @@ export const ZoomableImage = memo(function ZoomableImage({
       if (z !== zoomedRef.current) {
         zoomedRef.current = z;
         cbRef.current && cbRef.current(z);
+      }
+      if (t.current.scale > 1.15 && !zoomInFiredRef.current) {
+        zoomInFiredRef.current = true;
+        zoomInCbRef.current && zoomInCbRef.current();
+      } else if (t.current.scale <= 1.05) {
+        zoomInFiredRef.current = false;
       }
     };
     const clampPan = () => {
@@ -85,6 +95,7 @@ export const ZoomableImage = memo(function ZoomableImage({
     };
 
     resetRef.current = () => {
+      zoomInFiredRef.current = false;
       t.current = { scale: 1, tx: 0, ty: 0 };
       notify();
       schedule();
@@ -248,6 +259,7 @@ export const ZoomableImage = memo(function ZoomableImage({
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+      zoomInFiredRef.current = false;
       if (zoomedRef.current) {
         zoomedRef.current = false;
         cbRef.current && cbRef.current(false);
@@ -272,7 +284,8 @@ const ThumbItem = memo(function ThumbItem({ item, index, isActive, onSelect }) {
   const poster =
     item?.postSmallThumbUrl ||
     item?.postWebpUrl ||
-    item?.mediumThumbnailUrl ||
+    item?.thumbnailImageUrl150 ||
+    item?.thumbnailImageUrl600 ||
     item?.videoClipUrl ||
     item?.thumbnailImageUrl ||
     "";
@@ -355,6 +368,7 @@ const VenueImagePopup = ({
   onClose,
   renderFooter,
   isEventWall = false,
+  onZoomIn,
 }) => {
   const [isZoomed, setIsZoomed] = useState(false);
   const slickRef = useRef(null);
@@ -540,11 +554,12 @@ return (
                     src={
                       isEventWall
                         ? item?.postWebpUrl || item?.postUrl
-                        : item.originalUrl
+                          : item?.thumbnailImageUrl || item.originalUrl
                     }
                     alt={`Media ${idx + 1}`}
                     active={idx === selectedIndex}
                     onZoomChange={handleZoomChange}
+                    onZoomIn={onZoomIn}
                   />
                 )}
               </div>

@@ -37,6 +37,7 @@ const CommonImagePopup = ({
   renderFooter,
   isEventWall = false,
   singleMode = false,
+  onZoomIn
 }) => {
 
   const [isZoomed, setIsZoomed] = useState(false);
@@ -210,6 +211,7 @@ const CommonImagePopup = ({
                         alt={`Media ${idx + 1}`}
                         active={idx === selectedIndex}
                         onZoomChange={handleZoomChange}
+                        onZoomIn={onZoomIn}
                     />
                   )}
                 </div>
