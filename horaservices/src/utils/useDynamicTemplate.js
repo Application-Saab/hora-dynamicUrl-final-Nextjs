@@ -18,6 +18,7 @@ import html2canvas from "html2canvas";
 import { fetchWithError } from "@/utils/fetchWithError";
 import axiosApi from "@/utils/axiosApi";
 import { safeGetItem } from "@/utils/safeStorage";
+import { savePending, updatePending } from "@/utils/pendingVideo";
 
 const TEMPLATE_ASSETS_BASE = TEMPLATE_ASSESTS_URL_BASE;
 
@@ -216,7 +217,7 @@ const bakeObjectFit = async (container, scale = 2) => {
       const sy = (nh - sh) / 2;
 
       const canvas = document.createElement("canvas");
-      // QUALITY: photo ko output resolution par crop karo (pehle fixed 2x tha)
+      // QUALITY: photo ko output resolution par crop karo
       canvas.width = Math.round(bw * scale);
       canvas.height = Math.round(bh * scale);
       const pctx = canvas.getContext("2d");
@@ -246,14 +247,9 @@ const bakeObjectFit = async (container, scale = 2) => {
 
 /* ------------------------------------------------------------------
    CURVED TEXT -> DOWNLOAD FIX
-   html2canvas SVG ko alag image bana ke draw karta hai. Us image mein page ka CSS
-   (font-family, fill, stroke, --curve scaleY, drop-shadow) aur Google Fonts nahi jaate,
-   isliye download mein font / curve bigad jaata tha.
-   Download se pehle har .curve-svg ko ek standalone SVG image se badalte hain jisme:
-     - font base64 embed hai
-     - computed styles inline hain
-     - --curve ka scaleY seedha path ki geometry mein bake hai
-   Capture ke baad original SVG wapas laga dete hain.
+   html2canvas SVG ko alag image bana ke draw karta hai, jisme page ka CSS aur
+   Google Fonts nahi jaate. Isliye download se pehle har .curve-svg ko standalone
+   SVG image se badalte hain (font base64 embed, styles inline, --curve baked).
 ------------------------------------------------------------------- */
 const fontCssCache = new Map();
 const SKIP_SUBSETS =
@@ -560,7 +556,7 @@ export default function useDynamicTemplate() {
   const [hostId, setHostId] = useState("");
 
   // Scale between the template's original width and the width actually shown on screen.
-  // Also exposed to the template CSS as --s (builder uses var(--s) for left/padding/gap/stroke).
+  // Also exposed to the template CSS as --s.
   const [sizeScale, setSizeScale] = useState(1);
 
   const loading = templateLoading || !imageLoaded;
@@ -829,7 +825,7 @@ export default function useDynamicTemplate() {
         const formattedTime = data.eventTime
           ? formatToAMPM(data.eventTime)
           : "";
-        // AGE: event ke saath saved age (kisi bhi template se save hui ho)
+        // AGE: event ke saath saved age
         const savedAge = getSavedAge(data);
 
         setFormData((prev) => ({
@@ -893,12 +889,7 @@ export default function useDynamicTemplate() {
     );
   }, [templateMeta?.jsCode, templatePayload, scaledData, formData]);
 
-  /*
-    Scale = (width actually shown on screen) / (template's original width).
-    We read the real container width, NOT min(window.innerWidth, 480), because
-    the wrapper has padding, so the image is narrower than 480px.
-    Same formula as the builder preview, so both look identical.
-  */
+  /* Scale = (screen par dikh rahi width) / (template ki original width) */
   const handleImageLoad = useCallback(() => {
     if (!imgRef.current || !templateMeta?.templateInfo) return;
     const info = templateMeta.templateInfo;
@@ -947,7 +938,10 @@ export default function useDynamicTemplate() {
   useEffect(() => {
     const node = templateRef.current;
     if (!node || typeof ResizeObserver === "undefined") return undefined;
-    const observer = new ResizeObserver(() => handleImageLoad());
+    const observer = new ResizeObserver(() => {
+      // preview ke time editor hidden hota hai (width 0), tab recalculate mat karo
+      if (node.clientWidth) handleImageLoad();
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, [handleImageLoad]);
@@ -962,8 +956,8 @@ export default function useDynamicTemplate() {
         parseInt(templateMeta?.charLimits?.[field], 10) || (isAge ? 3 : Infinity);
 
       /*
-        CURVE: curved text SVG ke andar hota hai, wo contentEditable nahi ho sakta.
-        Edit ke waqt SVG hata ke plain text dikhate hain, blur par SVG wapas lagate hain.
+        CURVE: SVG contentEditable nahi ho sakta. Edit ke waqt plain text
+        dikhate hain, blur par SVG wapas lagate hain.
       */
       const isCurved = !!node.querySelector(".curve-svg");
       const savedHTML = isCurved ? node.innerHTML : null;
@@ -1091,7 +1085,7 @@ export default function useDynamicTemplate() {
           }
         } else if (isAge) {
           value = onlyDigits(value).slice(0, charLimit);
-          // khaali chhoda to placeholder wapas dikhe (curved mein SVG wapas aa jayega)
+          // khaali chhoda to placeholder wapas dikhe
           if (!value && !isCurved) el.innerText = PLACEHOLDERS.age;
         } else {
           if (value.length > charLimit) value = value.slice(0, charLimit);
@@ -1130,8 +1124,7 @@ export default function useDynamicTemplate() {
       const field = editable.dataset.field;
       if (!field) return;
 
-      // AGE: prefix / suffix ("th Birthday") par click ho to bhi sirf number wala span edit ho.
-      // Curved age mein inner span hota hi nahi, to div khud edit hoga.
+      // AGE: prefix / suffix par click ho to bhi sirf number wala span edit ho
       if (field === "age" && !editable.classList.contains("age-value")) {
         const inner = editable.querySelector('[data-field="age"].age-value');
         if (inner) editable = inner;
@@ -1171,7 +1164,7 @@ export default function useDynamicTemplate() {
     const outH = even((outW * node.clientHeight) / Math.max(1, node.clientWidth));
     const renderScale = outW / Math.max(1, node.clientWidth);
 
-    // CURVE: curved text ko standalone SVG image bana do (font + style embed), warna download mein bigadta hai
+    // CURVE: curved text ko standalone SVG image bana do
     const restoreCurves = await bakeCurvedText(
       node,
       templateMeta?.fontUrls || [],
@@ -1213,6 +1206,7 @@ export default function useDynamicTemplate() {
     const form = new FormData();
     form.append("image", file);
     form.append("userId", hostId);
+    form.append("templateType", hasVideo ? "video" : "image");
     if (hasVideo && overlayBlob) {
       // VIDEO: server is overlay ko bg video ke upar jod ke MP4 banayega (background mein)
       form.append(
@@ -1224,7 +1218,34 @@ export default function useDynamicTemplate() {
       form.append("videoHeight", String(outH));
     }
 
-    // Upload chalta rahega, user ko rukna nahi padega (same tab mein navigation se fetch nahi rukta)
+    // Upload se PEHLE local preview save karo
+    let savedLocal = false;
+    if (hasVideo && overlayBlob) {
+      try {
+        // purani video ki URL yaad rakho, taaki usko nayi video na samjhe
+        let oldUrl = "";
+        try {
+          const r = await fetch(`${BASE_URL}/api/customer/event/event-invites/${eventId}`, {
+            headers: { Authorization: token || "" },
+            cache: "no-store",
+          });
+          oldUrl = (await r.json())?.data?.externalTemplateVideoUrl || "";
+        } catch {}
+        await savePending(eventId, {
+          oldUrl,
+          overlay: overlayBlob,
+          bgVideo: templateMeta.videoUrl,
+          width: outW,
+          height: outH,
+          uploaded: false,
+        });
+        savedLocal = true;
+      } catch (e) {
+        console.warn("local preview save nahi hua", e);
+      }
+    }
+
+    // Upload chalta rahega, user ko rukna nahi padega
     (async () => {
       try {
         const res = await fetchWithError(
@@ -1236,15 +1257,23 @@ export default function useDynamicTemplate() {
           },
         );
         if (!res.ok) throw new Error(`Upload status ${res.status}`);
+        if (savedLocal) await updatePending(eventId, { uploaded: true });
       } catch (err) {
         console.error("Upload failed:", err);
+        if (savedLocal) {
+          await updatePending(eventId, { failed: true }).catch(console.warn);
+        }
       }
     })();
 
-    try {
-      await saveTemplate(`template_${eventId}`, await blobToDataUrl(blob));
-    } catch (err) {
-      console.error("Failed to save template in IndexedDB:", err);
+    if (!savedLocal) {
+      // image template: yaad rakho, taaki purani video na dikhe
+      await savePending(eventId, { type: "image" }).catch(console.warn);
+      try {
+        await saveTemplate(`template_${eventId}`, await blobToDataUrl(blob));
+      } catch (err) {
+        console.error("Failed to save template in IndexedDB:", err);
+      }
     }
 
     setSaving(false);
@@ -1321,11 +1350,7 @@ export default function useDynamicTemplate() {
               one: formData.name,
               two: formData.name2,
             },
-            /*
-              AGE: hamesha bhejo, chahe is template mein Age element ho ya na ho.
-              formData.age event se fetch hoke aata hai, to Age-wala template na ho tab bhi
-              purani age wapas save ho jayegi aur agle template mein mil jayegi.
-            */
+            // AGE: hamesha bhejo, taaki agle template mein bhi mil jaye
             age: onlyDigits(formData.age),
             eventDate: finalDate,
             eventTime: finalTime,

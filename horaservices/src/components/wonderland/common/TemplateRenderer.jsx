@@ -10,6 +10,7 @@ import { BASE_URL } from "@/utils/apiconstants";
 import { useChatStore } from "@/hooks/ChatContext";
 import { fetchWithError } from "@/utils/fetchWithError";
 import { safeGetItem } from "@/utils/safeStorage";
+import { usePendingVideo, getPending } from "@/utils/pendingVideo";
 
 const TemplateRenderer = ({
   fetchEventLoading,
@@ -34,8 +35,28 @@ const TemplateRenderer = ({
   const videoRef = useRef(null);
   const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
   const [videoRatio, setVideoRatio] = useState(0); // text-baked template video ka asli width / height
+
+  // Video ban rahi ho to local preview, ban jaye to backend ki URL
+  const { pending, videoUrl: readyUrl, imageOnly, checked } = usePendingVideo(
+    isVenue ? "" : eventDetails?._id || eventDetails?.eventId,
+    token,
+  );
+  const templateVideo =
+    !checked || imageOnly ? "" : readyUrl || eventDetails?.externalTemplateVideoUrl;
+  const [overlayUrl, setOverlayUrl] = useState("");
+
+  useEffect(() => {
+    if (!pending?.overlay) {
+      setOverlayUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(pending.overlay);
+    setOverlayUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [pending?.overlay]);
+
   const isVideoFile = (url = "") => {
-    return /\.(mp4|webm|ogg|mov)$/i.test(url);
+    return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
   };
   const getResponsiveFontStyles = () => {
     const size = getScreenSize(width);
@@ -68,40 +89,43 @@ const TemplateRenderer = ({
     setBaseStyles(getResponsiveFontStyles());
   }, [width, baseFontSize]);
 
-  // const [imageUrl, setImageUrl] = useState(DefaultTemplate.src);
   const [mediaUrl, setMediaUrl] = useState(DefaultTemplate.src);
 
   useEffect(() => {
+    let cancelled = false;
     const localKey = `template_${eventDetails?._id || eventDetails?.eventId}`;
 
     const fetchImage = async () => {
       // Video template: IndexedDB mein sirf poster PNG hoti hai, isliye video URL hamesha pehle
-      const templateVideoUrl = !isVenue ? eventDetails?.externalTemplateVideoUrl : "";
+      const templateVideoUrl = !isVenue ? templateVideo : "";
       if (templateVideoUrl) {
         setMediaUrl(templateVideoUrl);
         return;
       }
 
       const savedImage = await getTemplate(localKey); // Fetch from IndexedDB
+      if (cancelled) return;
       if (savedImage) {
         setMediaUrl(savedImage);
       } else {
         if (!isVenue) {
           setMediaUrl(
-            eventDetails?.externalTemplateVideoUrl ||
-              eventDetails?.externalTemplateImageUrl ||
+            eventDetails?.externalTemplateImageUrl ||
               eventDetails?.Image ||
               eventDetails?.hostImage ||
               DefaultTemplate.src,
           );
-        } else if (isVenue) {
+        } else {
           setMediaUrl(eventDetails?.venueImageUrl || DefaultTemplate.src);
         }
       }
     };
 
     fetchImage();
-  }, [eventDetails]);
+    return () => {
+      cancelled = true;
+    };
+  }, [eventDetails, templateVideo]);
 
   const handleImageLoad = (e) => {
     const img = e.target;
@@ -117,9 +141,7 @@ const TemplateRenderer = ({
 
   // Text-baked template video: wrapper ko video ke asli ratio par rakho (420px fixed height nahi)
   const isTemplateVideo =
-    !isVenue &&
-    Boolean(eventDetails?.externalTemplateVideoUrl) &&
-    mediaUrl === eventDetails?.externalTemplateVideoUrl;
+    !isVenue && Boolean(templateVideo) && mediaUrl === templateVideo;
 
   const handleVideoMetadata = (e) => {
     const { videoWidth, videoHeight } = e.target;
@@ -130,6 +152,10 @@ const TemplateRenderer = ({
 
   const handleDownload = async () => {
     if (!templateRef.current) return;
+    // video ban rahi ho to default image upload karke overwrite mat karo
+    const id = eventDetails?._id || eventDetails?.eventId;
+    if (!isVenue && id && (await getPending(id).catch(() => null))) return;
+
     const blob = await captureElementAsImage(templateRef.current, [
       ".hide-in-download",
     ]);
@@ -143,10 +169,6 @@ const TemplateRenderer = ({
       type: "image/png",
       lastModified: Date.now(),
     });
-
-    const reader = new FileReader();
-    reader.onloadend = async () => {};
-    reader.readAsDataURL(blob);
 
     const form = new FormData();
     form.append("image", file);
@@ -193,7 +215,7 @@ const TemplateRenderer = ({
   }, [eventDetails, mediaUrl, isHost, imageLoaded]);
 
   useEffect(() => {
-    if (!isVideoFile(mediaUrl)) return;
+    if (!isTemplateVideo && !isVideoFile(mediaUrl)) return;
 
     const video = videoRef.current;
     if (!video) return;
@@ -229,7 +251,9 @@ const TemplateRenderer = ({
     return () => {
       observer.disconnect();
     };
-  }, [mediaUrl, hasPlayedOnce, isTemplateVideo]);
+  }, [mediaUrl, hasPlayedOnce, isTemplateVideo, pending]);
+
+  const fill = { width: "100%", height: "100%", display: "block", objectFit: "fill" };
 
   return (
     <div
@@ -255,7 +279,7 @@ const TemplateRenderer = ({
               overflow: "hidden",
             }}
           >
-            {!imageLoaded && (
+            {!imageLoaded && !pending && (
               <TemplatecardSkeleton
                 width="100%"
                 height="auto"
@@ -263,7 +287,21 @@ const TemplateRenderer = ({
               />
             )}
 
-            {isVideoFile(mediaUrl) ? (
+            {pending ? (
+              // Preview: bg video + transparent overlay
+              <div
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: `${pending.width} / ${pending.height}`,
+                }}
+              >
+                <video src={pending.bgVideo} autoPlay loop muted playsInline style={fill} />
+                {overlayUrl && (
+                  <img src={overlayUrl} alt="Invitation preview" style={{ ...fill, position: "absolute", inset: 0 }} />
+                )}
+              </div>
+            ) : isTemplateVideo || isVideoFile(mediaUrl) ? (
               <div
                 className="video-wrapper"
                 style={
@@ -303,7 +341,7 @@ const TemplateRenderer = ({
                 style={{
                   width: "100%",
                   height: "auto",
-                  borderRadius:isVenue ? "11px" : "12px",
+                  borderRadius: isVenue ? "11px" : "12px",
                   objectFit: "cover",
                   visibility: imageLoaded ? "visible" : "hidden",
                 }}
@@ -311,7 +349,9 @@ const TemplateRenderer = ({
               />
             )}
             {topBannerOverlayContent}
-            {!isVideoFile(mediaUrl) &&
+            {!pending &&
+              !isTemplateVideo &&
+              !isVideoFile(mediaUrl) &&
               mediaUrl === DefaultTemplate.src &&
               (eventDetails?.hostName || eventDetails?.venueName) && (
                 <div
