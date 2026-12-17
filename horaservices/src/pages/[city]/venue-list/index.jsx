@@ -13,7 +13,7 @@ export async function getServerSideProps(context) {
   if (!citySlug) return { notFound: true };
 
   const cityDisplay = formatCityDisplay(citySlug);
-  const defaultEventType = "Birthday";
+  const defaultEventType = "";
   const defaultVenueType = "all";
 
   let initialVenues = [];

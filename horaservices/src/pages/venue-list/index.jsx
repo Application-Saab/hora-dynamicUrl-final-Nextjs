@@ -3,7 +3,7 @@ import { BASE_URL, VENUE_PUBLIC_LISTING } from "@/utils/apiconstants";
 import { fetchWithError } from "@/utils/fetchWithError";
 
 export async function getServerSideProps() {
-  const defaultEventType = "Birthday";
+  const defaultEventType = "";
   const defaultVenueType = "all";
 
   let initialVenues = [];
