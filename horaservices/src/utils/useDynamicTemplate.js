@@ -41,6 +41,14 @@ const toText = (val) => (val ?? "").toString();
 
 const onlyDigits = (value) => toText(value).replace(/\D/g, "");
 
+const trimNameByWord = (value, limit) => {
+  if (!value || !limit || value.length <= limit) return value;
+
+  const trimmed = value.slice(0, limit);
+
+  // Last incomplete word remove karo
+  return trimmed.replace(/\s+\S*$/, "").trim();
+};
 const getSavedAge = (data = {}) =>
   onlyDigits(data?.age ?? data?.names?.age ?? data?.details?.age ?? "");
 
@@ -110,9 +118,55 @@ const wrapEditable = (html = "", formData = {}) => {
   return rendered;
 };
 
+// AGE: 1 -> st, 2 -> nd, 3 -> rd, 4 -> th (11, 12, 13 -> th)
+const ordinalSuffix = (value) => {
+  const n = parseInt(value, 10);
+  if (n % 100 >= 11 && n % 100 <= 13) return "th";
+  return { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th";
+};
+
+// {{age}} ke baad st / nd / rd / th ho to use badlo.
+// Suffix likha hi nahi aur aage "Birthday" / "Anniversary" hai to khud laga do.
+const applyAgeOrdinal = (html, age) => {
+  if (!/^\d+$/.test(toText(age))) return html;
+  const suffix = ordinalSuffix(age);
+  // {{age}} ke baad kuch bhi nahi likha: seedha st / nd / rd / th laga do
+  html = html.replace(/({{\s*age\s*}})(?=\s*<\/(?:div|textPath)>)/gi, `$1${suffix}`);
+  return html.replace(
+    /({{\s*age\s*}})((?:\s|&nbsp;|<[^>]+>)*)(?:(st|nd|rd|th)(?=$|[^a-z]|birthday|bday|anniversary)|(?=(birthday|bday|b'day|anniversary)))/gi,
+    (_, token, gap, old, word) => {
+      const ref = old || word;
+      const out = ref === ref.toUpperCase() ? suffix.toUpperCase() : suffix;
+      return old ? token + gap + out : token + out + gap;
+    },
+  );
+};
+
+// Type karte waqt hi (blur se pehle) number ke baad wala st / nd / rd / th badlo
+const updateLiveSuffix = (el, age) => {
+  if (!age || !el.classList.contains("age-value")) return;
+  const block = el.parentElement?.closest('[data-field="age"]');
+  if (!block) return;
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (el.contains(node)) continue;
+    if (!(el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+    if (!node.data.trim()) continue;
+    node.data = node.data.replace(
+      /^(\s*)(st|nd|rd|th)(?=$|[^a-z]|birthday|bday|anniversary)/i,
+      (_, gap, old) => {
+        const suffix = ordinalSuffix(age);
+        return gap + (old === old.toUpperCase() ? suffix.toUpperCase() : suffix);
+      },
+    );
+    return;
+  }
+};
+
 const renderTemplate = (templateHtml = "", rawData = {}, formData) => {
   // AGE: {{age}} ko editable span mein lapeto, lekin SVG (curved text) ke andar nahi
-  const prepared = templateHtml.replace(
+  const prepared = applyAgeOrdinal(templateHtml, rawData.age).replace(
     /(<svg[\s\S]*?<\/svg>)|{{\s*age\s*}}/g,
     (match, svg) =>
       svg ? svg : '<span class="editable age-value" data-field="age">{{age}}</span>',
@@ -239,6 +293,149 @@ const bakeObjectFit = async (container, scale = 2) => {
     } catch (err) {
       // cross-origin image without CORS: leave it as is
       console.warn("bakeObjectFit skipped:", err);
+    }
+  }
+
+  return () => restores.forEach((restore) => restore());
+};
+
+/* ------------------------------------------------------------------
+   ROTATED PHOTO -> DOWNLOAD FIX
+   html2canvas rotate + border-radius + overflow:hidden sahi se draw nahi karta.
+   Capture se pehle photo (crop, shape, border, shadow, rotate) canvas par bana ke
+   ek seedhi <img> laga dete hain.
+------------------------------------------------------------------- */
+const roundedPath = (ctx, w, h, radii) => {
+  const [tl, tr, br, bl] = radii;
+  const H = Math.PI / 2;
+  ctx.beginPath();
+  ctx.ellipse(tl[0], tl[1], tl[0], tl[1], 0, 2 * H, 3 * H);
+  ctx.ellipse(w - tr[0], tr[1], tr[0], tr[1], 0, 3 * H, 4 * H);
+  ctx.ellipse(w - br[0], h - br[1], br[0], br[1], 0, 0, H);
+  ctx.ellipse(bl[0], h - bl[1], bl[0], bl[1], 0, H, 2 * H);
+  ctx.closePath();
+};
+
+const bakeRotatedPhotos = async (container, scale = 2, savedDeg = 0) => {
+  const restores = [];
+
+  for (const wrap of container.querySelectorAll(".template-image-wrapper")) {
+    try {
+      const img = wrap.querySelector("img.template-image");
+      const cs = getComputedStyle(wrap);
+      let rad = ((Number(savedDeg) || 0) * Math.PI) / 180;
+      if (!rad && cs.transform !== "none") {
+        const m = new DOMMatrixReadOnly(cs.transform);
+        rad = Math.atan2(m.b, m.a);
+      }
+      if (Math.abs(rad) < 0.001 || !img?.naturalWidth) continue;
+
+      const w = wrap.offsetWidth;
+      const h = wrap.offsetHeight;
+      if (!w || !h) continue;
+
+      const b = parseFloat(cs.borderTopWidth) || 0;
+      const radii = ["TopLeft", "TopRight", "BottomRight", "BottomLeft"].map((c) => {
+        const [x, y = x] = cs[`border${c}Radius`].split(" ");
+        const px = (v, size) =>
+          Math.min(size / 2, v.endsWith("%") ? (parseFloat(v) / 100) * size : parseFloat(v) || 0);
+        return [px(x, w), px(y, h)];
+      });
+
+      // pehla outer box-shadow
+      let shadow = null;
+      const first = cs.boxShadow.split(/,(?![^(]*\))/)[0];
+      if (first && first !== "none" && !first.includes("inset")) {
+        const color = first.match(/rgba?\([^)]*\)/)?.[0];
+        const [x = 0, y = 0, blur = 0] = (first.replace(color, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
+        if (color) shadow = { color, x, y, blur };
+      }
+      const pad = shadow ? shadow.blur + Math.abs(shadow.x) + Math.abs(shadow.y) : 2;
+
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const outW = w * Math.abs(cos) + h * Math.abs(sin) + pad * 2;
+      const outH = w * Math.abs(sin) + h * Math.abs(cos) + pad * 2;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(outW * scale);
+      canvas.height = Math.round(outH * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.scale(scale, scale);
+      ctx.translate(outW / 2, outH / 2);
+      ctx.rotate(rad);
+      ctx.translate(-w / 2, -h / 2);
+
+      if (shadow) {
+        ctx.save();
+        roundedPath(ctx, w, h, radii);
+        ctx.shadowColor = shadow.color;
+        ctx.shadowBlur = shadow.blur * scale;
+        ctx.shadowOffsetX = (shadow.x * cos - shadow.y * sin) * scale;
+        ctx.shadowOffsetY = (shadow.x * sin + shadow.y * cos) * scale;
+        ctx.fillStyle = "#000";
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        roundedPath(ctx, w, h, radii);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "#000";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.save();
+      roundedPath(ctx, w, h, radii);
+      ctx.clip();
+
+      // object-fit: cover + user ka drag / zoom (img ka transform)
+      const iw = img.offsetWidth;
+      const ih = img.offsetHeight;
+      const ics = getComputedStyle(img);
+      ctx.save();
+      ctx.translate(b + img.offsetLeft, b + img.offsetTop);
+      if (ics.transform !== "none") {
+        const m = new DOMMatrixReadOnly(ics.transform);
+        const [ox, oy] = ics.transformOrigin.split(" ").map(parseFloat);
+        ctx.translate(ox, oy);
+        ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+        ctx.translate(-ox, -oy);
+      }
+      const ratio = Math.max(iw / img.naturalWidth, ih / img.naturalHeight);
+      const sw = iw / ratio;
+      const sh = ih / ratio;
+      ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, iw, ih);
+      ctx.restore();
+
+      if (b > 0) {
+        roundedPath(ctx, w, h, radii);
+        ctx.lineWidth = b * 2; // bahar wala half clip ho jata hai
+        ctx.strokeStyle = cs.borderTopColor;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const baked = new window.Image();
+      baked.alt = "";
+      baked.src = canvas.toDataURL("image/png");
+      baked.style.cssText = `position:absolute;display:block;max-width:none;pointer-events:none;left:${
+        wrap.offsetLeft + w / 2 - outW / 2
+      }px;top:${wrap.offsetTop + h / 2 - outH / 2}px;width:${outW}px;height:${outH}px;opacity:${
+        cs.opacity
+      };z-index:${cs.zIndex};`;
+      await baked.decode();
+
+      const prevStyle = wrap.getAttribute("style");
+      wrap.after(baked);
+      wrap.style.setProperty("display", "none", "important");
+      restores.push(() => {
+        baked.remove();
+        if (prevStyle === null) wrap.removeAttribute("style");
+        else wrap.setAttribute("style", prevStyle);
+      });
+    } catch (err) {
+      console.warn("bakeRotatedPhotos skipped:", err);
     }
   }
 
@@ -664,12 +861,16 @@ export default function useDynamicTemplate() {
       }
       const limit = parseInt(templateMeta.charLimits[field], 10);
       const value = formData[field] || "";
-      if (Number.isFinite(limit) && limit > 0 && value.length > limit) {
-        const trimmed = value.slice(0, limit);
-        updates[field] = trimmed;
-        nextCounts[field] = trimmed.length;
-        needsUpdate = true;
-      } else {
+     if (Number.isFinite(limit) && limit > 0 && value.length > limit) {
+  const trimmed =
+    field === "name" || field === "name2"
+      ? trimNameByWord(value, limit)
+      : value.slice(0, limit);
+
+  updates[field] = trimmed;
+  nextCounts[field] = trimmed.length;
+  needsUpdate = true;
+} else {
         nextCounts[field] = value.length;
       }
     });
@@ -1039,6 +1240,7 @@ export default function useDynamicTemplate() {
             el.innerText = digits;
             restoreCaretPosition(el, Math.min(caret, digits.length));
           }
+          updateLiveSuffix(el, digits);
           setCharCounts((prev) => ({ ...prev, age: el.innerText.length }));
           return;
         }
@@ -1170,6 +1372,11 @@ export default function useDynamicTemplate() {
       templateMeta?.fontUrls || [],
       renderScale,
     );
+    const restoreRotated = await bakeRotatedPhotos(
+      node,
+      renderScale,
+      templateMeta?.templateInfo?.templateCircleRotate,
+    );
     const restorePhotos = await bakeObjectFit(node, renderScale);
 
     let blob = null;
@@ -1189,6 +1396,7 @@ export default function useDynamicTemplate() {
       }
     } finally {
       restorePhotos();
+      restoreRotated();
       restoreCurves();
     }
 
