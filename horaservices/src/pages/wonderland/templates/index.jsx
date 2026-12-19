@@ -47,35 +47,35 @@ const TemplatesPage = () => {
   const token =
     typeof window !== "undefined" ? safeGetItem("token") : null;
 
+  // Cache nahi: har baar fresh templates aate hain, naya template turant dikhe
   useEffect(() => {
-    const cached = safeGetSessionItem("allTemplates");
+    let active = true;
 
-    if (cached) {
-      setTemplates(JSON.parse(cached));
-      setLoading(false);
-      return;
-    }
+    // purana cache bacha ho to hata do
+    try {
+      window.sessionStorage.removeItem("allTemplates");
+    } catch {}
 
     const fetchTemplates = async () => {
       try {
-        const res = await fetchWithError(`${BASE_URL}${GET_ALL_TEMPLATES}`);
+        const res = await fetchWithError(`${BASE_URL}${GET_ALL_TEMPLATES}`, {
+          cache: "no-store",
+        });
         const data = await res.json();
 
         if (data.error) throw new Error();
-
-        setTemplates(data.templates || []);
-        safeSetSessionItem(
-          "allTemplates",
-          JSON.stringify(data.templates || []),
-        );
+        if (active) setTemplates(data.templates || []);
       } catch (err) {
         console.error(err);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchTemplates();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const filteredTemplates = useMemo(
@@ -121,6 +121,7 @@ const TemplatesPage = () => {
       router.push(
         `/wonderland/templates/create-template?id=${eventId}&templateId=${templateId}&frompanel=true`,
       );
+      return;
     }
     router.push(
       `/wonderland/templates/create-template?id=${eventId}&templateId=${templateId}`,
