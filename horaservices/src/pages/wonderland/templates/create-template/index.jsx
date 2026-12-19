@@ -15,6 +15,7 @@ const DynamicTemplateRenderer = () => {
     fileInputRef,
     afterCloseRef,
     loading,
+    saving,
     sizeScale,
     templateMeta,
     videoCors,
@@ -151,9 +152,37 @@ const DynamicTemplateRenderer = () => {
             onChange={handleImageUploadClick}
           />
 
-          <div style={{ textAlign: "center", marginTop: "20px" }}>
-            <CustomButton title="Submit" onClick={handleSave} />
+          <div
+            style={{
+              textAlign: "center",
+              marginTop: "20px",
+              pointerEvents: saving ? "none" : "auto",
+              opacity: saving ? 0.6 : 1,
+            }}
+          >
+            <CustomButton
+              title={saving ? "Submitting..." : "Submit"}
+              onClick={handleSave}
+              disabled={saving}
+            />
           </div>
+
+          {/* Submit ke baad poori screen block: koi aur click nahi, user ko dikhe ki kaam chal raha hai */}
+          {saving && (
+            <div
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 9999,
+                background: "rgba(255,255,255,0.55)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <div className="spinner-border" role="status" />
+            </div>
+          )}
         </div>
       </div>
 

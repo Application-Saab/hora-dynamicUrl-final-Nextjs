@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BASE_URL } from "@/utils/apiconstants";
 
 const STORE = "pending";
@@ -28,15 +28,29 @@ export const updatePending = async (id, changes) => {
   if (old) await savePending(id, { ...old, ...changes });
 };
 
+/*
+  Flow:
+  1. Submit ke baad local preview (bg video + overlay) dikhta hai -> `pending`.
+  2. Backend video bana ke URL de de to `ready = true` aur `videoUrl` set hota hai,
+     lekin `pending` HATAYA NAHI JAATA -> screen par koi swap / blink nahi.
+  3. Swap (commit) tabhi hota hai jab user template se door ho:
+     - template viewport se bahar gaya (scroll), ya
+     - screen chhod di (unmount).
+     Tab tak backend video preload ho chuki hoti hai, isliye wapas aane par blank nahi dikhta.
+*/
 export function usePendingVideo(eventId, token) {
   const [pending, setPending] = useState(null);
   const [videoUrl, setVideoUrl] = useState("");
+  const [ready, setReady] = useState(false);
   const [imageOnly, setImageOnly] = useState(false); // last submit image template tha
   const [checkedId, setCheckedId] = useState(null);
+  const readyRef = useRef(false);
 
   useEffect(() => {
     setPending(null);
     setVideoUrl("");
+    setReady(false);
+    readyRef.current = false;
     setImageOnly(false);
     if (!eventId) return;
 
@@ -81,11 +95,11 @@ export function usePendingVideo(eventId, token) {
           // backend ne URL clear kar di: ab jo bhi URL aaye wo nayi hai
           if (!url && local.oldUrl) await updatePending(eventId, { oldUrl: "" });
           if (url && url !== local.oldUrl) {
-            await removePending(eventId);
-            if (stopped) return;
+            // Video ready. pending ko yahin rehne do (swap nahi), bas batao ki ready hai.
+            readyRef.current = true;
             setVideoUrl(url);
-            setPending(null);
-            return;
+            setReady(true);
+            return; // polling band
           }
         }
       } catch (err) {
@@ -102,5 +116,28 @@ export function usePendingVideo(eventId, token) {
     };
   }, [eventId, token]);
 
-  return { pending, videoUrl, imageOnly, checked: !eventId || checkedId === eventId };
+  // Local preview hatao aur backend video par jao. Sirf tab jab user ko swap dikhe nahi.
+  const commit = useCallback(async () => {
+    if (!readyRef.current || !eventId) return;
+    readyRef.current = false;
+    await removePending(eventId).catch(() => {});
+    setPending(null);
+  }, [eventId]);
+
+  // User screen chhod de to local record saaf karo, agli baar seedha backend video aayegi
+  useEffect(
+    () => () => {
+      if (readyRef.current && eventId) removePending(eventId).catch(() => {});
+    },
+    [eventId],
+  );
+
+  return {
+    pending,
+    videoUrl,
+    ready,
+    commit,
+    imageOnly,
+    checked: !eventId || checkedId === eventId,
+  };
 }

@@ -690,6 +690,24 @@ const bakeVideoFrame = async (container) => {
   }
 };
 
+// Submit ke waqt video ki current frame (poster) - render page par turant dikhane ke liye
+const grabVideoFrame = (container) =>
+  new Promise((resolve) => {
+    const video = container.querySelector("video.bg-video");
+    if (!video || !video.videoWidth) return resolve(null);
+    try {
+      const k = Math.min(1, 720 / video.videoWidth);
+      const c = document.createElement("canvas");
+      c.width = Math.round(video.videoWidth * k);
+      c.height = Math.round(video.videoHeight * k);
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      c.toBlob((b) => resolve(b), "image/jpeg", 0.85);
+    } catch (err) {
+      // CORS: canvas tainted -> imageSrc fallback use hoga
+      resolve(null);
+    }
+  });
+
 // Builder preview jaisa hi: string formats poore month span mein jaate hain
 const getDateParts = (dateString, caseNo, split) => {
   if (split) {
@@ -736,6 +754,7 @@ export default function useDynamicTemplate() {
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
   const afterCloseRef = useRef(null);
+  const submitRef = useRef(false); // double click guard
 
   const templateId = searchParams.get("templateId") || "";
   const eventId = searchParams.get("id");
@@ -964,6 +983,14 @@ export default function useDynamicTemplate() {
         }
 
         prefetchBgImage(bgImageName, `bg_${templateId}`);
+
+        // Curved text ho to fonts pehle se base64 bana ke cache kar lo (submit fast ho)
+        try {
+          const urls = fontUrls ? JSON.parse(fontUrls) : [];
+          if (urls.length && (jsCode || "").includes("curve")) {
+            buildEmbeddedFontCss(urls).catch(() => {});
+          }
+        } catch {}
 
         setTemplateMeta({
           cssCode: cssCode || "",
@@ -1347,17 +1374,39 @@ export default function useDynamicTemplate() {
     return () => container.removeEventListener("click", handleClick);
   }, [handleEditableClick]);
 
+  // Submit ke baad jaane wala page pehle se load kar lo
+  useEffect(() => {
+    if (!eventId) return;
+    try {
+      router.prefetch(`/wonderland/invite?eventid=${eventId}`);
+      router.prefetch(`/wonderland/invite?eventid=${eventId}&frompanel=true`);
+    } catch {}
+  }, [eventId, router]);
+
   useHeroImageTransform(heroTransform, setHeroTransform, fileInputRef, [
     renderedHTML,
   ]);
 
-  const handleDownload = async () => {
-    if (!templateRef.current) return;
+  const handleDownload = async (saveGate) => {
+    if (!templateRef.current) throw new Error("Template not ready");
 
     setSaving(true);
 
     const node = templateRef.current;
     const hasVideo = Boolean(templateMeta?.videoUrl);
+
+    // purani video ki URL pehle se fetch shuru karo (capture ke saath parallel),
+    // taaki navigation iske liye na ruke
+    const posterPromise = hasVideo ? grabVideoFrame(node) : null;
+    const oldUrlPromise = hasVideo
+      ? fetch(`${BASE_URL}/api/customer/event/event-invites/${eventId}`, {
+          headers: { Authorization: token || "" },
+          cache: "no-store",
+        })
+          .then((r) => r.json())
+          .then((j) => j?.data?.externalTemplateVideoUrl || "")
+          .catch(() => "")
+      : null;
 
     const bgNativeW = hasVideo
       ? node.querySelector("video.bg-video")?.videoWidth || 0
@@ -1400,10 +1449,10 @@ export default function useDynamicTemplate() {
       restoreCurves();
     }
 
-    if (!blob) {
-      setSaving(false);
-      return;
-    }
+    if (!blob) throw new Error("Could not create invite image. Please try again.");
+
+    // Event details ka PUT capture ke saath parallel chal raha tha, yahan confirm karo
+    if (saveGate) await saveGate;
 
     const file = new File(
       [blob],
@@ -1431,18 +1480,13 @@ export default function useDynamicTemplate() {
     if (hasVideo && overlayBlob) {
       try {
         // purani video ki URL yaad rakho, taaki usko nayi video na samjhe
-        let oldUrl = "";
-        try {
-          const r = await fetch(`${BASE_URL}/api/customer/event/event-invites/${eventId}`, {
-            headers: { Authorization: token || "" },
-            cache: "no-store",
-          });
-          oldUrl = (await r.json())?.data?.externalTemplateVideoUrl || "";
-        } catch {}
+        const oldUrl = await oldUrlPromise;
         await savePending(eventId, {
           oldUrl,
           overlay: overlayBlob,
           bgVideo: templateMeta.videoUrl,
+          bgPosterBlob: await posterPromise, // video ki asli frame
+          bgPoster: imageSrc || "", // fallback poster
           width: outW,
           height: outH,
           uploaded: false,
@@ -1484,7 +1528,7 @@ export default function useDynamicTemplate() {
       }
     }
 
-    setSaving(false);
+    // saving true hi rehne do: page badalne tak button disabled rahe
     if (frompanel === "true") {
       router.replace(`/wonderland/invite?eventid=${eventId}&frompanel=true`);
     } else {
@@ -1493,6 +1537,7 @@ export default function useDynamicTemplate() {
   };
 
   const handleSave = async () => {
+    if (submitRef.current) return; // double / triple click ignore
     if (!hostId) {
       setErrorModal({
         open: true,
@@ -1530,6 +1575,7 @@ export default function useDynamicTemplate() {
       return;
     }
 
+    submitRef.current = true;
     setSaving(true);
     setIsSaved(true);
     document.body.classList.add("saved-mode");
@@ -1543,7 +1589,8 @@ export default function useDynamicTemplate() {
       : formatToAMPM(new Date().toLocaleTimeString());
 
     try {
-      const res = await fetchWithError(
+      // Event details ka PUT aur image capture ek saath chalu (pehle ek ke baad ek tha)
+      const savePromise = fetchWithError(
         `${BASE_URL}/api/customer/event/event-invites/${eventId || ""}`,
         {
           method: "PUT",
@@ -1565,19 +1612,22 @@ export default function useDynamicTemplate() {
             location: formData.address,
           }),
         },
-      );
+      ).then(async (res) => {
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || "Unknown error");
+        }
+        return res;
+      });
+      savePromise.catch(() => {}); // unhandled warning na aaye, error neeche await par aayega
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || "Unknown error");
-      }
-
-      await handleDownload();
+      await handleDownload(savePromise);
     } catch (err) {
       setErrorModal({
         open: true,
         message: err.message || "Something went wrong",
       });
+      submitRef.current = false;
       setSaving(false);
       setIsSaved(false);
       document.body.classList.remove("saved-mode");
@@ -1635,6 +1685,7 @@ export default function useDynamicTemplate() {
     fileInputRef,
     afterCloseRef,
     loading,
+    saving,
     sizeScale,
     templateMeta,
     videoCors,

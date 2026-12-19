@@ -37,7 +37,7 @@ const TemplateRenderer = ({
   const [videoRatio, setVideoRatio] = useState(0); // text-baked template video ka asli width / height
 
   // Video ban rahi ho to local preview, ban jaye to backend ki URL
-  const { pending, videoUrl: readyUrl, imageOnly, checked } = usePendingVideo(
+  const { pending, videoUrl: readyUrl, ready, commit, imageOnly, checked } = usePendingVideo(
     isVenue ? "" : eventDetails?._id || eventDetails?.eventId,
     token,
   );
@@ -54,6 +54,50 @@ const TemplateRenderer = ({
     setOverlayUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [pending?.overlay]);
+
+  // Backend video ready ho to preload karo, aur swap tabhi karo jab user template se door ho
+  useEffect(() => {
+    const node = templateRef.current;
+    if (!pending || !ready || !readyUrl || !node) return undefined;
+
+    let visible = true;
+    let loaded = false;
+
+    const pre = document.createElement("video");
+    pre.preload = "auto";
+    pre.muted = true;
+    pre.src = readyUrl;
+    pre.onloadeddata = () => {
+      loaded = true;
+      if (!visible) commit();
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible && loaded) commit();
+      },
+      { threshold: 0 },
+    );
+    io.observe(node);
+
+    return () => {
+      io.disconnect();
+      pre.onloadeddata = null;
+      pre.removeAttribute("src");
+      pre.load();
+    };
+  }, [pending, ready, readyUrl, commit]);
+
+  const [posterSrc, setPosterSrc] = useState("");
+  useEffect(() => {
+    if (pending?.bgPosterBlob) {
+      const url = URL.createObjectURL(pending.bgPosterBlob);
+      setPosterSrc(url);
+      return () => URL.revokeObjectURL(url);
+    }
+    setPosterSrc(pending?.bgPoster || "");
+  }, [pending?.bgPosterBlob, pending?.bgPoster]);
 
   const isVideoFile = (url = "") => {
     return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
@@ -288,15 +332,27 @@ const TemplateRenderer = ({
             )}
 
             {pending ? (
-              // Preview: bg video + transparent overlay
+              // Preview: poster (neeche) + bg video + transparent overlay (upar)
               <div
                 style={{
                   position: "relative",
                   width: "100%",
                   aspectRatio: `${pending.width} / ${pending.height}`,
+                  overflow: "hidden",
                 }}
               >
-                <video src={pending.bgVideo} autoPlay loop muted playsInline style={fill} />
+                {posterSrc && (
+                  <img src={posterSrc} alt="" style={{ ...fill, position: "absolute", inset: 0 }} />
+                )}
+                <video
+                  src={pending.bgVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  style={{ ...fill, position: "absolute", inset: 0 }}
+                />
                 {overlayUrl && (
                   <img src={overlayUrl} alt="Invitation preview" style={{ ...fill, position: "absolute", inset: 0 }} />
                 )}
