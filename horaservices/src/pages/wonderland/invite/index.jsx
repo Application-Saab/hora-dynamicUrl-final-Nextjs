@@ -14,6 +14,7 @@ import TemplateRenderer from "@/components/wonderland/common/TemplateRenderer";
 import TemplatecardSkeleton from "@/components/wonderland/TemplateSkeleton/templatecardSkeleton";
 import useRsvpStatus from "@/hooks/useRsvpStatus";
 import { safeGetItem } from "@/utils/safeStorage";
+import { getPending } from "@/utils/pendingVideo";
 import Head from "next/head";
 
 const InvitesPage = () => {
@@ -151,7 +152,19 @@ const InvitesPage = () => {
     ? `${SITE}${BASE_PATH}?eventid=${encodeURIComponent(eventId)}`
     : `${SITE}${BASE_PATH}`;
 
-  if (fullPageLoader) return <InvitePageFlashLoader />;
+  // Submit ke turant baad local preview ho to event API ka wait mat karo
+  const [pendingId, setPendingId] = useState("");
+  useEffect(() => {
+    if (!eventId) return;
+    getPending(eventId)
+      .then((p) => {
+        if (p && p.type !== "image" && !p.failed) setPendingId(eventId);
+      })
+      .catch(() => {});
+  }, [eventId]);
+  const hasPending = Boolean(eventId) && pendingId === eventId;
+
+  if (fullPageLoader && !hasPending) return <InvitePageFlashLoader />;
 
   return (
     <>
@@ -161,15 +174,15 @@ const InvitesPage = () => {
       <div className="invite-page">
         <div className="invite-page-container">
           <div className="invite-template-shell">
-            {fetchEventLoading ? (
+            {fetchEventLoading && !hasPending ? (
               <TemplatecardSkeleton
-                width="100%"
-                height="200px"
-                borderRadius="10px"
+                storageKey={`inviteRatio_${eventId}`}
+                fallbackRatio={9 / 16}
               />
             ) : (
               <TemplateRenderer
-                fetchEventLoading={fetchEventLoading}
+                eventId={eventId}
+                fetchEventLoading={fetchEventLoading && !hasPending}
                 eventDetails={eventDetails}
                 orderDetails={eventDetails}
                 isHost={eventDetails?.userId === loggedinUserId}

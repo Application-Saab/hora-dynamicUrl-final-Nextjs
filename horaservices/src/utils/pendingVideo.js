@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BASE_URL } from "@/utils/apiconstants";
 
 const STORE = "pending";
+const MAX_WAIT_MS = 10 * 60 * 1000; // itni der baad polling band
 
 function run(mode, action) {
   return new Promise((resolve, reject) => {
@@ -30,13 +31,9 @@ export const updatePending = async (id, changes) => {
 
 /*
   Flow:
-  1. Submit ke baad local preview (bg video + overlay) dikhta hai -> `pending`.
-  2. Backend video bana ke URL de de to `ready = true` aur `videoUrl` set hota hai,
-     lekin `pending` HATAYA NAHI JAATA -> screen par koi swap / blink nahi.
-  3. Swap (commit) tabhi hota hai jab user template se door ho:
-     - template viewport se bahar gaya (scroll), ya
-     - screen chhod di (unmount).
-     Tab tak backend video preload ho chuki hoti hai, isliye wapas aane par blank nahi dikhta.
+  1. Submit ke baad local preview dikhta hai -> `pending`.
+  2. Video ban jaye to `ready = true`, lekin swap (commit) tabhi jab user template se door ho.
+  3. Polling band: video mil gayi, server ne "failed" bola, ya 10 minute ho gaye.
 */
 export function usePendingVideo(eventId, token) {
   const [pending, setPending] = useState(null);
@@ -56,6 +53,13 @@ export function usePendingVideo(eventId, token) {
 
     let timer;
     let stopped = false;
+    const startedAt = Date.now();
+
+    // har 15s par check
+    const next = () => {
+      if (stopped || Date.now() - startedAt > MAX_WAIT_MS) return;
+      timer = setTimeout(check, 15000);
+    };
 
     const check = async () => {
       try {
@@ -81,7 +85,8 @@ export function usePendingVideo(eventId, token) {
 
         if (local.failed) return;
 
-        if (local.uploaded) {
+        // tab hidden ho to API mat chalao
+        if (local.uploaded && !document.hidden) {
           const res = await fetch(
             `${BASE_URL}/api/customer/event/event-invites/${eventId}`,
             { headers: { Authorization: token || "" }, cache: "no-store" },
@@ -91,11 +96,15 @@ export function usePendingVideo(eventId, token) {
           const { data } = await res.json();
           if (stopped) return;
 
+          if (data?.externalTemplateVideoStatus === "failed") {
+            await updatePending(eventId, { failed: true });
+            return; // polling band
+          }
+
           const url = data?.externalTemplateVideoUrl;
           // backend ne URL clear kar di: ab jo bhi URL aaye wo nayi hai
           if (!url && local.oldUrl) await updatePending(eventId, { oldUrl: "" });
           if (url && url !== local.oldUrl) {
-            // Video ready. pending ko yahin rehne do (swap nahi), bas batao ki ready hai.
             readyRef.current = true;
             setVideoUrl(url);
             setReady(true);
@@ -106,7 +115,7 @@ export function usePendingVideo(eventId, token) {
         if (!stopped) setCheckedId(eventId);
         console.warn("video check failed, retrying", err);
       }
-      if (!stopped) timer = setTimeout(check, 4000);
+      next();
     };
 
     check();
