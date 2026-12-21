@@ -12,6 +12,9 @@ import { INVITE_CATEGORIES } from "@/utils/constants";
 import { fetchWithError } from "@/utils/fetchWithError";
 import { safeGetItem, safeGetSessionItem, safeSetSessionItem } from "@/utils/safeStorage";
 
+// latest update (ya create) ka time
+const getTime = (t) => new Date(t.updatedAt || t.createdAt || 0).getTime();
+
 const TemplatesPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -80,20 +83,28 @@ const TemplatesPage = () => {
 
   const filteredTemplates = useMemo(
     () =>
-      templates.filter(
-        (template) =>
-          template.category?.trim().toLowerCase() ===
-            activeCategory.toLowerCase().trim() && !template.isDisabled,
-      ),
+      templates
+        .filter(
+          (template) =>
+            template.category?.trim().toLowerCase() ===
+              activeCategory.toLowerCase().trim() && !template.isDisabled,
+        )
+        .sort((a, b) => getTime(b) - getTime(a)) // latest sabse upar
+        // sirf "small" likha ho to small, baaki sab big
+        .map((t) => ({
+          ...t,
+          templateSize:
+            t.templateSize?.trim().toLowerCase() === "small" ? "small" : "big",
+        })),
     [templates, activeCategory],
   );
 
   const smallTemplates = filteredTemplates.filter(
-    (t) => t.templateSize === "small" || !t.templateSize,
+    (t) => t.templateSize === "small",
   );
 
   const bigTemplates = filteredTemplates.filter(
-    (t) => t.templateSize?.toLowerCase() === "big",
+    (t) => t.templateSize === "big",
   );
 
   const smartOrdered = [];
@@ -116,6 +127,18 @@ const TemplatesPage = () => {
     if (!eventId) {
       alert("Missing event ID.");
       return;
+    }
+    // agle page ke skeleton ko pehle se shape bata do (small = chaura, big = lamba)
+    const picked = filteredTemplates.find((t) => (t._id || t.id) === templateId);
+    if (picked) {
+      try {
+        const key = `tplRatio_${templateId}`;
+        // pehle se asli ratio saved ho to use mat badlo
+        if (!window.localStorage.getItem(key)) {
+          const ratio = picked.templateSize === "small" ? 16 / 9 : 9 / 16;
+          window.localStorage.setItem(key, String(ratio));
+        }
+      } catch {}
     }
     if (frompanel == "true") {
       router.push(

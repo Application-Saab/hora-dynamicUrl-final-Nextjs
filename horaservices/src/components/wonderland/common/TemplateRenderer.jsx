@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import DefaultTemplate from "@/assets/wonderland/NewDefaultTemplate.png";
 import useScreenSize from "@/hooks/useScreenSize";
-import TemplatecardSkeleton from "../TemplateSkeleton/templatecardSkeleton";
+import TemplatecardSkeleton from "@/components/wonderland/TemplateSkeleton/templatecardSkeleton";
 import { getScreenSize, defaultFontSizeMap } from "@/utils/constants";
 import { getTemplate } from "@/utils/indexedDB";
 import { captureElementAsImage } from "@/utils/captureElementAsImage";
@@ -13,6 +13,7 @@ import { safeGetItem } from "@/utils/safeStorage";
 import { usePendingVideo, getPending } from "@/utils/pendingVideo";
 
 const TemplateRenderer = ({
+  eventId,
   fetchEventLoading,
   eventDetails,
   orderDetails,
@@ -38,7 +39,7 @@ const TemplateRenderer = ({
 
   // Video ban rahi ho to local preview, ban jaye to backend ki URL
   const { pending, videoUrl: readyUrl, ready, commit, imageOnly, checked } = usePendingVideo(
-    isVenue ? "" : eventDetails?._id || eventDetails?.eventId,
+    isVenue ? "" : eventId || eventDetails?._id || eventDetails?.eventId,
     token,
   );
   const templateVideo =
@@ -55,34 +56,42 @@ const TemplateRenderer = ({
     return () => URL.revokeObjectURL(url);
   }, [pending?.overlay]);
 
-  // Backend video ready ho to preload karo, aur swap tabhi karo jab user template se door ho
+  // Backend video preload karo; swap tabhi jab template screen se bahar ho ya tab hidden ho
   useEffect(() => {
     const node = templateRef.current;
     if (!pending || !ready || !readyUrl || !node) return undefined;
 
     let visible = true;
     let loaded = false;
+    const trySwap = () => {
+      if (loaded && (!visible || document.hidden)) {
+        setImageLoaded(true); // swap par skeleton blink na ho
+        commit();
+      }
+    };
 
     const pre = document.createElement("video");
     pre.preload = "auto";
     pre.muted = true;
-    pre.src = readyUrl;
     pre.onloadeddata = () => {
       loaded = true;
-      if (!visible) commit();
+      trySwap();
     };
+    pre.src = readyUrl;
 
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (!visible && loaded) commit();
+        trySwap();
       },
       { threshold: 0 },
     );
     io.observe(node);
+    document.addEventListener("visibilitychange", trySwap);
 
     return () => {
       io.disconnect();
+      document.removeEventListener("visibilitychange", trySwap);
       pre.onloadeddata = null;
       pre.removeAttribute("src");
       pre.load();
@@ -306,7 +315,7 @@ const TemplateRenderer = ({
         paddingInline: !isLandingPage ? "25px" : "",
         textAlign: "center",
         marginBottom: !isVenue && "0px",
-        paddingBottom: !isVenue && "20px",
+        paddingBottom: !isVenue && "0px",
       }}
     >
       {!fetchEventLoading ? (
@@ -325,9 +334,8 @@ const TemplateRenderer = ({
           >
             {!imageLoaded && !pending && (
               <TemplatecardSkeleton
-                width="100%"
-                height="auto"
-                borderRadius="12px"
+                storageKey={`inviteRatio_${eventId || eventDetails?._id}`}
+                fallbackRatio={9 / 16}
               />
             )}
 
@@ -346,6 +354,7 @@ const TemplateRenderer = ({
                 )}
                 <video
                   src={pending.bgVideo}
+                  poster={posterSrc || undefined}
                   autoPlay
                   loop
                   muted
@@ -357,7 +366,7 @@ const TemplateRenderer = ({
                   <img src={overlayUrl} alt="Invitation preview" style={{ ...fill, position: "absolute", inset: 0 }} />
                 )}
               </div>
-            ) : isTemplateVideo || isVideoFile(mediaUrl) ? (
+            ) : !checked ? null : isTemplateVideo || isVideoFile(mediaUrl) ? (
               <div
                 className="video-wrapper"
                 style={
@@ -373,7 +382,7 @@ const TemplateRenderer = ({
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   className="default-invite-video"
                   style={isTemplateVideo ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
                   onLoadedMetadata={handleVideoMetadata}
