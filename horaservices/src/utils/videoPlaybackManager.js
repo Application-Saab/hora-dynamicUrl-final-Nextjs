@@ -1,7 +1,6 @@
 class VideoPlaybackManager {
   constructor() {
     this.registry = new Map();
-    this.activeId = null;
     this.observer = null;
   }
 
@@ -10,8 +9,6 @@ class VideoPlaybackManager {
 
     this.observer = new IntersectionObserver(
       (entries) => {
-        let stateChanged = false;
-
         entries.forEach((entry) => {
           const id = entry.target.dataset.videoCardId;
           const record = this.registry.get(id);
@@ -23,13 +20,9 @@ class VideoPlaybackManager {
 
           if (record.isVisible !== visibleNow) {
             record.isVisible = visibleNow;
-            stateChanged = true;
+            record.setShouldPlay(visibleNow);
           }
         });
-
-        if (stateChanged) {
-          this.reconcile();
-        }
       },
       {
         threshold: [0, 0.75, 0.98, 1.0],
@@ -59,74 +52,35 @@ class VideoPlaybackManager {
 
     this.observer?.unobserve(record.el);
     this.registry.delete(id);
-
-    if (this.activeId === id) {
-      this.activeId = null;
-      this.reconcile();
-    }
-  }
-
-  getVisibleSorted() {
-    const visible = [];
-    this.registry.forEach((rec) => {
-      if (rec.isVisible && rec.el) {
-        const rect = rec.el.getBoundingClientRect();
-        visible.push({ ...rec, top: rect.top, left: rect.left });
-      }
-    });
-
-    visible.sort((a, b) => {
-      if (Math.abs(a.top - b.top) > 15) return a.top - b.top;
-      return a.left - b.left;
-    });
-
-    return visible;
   }
 
   reconcile() {
-    const visibleList = this.getVisibleSorted();
-
-    if (visibleList.length === 0) {
-      this.activeId = null;
-      this.registry.forEach((rec) => rec.setShouldPlay(false));
-      return;
-    }
-
-    const stillVisible = visibleList.some((v) => v.id === this.activeId);
-    if (!stillVisible) {
-      this.activeId = visibleList[0].id;
-    }
-
     this.registry.forEach((rec) => {
-      rec.setShouldPlay(rec.id === this.activeId);
+      if (!rec.el) return;
+      const rect = rec.el.getBoundingClientRect();
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+
+      const visibleW = Math.max(0, Math.min(rect.right, vw) - Math.max(rect.left, 0));
+      const visibleH = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+      const totalArea = rect.width * rect.height;
+      const ratio = totalArea > 0 ? (visibleW * visibleH) / totalArea : 0;
+
+      const visibleNow = ratio >= rec.minThreshold;
+      if (rec.isVisible !== visibleNow) {
+        rec.isVisible = visibleNow;
+        rec.setShouldPlay(visibleNow);
+      }
     });
   }
 
+  // Video khatam hone par agar abhi bhi visible hai to turant replay
   notifyEnded(endedId) {
-    const visibleList = this.getVisibleSorted();
-    if (visibleList.length === 0) {
-      this.activeId = null;
-      return;
-    }
+    const rec = this.registry.get(endedId);
+    if (!rec || !rec.isVisible) return;
 
-    const currentIndex = visibleList.findIndex((v) => v.id === endedId);
-    const nextIndex =
-      currentIndex === -1 ? 0 : (currentIndex + 1) % visibleList.length;
-    const nextId = visibleList[nextIndex].id;
-
-    if (nextId === endedId) {
-      const rec = this.registry.get(endedId);
-      if (rec) {
-        rec.setShouldPlay(false);
-        requestAnimationFrame(() => rec.setShouldPlay(true));
-      }
-      return;
-    }
-
-    this.activeId = nextId;
-    this.registry.forEach((rec) => {
-      rec.setShouldPlay(rec.id === this.activeId);
-    });
+    rec.setShouldPlay(false);
+    requestAnimationFrame(() => rec.setShouldPlay(true));
   }
 }
 
