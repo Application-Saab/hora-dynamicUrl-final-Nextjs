@@ -60,28 +60,28 @@ export const getDecorationOrganizationSchema = () => ({
 
   const PageTitle = (catValue) =>{
     if(catValue === "kids-birthday-decoration"){
-      return "Kids' Birthday Balloon Decoration by Professionals Decorators, Starting at ₹1199"
+      return "Kids' Birthday Balloon Decoration by Professionals Decorators, Starting at ₹1599"
     }
     else if(catValue === "birthday-decoration"){
-      return "Birthday Balloon Decoration at Home by Professionals  Decorators, Starting at ₹1199";
+      return "Birthday Balloon Decoration at Home by Professionals  Decorators, Starting at ₹1599";
     }
     else if(catValue === "anniversary-decoration"){
-      return "Anniversary Decorations with Balloon & Rose Petals, Starting at ₹1199"
+      return "Anniversary Decorations with Balloon & Rose Petals, Starting at ₹1599"
     }
     else if(catValue === "first-night-decoration"){
-      return "First Night Decorations with Balloon & Rose Petals, Starting at ₹1199"
+      return "First Night Decorations with Balloon & Rose Petals, Starting at ₹1599"
     }
     else if(catValue === "baby-shower-decoration") {
-      return "Baby Shower with Latest Designs by Professionals  Decorators Starting at ₹1199"
+      return "Baby Shower with Latest Designs by Professionals  Decorators Starting at ₹1599"
     }
     else if (catValue === "welcome-baby-decoration"){
-      return "Baby Welcome Decoration at home by Professionals  Decorators, Starting at ₹1199"
+      return "Baby Welcome Decoration at home by Professionals  Decorators, Starting at ₹1599"
     }
     else if (catValue === "haldi-mehendi-decoration"){
-      return "Haldi Decoration with Latest Designs starting at ₹3000"
+      return "Haldi Decoration with Latest Designs starting at ₹1599"
     }
     else{
-     return("Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1199")
+     return("Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1599")
     }
   }
 
@@ -102,7 +102,7 @@ export const getDecorationOrganizationSchema = () => ({
       return "Brighten up your Haldi ceremony with vibrant and elegant décor! 🌼✨ Explore our stunning Haldi decoration setups, featuring traditional elements, colorful floral arrangements, and custom designs to make your event unforgettable. 🌸💛"
     }
     else{
-     return("Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1199")
+     return("Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1599")
     }
   }
 
