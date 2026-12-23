@@ -825,7 +825,7 @@ const ProductDetails = ({
                     src={SUPPORT}
                     alt="24/7 customer support for photography bookings"
                   />
-                  <p className="whyHoraSubheading">27/7 SUPPORT</p>
+                  <p className="whyHoraSubheading">24/7 SUPPORT</p>
                 </div>
               </div>
             </div>

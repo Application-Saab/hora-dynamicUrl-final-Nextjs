@@ -277,19 +277,23 @@ export function SeoWork({
   productName,
   scriptTag,
 }) {
-  const title =
-    locality && city
-      ? `${work?.name} in ${locality}, ${city} | Starting at ₹3500 | HORA`
-      : city
-        ? `${work?.name} in ${city} | Starting at ₹3500 | HORA`
-        : `${work?.name} | Starting at ₹3500 | HORA`;
+  // Use the product's own price; if it is missing, leave the price out rather than
+  // showing a made-up "Starting at" figure.
+  const priceNum = Number(work?.price);
+  const priceText =
+    Number.isFinite(priceNum) && priceNum > 0
+      ? ` | From ₹${priceNum.toLocaleString("en-IN")}`
+      : "";
+  const place =
+    locality && city ? `${locality}, ${city}` : city ? city : "";
 
-  const description =
-    locality && city
-      ? `Book professional ${work?.name} photography in ${locality}, ${city} for birthdays, weddings, baby showers, maternity shoots, anniversaries and special events.`
-      : city
-        ? `Book professional ${work?.name} photography in ${city} for birthdays, weddings, baby showers, maternity shoots, anniversaries and special events.`
-        : `Book professional ${work?.name} photography services across India for all occasions.`;
+  const title = place
+    ? `${work?.name} in ${place}${priceText} | HORA`
+    : `${work?.name}${priceText} | HORA`;
+
+  const description = place
+    ? `Book ${work?.name} in ${place}${priceNum > 0 ? ` from ₹${priceNum.toLocaleString("en-IN")}` : ""}. Professional photographer, quick confirmation and 24/7 support, by verified HORA photographers.`
+    : `Book ${work?.name}${priceNum > 0 ? ` from ₹${priceNum.toLocaleString("en-IN")}` : ""}. Professional photographer, quick confirmation and 24/7 support, by verified HORA photographers across India.`;
 
   const slug =
     productName ||

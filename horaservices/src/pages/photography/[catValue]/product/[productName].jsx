@@ -756,7 +756,7 @@ const ProductDetails = ({
               </div>
               <div className="whyHoraSecBox">
                 <Image src={SUPPORT} alt="buy-now" />
-                <p className="whyHoraSubheading">27/7 SUPPORT</p>
+                <p className="whyHoraSubheading">24/7 SUPPORT</p>
               </div>
             </div>
           </div>
