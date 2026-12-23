@@ -64,9 +64,9 @@ const defaultCategorySeo = {
    },
    "haldi-decoration": {
      title: (city) => city
-       ? `Haldi Decoration in ${city} from Rs 2,999 | HORA Services`
-       : "Haldi Decoration from Rs 2,999 | HORA Services",
-     description: "Book haldi decoration from Rs 2,999. Marigold, sunflower and turmeric-theme setups for home and banquet. Same-day setup by verified HORA decorators.",
+       ? `Haldi Decoration in ${city} from Rs 4,499 | HORA`
+       : "Haldi Decoration from Rs 4,499 | HORA",
+     description: "Book haldi decoration from Rs 4,499. Marigold, sunflower and turmeric-theme setups for home and banquet. Same-day setup by verified HORA decorators.",
    },
    "haldi-mehendi-decoration": {
      title: (city) => city
