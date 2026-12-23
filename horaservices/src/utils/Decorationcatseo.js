@@ -5,36 +5,75 @@ const slugToLabel = (slug) =>
   String(slug || "").trim().toLowerCase().replace(/-/g, " ")
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
 
+// Entries below take a city: title(city) / description(city). The same text is used
+// for the national page when city is empty. A city-specific title keeps pages for
+// cities without their own copy from being identical across cities.
+const cityText = (city, withCity, without) => (city ? withCity(city) : without);
+
 const defaultCategorySeo = {
   "birthday-decoration": {
-    title: "Birthday Decoration at Home from Rs 1,499 | HORA Services",
-    description:
-      "Book birthday decoration at home from Rs 1,499. Kids and adult themes, first birthday and surprise setups, same-day and midnight slots, and verified decorators across 8 cities.",
+    title: (city) =>
+      cityText(city, (c) => `Birthday Decoration in ${c} from Rs 1,499 | HORA`,
+        "Birthday Decoration at Home from Rs 1,499 | HORA Services"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book birthday decoration at home in ${c} from Rs 1,499. Kids and adult themes, first birthday and surprise setups, same-day and midnight slots, by verified decorators.`,
+        "Book birthday decoration at home from Rs 1,499. Kids and adult themes, first birthday and surprise setups, same-day and midnight slots, and verified decorators across 8 cities."),
   },
-  "naming-ceremony-decoration":{
-    title:"Naming Ceremony Decoration from Rs 1,499 | HORA",
-    description:"Book naming ceremony and namkaran decoration at home from Rs 1,499. Name reveal backdrops, decorated cradle, and traditional or balloon themes, by verified decorators across 8 cities."
+  "naming-ceremony-decoration": {
+    title: (city) =>
+      cityText(city, (c) => `Naming Ceremony Decoration in ${c} from Rs 1,499 | HORA`,
+        "Naming Ceremony Decoration from Rs 1,499 | HORA"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book naming ceremony and namkaran decoration at home in ${c} from Rs 1,499. Name reveal backdrops, decorated cradle, and traditional or balloon themes, by verified decorators.`,
+        "Book naming ceremony and namkaran decoration at home from Rs 1,499. Name reveal backdrops, decorated cradle, and traditional or balloon themes, by verified decorators across 8 cities."),
   },
-  "welcome-baby-decoration":{
-    title:"Welcome Baby Decoration at Home from Rs 1,499 | HORA",
-    description:"Book welcome baby decoration at home from Rs 1,499. Entrance welcomes, baby name backdrops, room setups, and boy or girl themes, by verified decorators across 8 cities."
+  "welcome-baby-decoration": {
+    title: (city) =>
+      cityText(city, (c) => `Welcome Baby Decoration in ${c} from Rs 1,499 | HORA`,
+        "Welcome Baby Decoration at Home from Rs 1,499 | HORA"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book welcome baby decoration at home in ${c} from Rs 1,499. Entrance welcomes, baby name backdrops, room setups, and boy or girl themes, by verified decorators.`,
+        "Book welcome baby decoration at home from Rs 1,499. Entrance welcomes, baby name backdrops, room setups, and boy or girl themes, by verified decorators across 8 cities."),
   },
-  "baby-shower-decoration":{
-    title:"Baby Shower Decoration at Home from Rs 1,499 | HORA",
-    description:"Book baby shower decoration at home from Rs 1,499. Godh bharai and seemantham setups, a decorated mum-to-be seat, themes and flowers, by verified decorators across 8 cities."
+  "baby-shower-decoration": {
+    title: (city) =>
+      cityText(city, (c) => `Baby Shower Decoration in ${c} from Rs 1,499 | HORA`,
+        "Baby Shower Decoration at Home from Rs 1,499 | HORA"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book baby shower decoration at home in ${c} from Rs 1,499. Godh bharai and seemantham setups, a decorated mum-to-be seat, themes and flowers, by verified decorators.`,
+        "Book baby shower decoration at home from Rs 1,499. Godh bharai and seemantham setups, a decorated mum-to-be seat, themes and flowers, by verified decorators across 8 cities."),
   },
-  "anniversary-decoration":{
-    title:"Anniversary Decoration at Home from Rs 1,499 | HORA",
-    description:"Book anniversary decoration at home from Rs 1,499. Romantic room setups, candlelight dinners, surprise and midnight slots, and milestone 25th and 50th designs, in 8 cities."
+  "anniversary-decoration": {
+    title: (city) =>
+      cityText(city, (c) => `Anniversary Decoration in ${c} from Rs 1,499 | HORA`,
+        "Anniversary Decoration at Home from Rs 1,499 | HORA"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book anniversary decoration at home in ${c} from Rs 1,499. Romantic room setups, candlelight dinners, surprise and midnight slots, and milestone 25th and 50th designs.`,
+        "Book anniversary decoration at home from Rs 1,499. Romantic room setups, candlelight dinners, surprise and midnight slots, and milestone 25th and 50th designs, in 8 cities."),
   },
-   "wedding":{
-     title:"Wedding Decoration for Every Function | HORA Services",
-     description:"Book wedding decoration with HORA, one partner coordinating every function, from haldi, mehndi and the mandap to the stage, entrance, lighting and reception. Home to banquet, in 8 cities."
-   },
-   "wedding-decoration":{
-     title:"Wedding Decoration for Every Function | HORA Services",
-     description:"Book wedding decoration with HORA, one partner coordinating every function, from haldi, mehndi and the mandap to the stage, entrance, lighting and reception. Home to banquet, in 8 cities."
-   },
+  "wedding": {
+    title: (city) =>
+      cityText(city, (c) => `Wedding Decoration in ${c} for Every Function | HORA`,
+        "Wedding Decoration for Every Function | HORA Services"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book wedding decoration in ${c} with HORA, one partner for every function: haldi, mehndi, mandap, stage, entrance, lighting and reception. Home to banquet.`,
+        "Book wedding decoration with HORA, one partner coordinating every function, from haldi, mehndi and the mandap to the stage, entrance, lighting and reception. Home to banquet, in 8 cities."),
+  },
+  "wedding-decoration": {
+    title: (city) =>
+      cityText(city, (c) => `Wedding Decoration in ${c} for Every Function | HORA`,
+        "Wedding Decoration for Every Function | HORA Services"),
+    description: (city) =>
+      cityText(city,
+        (c) => `Book wedding decoration in ${c} with HORA, one partner for every function: haldi, mehndi, mandap, stage, entrance, lighting and reception. Home to banquet.`,
+        "Book wedding decoration with HORA, one partner coordinating every function, from haldi, mehndi and the mandap to the stage, entrance, lighting and reception. Home to banquet, in 8 cities."),
+  },
 
    // ── Wedding sub-categories ───────────────────────────────────────────────
    // title is a function so city can be injected: "Mandap Decoration in Mumbai"
