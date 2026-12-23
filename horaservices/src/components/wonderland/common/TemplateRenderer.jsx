@@ -11,6 +11,7 @@ import { useChatStore } from "@/hooks/ChatContext";
 import { fetchWithError } from "@/utils/fetchWithError";
 import { safeGetItem } from "@/utils/safeStorage";
 import { usePendingVideo, getPending } from "@/utils/pendingVideo";
+import TimedOverlay from "./TimedOverlay";
 
 const TemplateRenderer = ({
   eventId,
@@ -44,17 +45,6 @@ const TemplateRenderer = ({
   );
   const templateVideo =
     !checked || imageOnly ? "" : readyUrl || eventDetails?.externalTemplateVideoUrl;
-  const [overlayUrl, setOverlayUrl] = useState("");
-
-  useEffect(() => {
-    if (!pending?.overlay) {
-      setOverlayUrl("");
-      return;
-    }
-    const url = URL.createObjectURL(pending.overlay);
-    setOverlayUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [pending?.overlay]);
 
   // Backend video preload karo; swap tabhi jab template screen se bahar ho ya tab hidden ho
   useEffect(() => {
@@ -362,9 +352,12 @@ const TemplateRenderer = ({
                   preload="auto"
                   style={{ ...fill, position: "absolute", inset: 0 }}
                 />
-                {overlayUrl && (
-                  <img src={overlayUrl} alt="Invitation preview" style={{ ...fill, position: "absolute", inset: 0 }} />
-                )}
+                {/* text video ke time ke hisaab se dikhta / chhupta hai */}
+                <TimedOverlay
+                  pending={pending}
+                  alt="Invitation preview"
+                  style={{ ...fill, position: "absolute", inset: 0 }}
+                />
               </div>
             ) : !checked ? null : isTemplateVideo || isVideoFile(mediaUrl) ? (
               <div
