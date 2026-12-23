@@ -4,7 +4,7 @@ export const babyShowerDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A baby shower is really a celebration of the mother-to-be, a warm afternoon of family, food and blessings before the baby arrives, and the decoration is what turns the room into the occasion. A pretty backdrop, a special decorated seat for her, soft flowers or balloons, and a corner made for all the photos everyone will take that day. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before your guests arrive. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+        text: "A baby shower is really a celebration of the mother-to-be, a warm afternoon of family, food and blessings before the baby arrives, and the decoration is what turns the room into the occasion. A pretty backdrop, a special decorated seat for her, soft flowers or balloons, and a corner made for all the photos everyone will take that day. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before your guests arrive. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const babyShowerDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A baby shower doesn't need a grand production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel or floral backdrop, a nicely decorated seat for the mum-to-be, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for an intimate afternoon with close family, where the warmth and the blessings matter more than the scale.",
+        text: "A baby shower doesn't need a grand production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel or floral backdrop, a nicely decorated seat for the mum-to-be, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for an intimate afternoon with close family, where the warmth and the blessings matter more than the scale.",
       },
     ],
   },
@@ -94,13 +94,13 @@ export const babyShowerDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk numbers plainly. Baby shower decoration starts at Rs 1,499 for a simple balloon or pastel backdrop. A themed setup with a decorated mum-to-be seat, a backdrop and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral seat and a stage goes from Rs 5,000 upward. The biggest factor is whether you want balloons or fresh flowers, since flowers cost more but give the traditional look many families want, along with the size of the setup and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+        text: "Let's talk numbers plainly. Baby shower decoration starts at Rs 1,599 for a simple balloon or pastel backdrop. A themed setup with a decorated mum-to-be seat, a backdrop and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral seat and a stage goes from Rs 1,599 upward. The biggest factor is whether you want balloons or fresh flowers, since flowers cost more but give the traditional look many families want, along with the size of the setup and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple balloon or pastel backdrop", "Rs 1,499 to Rs 2,499"],
+          ["Simple balloon or pastel backdrop", "Rs 1,599 to Rs 2,499"],
           ["Themed with decorated seat", "Rs 2,500 to Rs 4,999"],
           ["With fresh flowers", "Rs 3,500 and above"],
           ["Premium floral and stage", "Rs 6,000 and above"],
@@ -122,7 +122,7 @@ export const babyShowerDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, fresh flowers sourced on the morning of the celebration, an on-time setup that's ready before your guests arrive, and real photographs from actual showers rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, fresh flowers sourced on the morning of the celebration, an on-time setup that's ready before your guests arrive, and real photographs from actual showers rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
       },
     ],
   },

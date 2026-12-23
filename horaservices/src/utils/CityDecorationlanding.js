@@ -2,7 +2,7 @@ export const CityDecorationlandingPage = {
   gurugram: {
     city: "Gurugram",
     intro:
-      "Let's be honest, Gurugram keeps everyone busy, and after a long day the last thing you want is to be up a ladder taping balloons to a wall. So leave it to us. You pick a design you like, a verified decorator turns up at your door, has it all up in about an hour, and clears everything away once the cake's been cut. And since plans here have a way of coming together at the last minute, you can book in the morning and, in most areas, walk into a decorated room by evening. Balloon decoration in Gurugram starts at Rs 1,499, and yes, same-day and midnight slots are on too.",
+      "Let's be honest, Gurugram keeps everyone busy, and after a long day the last thing you want is to be up a ladder taping balloons to a wall. So leave it to us. You pick a design you like, a verified decorator turns up at your door, has it all up in about an hour, and clears everything away once the cake's been cut. And since plans here have a way of coming together at the last minute, you can book in the morning and, in most areas, walk into a decorated room by evening. Balloon decoration in Gurugram starts at Rs 1,599, and yes, same-day and midnight slots are on too.",
     areasHeading: "Areas we cover in Gurugram",
     areasIntro:
       "Gurugram's a big spread, and no corner of it is too far for us. Because we keep a decorator in each part of the city instead of one pool stretched thin, wherever you're celebrating, someone can reach you the same day. We cover:",
@@ -34,7 +34,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Gurugram?",
         answer:
-          "It starts at Rs 1,499 for a simple setup in Gurugram, and most themed and premium looks land between Rs 2,500 and Rs 9,000. Three things move the price: the balloon count and type, the extras you add, and the complexity of the design. Whatever price you see when you book is exactly what you pay, with no extra added on the day.",
+          "It starts at Rs 1,599 for a simple setup in Gurugram, and most themed and premium looks land between Rs 2,500 and Rs 9,000. Three things move the price: the balloon count and type, the extras you add, and the complexity of the design. Whatever price you see when you book is exactly what you pay, with no extra added on the day.",
       },
       {
         question: "Do you do surprise and midnight setups in Gurugram?",
@@ -57,7 +57,7 @@ export const CityDecorationlandingPage = {
   bangalore: {
     city: "Bangalore",
     intro:
-      "Anyone who's lived in Bangalore knows the traffic doesn't care about your plans, so the last thing you want before a party is a drive across town for balloons and props. Good news, you don't have to move at all. You pick a design, and a verified decorator from your side of the city turns up at your door, sets everything up in about an hour, and clears it away once the cake's been cut. Balloon decoration in Bangalore starts at Rs 1,499, and same-day slots are open in most areas.",
+      "Anyone who's lived in Bangalore knows the traffic doesn't care about your plans, so the last thing you want before a party is a drive across town for balloons and props. Good news, you don't have to move at all. You pick a design, and a verified decorator from your side of the city turns up at your door, sets everything up in about an hour, and clears it away once the cake's been cut. Balloon decoration in Bangalore starts at Rs 1,599, and same-day slots are open in most areas.",
     areasHeading: "Areas we cover in Bangalore",
     areasIntro:
       "Bangalore's huge, and crossing it on a weekday evening is nobody's idea of fun. That's why we keep a team in every part of the city, so the decorator who reaches you is already on your side of town. We cover:",
@@ -89,7 +89,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Bangalore?",
         answer:
-          "It starts at Rs 1,499 for a simple setup in Bangalore, and themed and premium looks typically land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the add-ons you choose, and the size of the design. The price you see at booking is fixed, and nothing changes on the day.",
+          "It starts at Rs 1,599 for a simple setup in Bangalore, and themed and premium looks typically land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the add-ons you choose, and the size of the design. The price you see at booking is fixed, and nothing changes on the day.",
       },
       {
         question: "Can you set up on a balcony or terrace in Bangalore?",
@@ -112,7 +112,7 @@ export const CityDecorationlandingPage = {
   hyderabad: {
     city: "Hyderabad",
     intro:
-      "Hyderabad rarely needs an excuse to celebrate, and most of the good ones happen at home, with the whole family in one room. The only tricky part is setting it all up while you are also cooking, hosting and getting everyone there. That is the bit we take off your hands. You pick a design, a verified decorator reaches your door, and the wall is ready long before the first guest arrives. Balloon decoration in Hyderabad starts at Rs 1,499, and same-day slots are open across most of the city.",
+      "Hyderabad rarely needs an excuse to celebrate, and most of the good ones happen at home, with the whole family in one room. The only tricky part is setting it all up while you are also cooking, hosting and getting everyone there. That is the bit we take off your hands. You pick a design, a verified decorator reaches your door, and the wall is ready long before the first guest arrives. Balloon decoration in Hyderabad starts at Rs 1,599, and same-day slots are open across most of the city.",
     areasHeading: "Areas we cover in Hyderabad",
     areasIntro:
       "Hyderabad has grown into two cities really, the old heart around the Charminar and the new tech belt out west, and we keep decorators across both so nobody waits on someone crossing the whole city. We cover:",
@@ -144,7 +144,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Hyderabad?",
         answer:
-          "Setups in Hyderabad start at Rs 1,499, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, any add-ons like fresh flowers or a lit name board, and the overall size of the design. The price you see at booking is what you pay, with nothing added on the day.",
+          "Setups in Hyderabad start at Rs 1,599, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, any add-ons like fresh flowers or a lit name board, and the overall size of the design. The price you see at booking is what you pay, with nothing added on the day.",
       },
       {
         question: "Do you do surprise and midnight setups in Hyderabad?",
@@ -167,7 +167,7 @@ export const CityDecorationlandingPage = {
   mumbai: {
     city: "Mumbai",
     intro:
-      "In Mumbai, space is the one thing nobody has to spare, and that shapes everything about a home celebration here. The good news is you do not need balloons filling the whole flat. One wall behind the cake, done properly, is what people actually photograph. So that is where a verified decorator puts the effort, arriving with the full setup, working neatly around your furniture, and finishing in about an hour without ever taking over the flat. Prices open at Rs 1,499, and same-day slots run right across the western suburbs, the central belt and into Navi Mumbai.",
+      "In Mumbai, space is the one thing nobody has to spare, and that shapes everything about a home celebration here. The good news is you do not need balloons filling the whole flat. One wall behind the cake, done properly, is what people actually photograph. So that is where a verified decorator puts the effort, arriving with the full setup, working neatly around your furniture, and finishing in about an hour without ever taking over the flat. Prices open at Rs 1,599, and same-day slots run right across the western suburbs, the central belt and into Navi Mumbai.",
     areasHeading: "Areas we cover in Mumbai",
     areasIntro:
       "Mumbai is really one long string of neighbourhoods, so we keep decorators all along the line rather than in one spot. That way someone can reach your building the same day instead of setting off from the other end of the city. We cover:",
@@ -199,7 +199,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Mumbai?",
         answer:
-          "It starts at Rs 1,499 in Mumbai, and most themed and premium setups land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the extras you add, and the size of the space. The number you see at booking is fixed, with nothing added on at the door.",
+          "It starts at Rs 1,599 in Mumbai, and most themed and premium setups land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the extras you add, and the size of the space. The number you see at booking is fixed, with nothing added on at the door.",
       },
       {
         question: "My flat is small. Can you still do a good setup in Mumbai?",
@@ -222,7 +222,7 @@ export const CityDecorationlandingPage = {
   delhi: {
     city: "Delhi",
     intro:
-      "There is a certain scale to how Delhi celebrates. Even a birthday at home usually means a full house, a serious spread of food, and a room that has to look the part. So the decoration carries more weight here, and it is the one job you should not be taping to the wall yourself an hour before everyone arrives. Hand it over instead. A verified decorator brings the entire setup to you, builds it while you get on with the food and the guest list, and has your feature wall ready to photograph before the doorbell starts going. Setups start at Rs 1,499, and across most of the city you can book in the morning for the same evening.",
+      "There is a certain scale to how Delhi celebrates. Even a birthday at home usually means a full house, a serious spread of food, and a room that has to look the part. So the decoration carries more weight here, and it is the one job you should not be taping to the wall yourself an hour before everyone arrives. Hand it over instead. A verified decorator brings the entire setup to you, builds it while you get on with the food and the guest list, and has your feature wall ready to photograph before the doorbell starts going. Setups start at Rs 1,599, and across most of the city you can book in the morning for the same evening.",
     areasHeading: "Areas we cover in Delhi",
     areasIntro:
       "Delhi is enormous and spread across very different pockets, so we keep decorators in each zone rather than one central pool. Wherever you are celebrating, someone can reach you the same day. We cover:",
@@ -254,7 +254,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Delhi?",
         answer:
-          "Setups in Delhi start at Rs 1,499, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is determined by the balloon count and type, the add-ons you choose, and the size of the design. Whatever price you see when you book is fixed, with nothing added on the day.",
+          "Setups in Delhi start at Rs 1,599, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is determined by the balloon count and type, the add-ons you choose, and the size of the design. Whatever price you see when you book is fixed, with nothing added on the day.",
       },
       {
         question: "Do you do surprise and midnight setups in Delhi?",
@@ -277,7 +277,7 @@ export const CityDecorationlandingPage = {
   noida: {
     city: "Noida",
     intro:
-      "Noida is one of the easier cities to celebrate in, and a lot of that is simply how it is built. The sectors are laid out cleanly, the societies sit close together, and a decorator can reach your tower without fighting halfway across town. That speed is really the point of booking one. The setup arrives at your gate ready to go up, takes about an hour, and leaves you free for everything else the day still needs. Expect prices from Rs 1,499, with same-day and even midnight slots open across most sectors, Greater Noida and Noida Extension.",
+      "Noida is one of the easier cities to celebrate in, and a lot of that is simply how it is built. The sectors are laid out cleanly, the societies sit close together, and a decorator can reach your tower without fighting halfway across town. That speed is really the point of booking one. The setup arrives at your gate ready to go up, takes about an hour, and leaves you free for everything else the day still needs. Expect prices from Rs 1,599, with same-day and even midnight slots open across most sectors, Greater Noida and Noida Extension.",
     areasHeading: "Areas we cover in Noida",
     areasIntro:
       "Because Noida runs on sectors, we keep it simple and cover them zone by zone, so the decorator who reaches you is already close. We cover:",
@@ -308,7 +308,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Noida?",
         answer:
-          "It starts at Rs 1,499 for a simple setup in Noida, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the add-ons you include, and the complexity of the design. The price you see at booking is exactly what you pay.",
+          "It starts at Rs 1,599 for a simple setup in Noida, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price depends on the balloon count and type, the add-ons you include, and the complexity of the design. The price you see at booking is exactly what you pay.",
       },
       {
         question: "Do you do surprise and midnight setups in Noida?",
@@ -331,7 +331,7 @@ export const CityDecorationlandingPage = {
   ghaziabad: {
     city: "Ghaziabad",
     intro:
-      "Ghaziabad is where a lot of families put down roots and settle in for the long run, and the celebrations here carry that same warm, unhurried, full-house feeling. When the whole family is coming over, the decoration is one more thing on an already long list, so it helps to just take it off the list. A verified decorator arrives at your society with everything the design needs and has the room ready in about an hour, leaving you to the guests and the food. Setups begin at Rs 1,499, and same-day slots run across Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension.",
+      "Ghaziabad is where a lot of families put down roots and settle in for the long run, and the celebrations here carry that same warm, unhurried, full-house feeling. When the whole family is coming over, the decoration is one more thing on an already long list, so it helps to just take it off the list. A verified decorator arrives at your society with everything the design needs and has the room ready in about an hour, leaving you to the guests and the food. Setups begin at Rs 1,599, and same-day slots run across Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension.",
     areasHeading: "Areas we cover in Ghaziabad",
     areasIntro:
       "Most of residential Ghaziabad sits across the Hindon in a cluster of well-built societies, and that is where we are strongest, though we cover the older parts of the city too. We cover:",
@@ -362,7 +362,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Ghaziabad?",
         answer:
-          "It starts at Rs 1,499 for a simple setup in Ghaziabad, and themed and premium looks typically land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, the extras you add, and the size of the design. What you see at booking is exactly what you pay, with nothing added on the day.",
+          "It starts at Rs 1,599 for a simple setup in Ghaziabad, and themed and premium looks typically land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, the extras you add, and the size of the design. What you see at booking is exactly what you pay, with nothing added on the day.",
       },
       {
         question: "Do you do surprise and midnight setups in Ghaziabad?",
@@ -380,7 +380,7 @@ export const CityDecorationlandingPage = {
   faridabad: {
     city: "Faridabad",
     intro:
-      "Faridabad has quietly become two cities in one, the settled old sectors on one side and the fast-growing societies of Greater Faridabad on the other. We work across both, and wherever you are, the experience is the same easy one. A verified decorator comes to you with the full setup, builds it in about an hour, and leaves you a finished feature wall rather than a pile of half-blown balloons and a lost evening. Pricing starts at Rs 1,499, and same-day slots are open across the old sectors, NIT and the Neharpar side.",
+      "Faridabad has quietly become two cities in one, the settled old sectors on one side and the fast-growing societies of Greater Faridabad on the other. We work across both, and wherever you are, the experience is the same easy one. A verified decorator comes to you with the full setup, builds it in about an hour, and leaves you a finished feature wall rather than a pile of half-blown balloons and a lost evening. Pricing starts at Rs 1,599, and same-day slots are open across the old sectors, NIT and the Neharpar side.",
     areasHeading: "Areas we cover in Faridabad",
     areasIntro:
       "Faridabad stretches a long way down Mathura Road, so we keep decorators along the whole length rather than in one spot. We cover:",
@@ -411,7 +411,7 @@ export const CityDecorationlandingPage = {
       {
         question: "How much does balloon decoration cost in Faridabad?",
         answer:
-          "It starts at Rs 1,499 for a simple setup in Faridabad, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, the add-ons you include, and the size of the design. The price you see at booking is exactly what you pay.",
+          "It starts at Rs 1,599 for a simple setup in Faridabad, and most themed and premium looks land between Rs 2,500 and Rs 9,000. The price is shaped by the balloon count and type, the add-ons you include, and the size of the design. The price you see at booking is exactly what you pay.",
       },
       {
         question: "Do you do surprise and midnight setups in Faridabad?",

@@ -4,12 +4,12 @@ export const birthdayDecoration = {
     mumbai: {
       city: "Mumbai",
       category: "Birthday Decoration",
-      title: "Birthday Decoration in Mumbai, Same-Day from Rs 1,499 | HORA",
+      title: "Birthday Decoration in Mumbai, Same-Day from Rs 1,599 | HORA",
       metaDescription:
-        "Birthday decoration at home in Mumbai from Rs 1,499. Kids themes and first birthday setups in Andheri, Powai and Navi Mumbai, same-day and midnight slots.",
+        "Birthday decoration at home in Mumbai from Rs 1,599. Kids themes and first birthday setups in Andheri, Powai and Navi Mumbai, same-day and midnight slots.",
       heading: "Birthday Decoration in Mumbai",
       intro:
-        "Birthdays in Mumbai mostly happen in compact flats, and that is no barrier to a setup that photographs beautifully. The trick is one well-styled wall behind the cake rather than balloons crowding a room nobody has the floor space for. A verified decorator brings the whole theme to you, builds it in about an hour around your furniture, and leaves you a corner made for the cake cutting and the photos. Birthday decoration in Mumbai starts at Rs 1,499, with same-day and midnight slots across the western suburbs, the central belt and Navi Mumbai.",
+        "Birthdays in Mumbai mostly happen in compact flats, and that is no barrier to a setup that photographs beautifully. The trick is one well-styled wall behind the cake rather than balloons crowding a room nobody has the floor space for. A verified decorator brings the whole theme to you, builds it in about an hour around your furniture, and leaves you a corner made for the cake cutting and the photos. Birthday decoration in Mumbai starts at Rs 1,599, with same-day and midnight slots across the western suburbs, the central belt and Navi Mumbai.",
       homeHeading: "Birthdays at home in Mumbai",
       homeParagraphs: [
         "A lot of Mumbai birthdays are society affairs, either up in the flat or down in the building's party hall or clubhouse, and we set up happily in both. For the little ones, the common party room or terrace gives the kids space to run while the decorated wall and cake table anchor the photos.",
@@ -36,12 +36,12 @@ export const birthdayDecoration = {
     bangalore: {
       city: "Bangalore",
       category: "Birthday Decoration",
-      title: "Birthday Decoration in Bangalore, Same-Day from Rs 1,499 | HORA",
+      title: "Birthday Decoration in Bangalore, Same-Day from Rs 1,599 | HORA",
       metaDescription:
-        "Birthday decoration at home in Bangalore from Rs 1,499. Kids themes and first birthday setups in Whitefield, Koramangala and HSR, with same-day slots.",
+        "Birthday decoration at home in Bangalore from Rs 1,599. Kids themes and first birthday setups in Whitefield, Koramangala and HSR, with same-day slots.",
       heading: "Birthday Decoration in Bangalore",
       intro:
-        "Bangalore takes its birthdays seriously, from first-birthday productions to low-key milestone dinners, and the setup is what turns the living room into the party. The catch is the traffic, so the last thing you want is to be ferrying balloons across town. Leave that to a decorator from your side of the city, who arrives with the full theme and has your cake wall ready in about an hour. Birthday decoration in Bangalore starts at Rs 1,499, with same-day slots open across the east, south and central areas.",
+        "Bangalore takes its birthdays seriously, from first-birthday productions to low-key milestone dinners, and the setup is what turns the living room into the party. The catch is the traffic, so the last thing you want is to be ferrying balloons across town. Leave that to a decorator from your side of the city, who arrives with the full theme and has your cake wall ready in about an hour. Birthday decoration in Bangalore starts at Rs 1,599, with same-day slots open across the east, south and central areas.",
       homeHeading: "Birthdays at home in Bangalore",
       homeParagraphs: [
         "Thanks to the weather, a lot of Bangalore birthdays spill onto a balcony or an apartment terrace, and a themed backdrop with warm lights looks lovely out there in the evening.",
@@ -70,10 +70,10 @@ export const birthdayDecoration = {
       category: "Birthday Decoration",
       title: "Birthday Decoration in Hyderabad at Home | HORA Services",
       metaDescription:
-        "Book birthday decoration at home in Hyderabad from Rs 1,499. Kids themes, first birthday and surprise setups across HITEC City, Gachibowli and Banjara Hills.",
+        "Book birthday decoration at home in Hyderabad from Rs 1,599. Kids themes, first birthday and surprise setups across HITEC City, Gachibowli and Banjara Hills.",
       heading: "Birthday Decoration in Hyderabad",
       intro:
-        "In Hyderabad a birthday is rarely a small thing, and the family usually wants it done properly, at home, with a setup worth photographing. Doing that yourself while cooking and hosting is the hard part, so hand the decoration over. A verified decorator arrives with the theme, builds the cake wall in about an hour, and has it ready before the first guests reach the door. Birthday decoration in Hyderabad starts at Rs 1,499, with same-day slots across the HITEC City side, the central areas and Secunderabad.",
+        "In Hyderabad a birthday is rarely a small thing, and the family usually wants it done properly, at home, with a setup worth photographing. Doing that yourself while cooking and hosting is the hard part, so hand the decoration over. A verified decorator arrives with the theme, builds the cake wall in about an hour, and has it ready before the first guests reach the door. Birthday decoration in Hyderabad starts at Rs 1,599, with same-day slots across the HITEC City side, the central areas and Secunderabad.",
       homeHeading: "Birthdays at home in Hyderabad",
       homeParagraphs: [
         "Family birthdays here tend to draw a crowd, so the setup has to look full and still leave room for everyone. In an apartment around Gachibowli or Kukatpally, one strong themed wall behind the cake does the work.",
@@ -100,12 +100,12 @@ export const birthdayDecoration = {
     delhi: {
       city: "Delhi",
       category: "Birthday Decoration",
-      title: "Birthday Decoration in Delhi, Same-Day from Rs 1,499 | HORA",
+      title: "Birthday Decoration in Delhi, Same-Day from Rs 1,599 | HORA",
       metaDescription:
-        "Birthday decoration at home in Delhi from Rs 1,499. Kids themes, first birthday and milestone setups across Dwarka, Saket and Rohini, same-day and midnight slots.",
+        "Birthday decoration at home in Delhi from Rs 1,599. Kids themes, first birthday and milestone setups across Dwarka, Saket and Rohini, same-day and midnight slots.",
       heading: "Birthday Decoration in Delhi",
       intro:
-        "Delhi throws a proper birthday, and the decoration is what carries the room, whether it is a kids theme party in a Dwarka flat or a milestone dinner in a South Delhi home. It is also the one job you should not be doing yourself an hour before the guests arrive. A verified decorator brings the entire theme, sets it up while you handle the food, and leaves a cake wall ready for the candles and the photos. Birthday decoration in Delhi starts at Rs 1,499, and in most areas you can book in the morning for the same evening.",
+        "Delhi throws a proper birthday, and the decoration is what carries the room, whether it is a kids theme party in a Dwarka flat or a milestone dinner in a South Delhi home. It is also the one job you should not be doing yourself an hour before the guests arrive. A verified decorator brings the entire theme, sets it up while you handle the food, and leaves a cake wall ready for the candles and the photos. Birthday decoration in Delhi starts at Rs 1,599, and in most areas you can book in the morning for the same evening.",
       homeHeading: "Birthdays at home in Delhi",
       homeParagraphs: [
         "Delhi homes range from society flats to independent houses with terraces, and a birthday setup shifts to suit. A flat wants one strong themed wall behind the cake; a house with a terrace or a big drawing room can take a full backdrop, an entry arch and ceiling balloons, which is why bigger kids parties and milestone celebrations often move to those spaces.",
@@ -134,10 +134,10 @@ export const birthdayDecoration = {
       category: "Birthday Decoration",
       title: "Birthday Decoration in Noida, Same-Day & Midnight | HORA",
       metaDescription:
-        "Birthday decoration at home in Noida from Rs 1,499, same-day and midnight slots. Kids themes and first birthday setups across the sectors and Greater Noida.",
+        "Birthday decoration at home in Noida from Rs 1,599, same-day and midnight slots. Kids themes and first birthday setups across the sectors and Greater Noida.",
       heading: "Birthday Decoration in Noida",
       intro:
-        "A birthday in Noida is an easy one to pull off, mostly because of how the city is built: the sectors are close, the societies are right there, and a decorator can reach your tower fast. Pick a theme and a slot, and the setup arrives at your gate ready to go up, taking about an hour and leaving you free for the cake and the guests. Birthday decoration in Noida starts at Rs 1,499, with same-day and midnight slots across the sectors, Greater Noida and Noida Extension.",
+        "A birthday in Noida is an easy one to pull off, mostly because of how the city is built: the sectors are close, the societies are right there, and a decorator can reach your tower fast. Pick a theme and a slot, and the setup arrives at your gate ready to go up, taking about an hour and leaving you free for the cake and the guests. Birthday decoration in Noida starts at Rs 1,599, with same-day and midnight slots across the sectors, Greater Noida and Noida Extension.",
       homeHeading: "Birthdays at home in Noida",
       homeParagraphs: [
         "Most Noida birthdays happen in high-rise societies, either in the flat or in the society party hall that families here love to book, and both suit a themed setup.",
@@ -163,12 +163,12 @@ export const birthdayDecoration = {
     gurugram: {
       city: "Gurugram",
       category: "Birthday Decoration",
-      title: "Birthday Decoration in Gurugram from Rs 1,499 | HORA",
+      title: "Birthday Decoration in Gurugram from Rs 1,599 | HORA",
       metaDescription:
-        "Book birthday decoration at home in Gurugram from Rs 1,499. Kids themes, first birthday and surprise setups in Cyber City, Golf Course Road and DLF.",
+        "Book birthday decoration at home in Gurugram from Rs 1,599. Kids themes, first birthday and surprise setups in Cyber City, Golf Course Road and DLF.",
       heading: "Birthday Decoration in Gurugram",
       intro:
-        "Gurugram packs a lot in, and a birthday is one more thing to organise on a busy week, so the decoration is the easy part to hand off. Pick a theme, and a verified decorator turns up at your door, has the cake wall and balloons up in about an hour, and clears out before the party starts. Since plans here come together late, you can often book in the morning and walk into a decorated room by evening. Birthday decoration in Gurugram starts at Rs 1,499, with same-day and midnight slots on too.",
+        "Gurugram packs a lot in, and a birthday is one more thing to organise on a busy week, so the decoration is the easy part to hand off. Pick a theme, and a verified decorator turns up at your door, has the cake wall and balloons up in about an hour, and clears out before the party starts. Since plans here come together late, you can often book in the morning and walk into a decorated room by evening. Birthday decoration in Gurugram starts at Rs 1,599, with same-day and midnight slots on too.",
       homeHeading: "Birthdays at home in Gurugram",
       homeParagraphs: [
         "Most Gurugram birthdays are in apartments and society flats, often with the friends who became family, and the setup shapes around that.",
@@ -197,10 +197,10 @@ export const birthdayDecoration = {
       category: "Birthday Decoration",
       title: "Birthday Decoration at Home in Ghaziabad | HORA Services",
       metaDescription:
-        "Birthday decoration at home in Ghaziabad from Rs 1,499. Kids themes and first birthday setups across Indirapuram, Vaishali and Raj Nagar, same-day slots.",
+        "Birthday decoration at home in Ghaziabad from Rs 1,599. Kids themes and first birthday setups across Indirapuram, Vaishali and Raj Nagar, same-day slots.",
       heading: "Birthday Decoration in Ghaziabad",
       intro:
-        "Ghaziabad does birthdays the warm, full-house way, and the setup is what makes the room feel like an occasion. When the whole family is coming, the decoration is one more job on the list, so it helps to just hand it over. A verified decorator arrives at your society with the theme, has the cake wall ready in about an hour, and leaves you to the guests and the food. Birthday decoration in Ghaziabad starts at Rs 1,499, with same-day slots across Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension.",
+        "Ghaziabad does birthdays the warm, full-house way, and the setup is what makes the room feel like an occasion. When the whole family is coming, the decoration is one more job on the list, so it helps to just hand it over. A verified decorator arrives at your society with the theme, has the cake wall ready in about an hour, and leaves you to the guests and the food. Birthday decoration in Ghaziabad starts at Rs 1,599, with same-day slots across Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension.",
       homeHeading: "Birthdays at home in Ghaziabad",
       homeParagraphs: [
         "Most birthdays here are in the Trans-Hindon societies, either in the flat or the society community hall families love to book for kids parties.",
@@ -226,12 +226,12 @@ export const birthdayDecoration = {
     faridabad: {
       city: "Faridabad",
       category: "Birthday Decoration",
-      title: "Birthday Decoration in Faridabad from Rs 1,499 | HORA",
+      title: "Birthday Decoration in Faridabad from Rs 1,599 | HORA",
       metaDescription:
-        "Birthday decoration at home in Faridabad from Rs 1,499. Kids themes and first birthday setups across the old sectors, NIT and Greater Faridabad.",
+        "Birthday decoration at home in Faridabad from Rs 1,599. Kids themes and first birthday setups across the old sectors, NIT and Greater Faridabad.",
       heading: "Birthday Decoration in Faridabad",
       intro:
-        "Faridabad birthdays run from the settled old sectors to the new Greater Faridabad societies, and we set up across both. Whichever side you are on, the decoration is the simple part: pick a theme, and a verified decorator comes to you with the full setup, builds it in about an hour, and leaves you a cake wall ready for the photos rather than a pile of half-blown balloons. Birthday decoration in Faridabad starts at Rs 1,499, with same-day slots across the old sectors, NIT and the Neharpar side.",
+        "Faridabad birthdays run from the settled old sectors to the new Greater Faridabad societies, and we set up across both. Whichever side you are on, the decoration is the simple part: pick a theme, and a verified decorator comes to you with the full setup, builds it in about an hour, and leaves you a cake wall ready for the photos rather than a pile of half-blown balloons. Birthday decoration in Faridabad starts at Rs 1,599, with same-day slots across the old sectors, NIT and the Neharpar side.",
       homeHeading: "Birthdays at home in Faridabad",
       homeParagraphs: [
         "Homes here range from builder floors in the old sectors to high-rise flats in Greater Faridabad, and the setup suits each. A builder floor or independent home often has a big drawing room or terrace that can carry a full backdrop and an arch for a kids party.",

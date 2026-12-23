@@ -4,10 +4,10 @@ export const babyShowerDecoration = {
   "baby-shower-decoration": {
     mumbai: {
       city: "Mumbai", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Mumbai, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Mumbai from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups at home or the society hall in Andheri, Powai and Navi Mumbai.",
+      title: "Baby Shower Decoration in Mumbai, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Mumbai from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups at home or the society hall in Andheri, Powai and Navi Mumbai.",
       heading: "Baby Shower Decoration in Mumbai",
-      intro: "A baby shower in Mumbai is a celebration of the mother-to-be, and the decoration should feel as special as she does. Soft pastels, an Oh Baby backdrop, pampas grass, fairy lights and a beautifully styled gift table make the room feel warm and celebratory the moment guests walk in. A verified decorator arrives, sets it up in about an hour, and the space is ready for the party. Baby shower decoration in Mumbai starts at Rs 1,499.",
+      intro: "A baby shower in Mumbai is a celebration of the mother-to-be, and the decoration should feel as special as she does. Soft pastels, an Oh Baby backdrop, pampas grass, fairy lights and a beautifully styled gift table make the room feel warm and celebratory the moment guests walk in. A verified decorator arrives, sets it up in about an hour, and the space is ready for the party. Baby shower decoration in Mumbai starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home and in halls in Mumbai",
       homeParagraphs: [
         "Home baby showers in Mumbai often happen in a compact flat, and the setup is designed to make the most of the space — one strong styled wall behind the mother-to-be's chair, a gift table, soft balloon clusters and warm lights.",
@@ -23,10 +23,10 @@ export const babyShowerDecoration = {
     },
     bangalore: {
       city: "Bangalore", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Bangalore, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Bangalore from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups in Whitefield, Koramangala and HSR.",
+      title: "Baby Shower Decoration in Bangalore, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Bangalore from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups in Whitefield, Koramangala and HSR.",
       heading: "Baby Shower Decoration in Bangalore",
-      intro: "Bangalore baby showers are warm, intimate celebrations, and the decoration sets exactly the right tone. Soft pastel balloons, a personalised backdrop for the mother-to-be, flowers and fairy lights make the room feel like a proper occasion. A verified decorator sets it up in about an hour, and the space is ready before the first guest arrives. Baby shower decoration in Bangalore starts at Rs 1,499.",
+      intro: "Bangalore baby showers are warm, intimate celebrations, and the decoration sets exactly the right tone. Soft pastel balloons, a personalised backdrop for the mother-to-be, flowers and fairy lights make the room feel like a proper occasion. A verified decorator sets it up in about an hour, and the space is ready before the first guest arrives. Baby shower decoration in Bangalore starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Bangalore",
       homeParagraphs: [
         "Apartment balconies in Bangalore work beautifully for baby showers when the weather is pleasant — a styled table, fairy lights and soft balloon clusters out on the balcony photograph wonderfully.",
@@ -42,10 +42,10 @@ export const babyShowerDecoration = {
     },
     hyderabad: {
       city: "Hyderabad", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Hyderabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Hyderabad from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups in Gachibowli, HITEC City and Banjara Hills.",
+      title: "Baby Shower Decoration in Hyderabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Hyderabad from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups in Gachibowli, HITEC City and Banjara Hills.",
       heading: "Baby Shower Decoration in Hyderabad",
-      intro: "Hyderabad baby showers often bring extended family together, and the decoration needs to work for a proper gathering as much as an intimate setup. A soft pastel backdrop, balloon garlands, a styled gift table and warm lighting make the room feel like a celebration of the mother-to-be from every angle. Baby shower decoration in Hyderabad starts at Rs 1,499, with setups at home, in halls and for larger family gatherings.",
+      intro: "Hyderabad baby showers often bring extended family together, and the decoration needs to work for a proper gathering as much as an intimate setup. A soft pastel backdrop, balloon garlands, a styled gift table and warm lighting make the room feel like a celebration of the mother-to-be from every angle. Baby shower decoration in Hyderabad starts at Rs 1,599, with setups at home, in halls and for larger family gatherings.",
       homeHeading: "Baby shower setups at home in Hyderabad",
       homeParagraphs: [
         "For larger family baby showers in Hyderabad, a full backdrop, balloon garland and styled seating area in a big living room or function hall makes a beautiful setting.",
@@ -61,10 +61,10 @@ export const babyShowerDecoration = {
     },
     delhi: {
       city: "Delhi", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Delhi, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Delhi from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups across South Delhi, Dwarka and Rohini.",
+      title: "Baby Shower Decoration in Delhi, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Delhi from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups across South Delhi, Dwarka and Rohini.",
       heading: "Baby Shower Decoration in Delhi",
-      intro: "Delhi baby showers are warm family gatherings, and the decoration sets the tone from the moment guests walk in. A personalised Oh Baby backdrop for the mother-to-be, soft pastel balloons, a flower arrangement and fairy lights across the room make it feel festive and intimate at once. A verified decorator sets it up in about an hour. Baby shower decoration in Delhi starts at Rs 1,499.",
+      intro: "Delhi baby showers are warm family gatherings, and the decoration sets the tone from the moment guests walk in. A personalised Oh Baby backdrop for the mother-to-be, soft pastel balloons, a flower arrangement and fairy lights across the room make it feel festive and intimate at once. A verified decorator sets it up in about an hour. Baby shower decoration in Delhi starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Delhi",
       homeParagraphs: [
         "Larger homes in south Delhi or Rohini work beautifully for baby showers with extended family — we can dress the full living room with a backdrop, garland, styled table and entrance decoration.",
@@ -80,10 +80,10 @@ export const babyShowerDecoration = {
     },
     noida: {
       city: "Noida", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Noida, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Noida from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups across Sectors 50, 137 and Greater Noida.",
+      title: "Baby Shower Decoration in Noida, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Noida from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups across Sectors 50, 137 and Greater Noida.",
       heading: "Baby Shower Decoration in Noida",
-      intro: "Baby showers in Noida society flats are among our favourite setups — the interiors are spacious enough for a full backdrop, balloon garland and styled gift table, and the whole look comes together beautifully in about an hour. A verified decorator arrives, coordinates the gate pass in advance, and has the room ready before the guests arrive. Baby shower decoration in Noida starts at Rs 1,499.",
+      intro: "Baby showers in Noida society flats are among our favourite setups — the interiors are spacious enough for a full backdrop, balloon garland and styled gift table, and the whole look comes together beautifully in about an hour. A verified decorator arrives, coordinates the gate pass in advance, and has the room ready before the guests arrive. Baby shower decoration in Noida starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Noida",
       homeParagraphs: [
         "Society party terraces in Noida are a great venue for baby showers with a larger guest list. We set up the backdrop, balloon garland and styled seating for the mother-to-be.",
@@ -99,10 +99,10 @@ export const babyShowerDecoration = {
     },
     gurugram: {
       city: "Gurugram", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Gurugram, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Gurugram from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups in DLF, Golf Course Road and Sohna Road.",
+      title: "Baby Shower Decoration in Gurugram, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Gurugram from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups in DLF, Golf Course Road and Sohna Road.",
       heading: "Baby Shower Decoration in Gurugram",
-      intro: "Gurugram baby showers are stylish affairs, and the decoration reflects that. A personalised backdrop for the mother-to-be, pampas grass, soft balloon garlands and fairy lights make the living room look like a curated event. A verified decorator sets it up in about an hour, handles the society gate pass, and leaves the space ready. Baby shower decoration in Gurugram starts at Rs 1,499.",
+      intro: "Gurugram baby showers are stylish affairs, and the decoration reflects that. A personalised backdrop for the mother-to-be, pampas grass, soft balloon garlands and fairy lights make the living room look like a curated event. A verified decorator sets it up in about an hour, handles the society gate pass, and leaves the space ready. Baby shower decoration in Gurugram starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Gurugram",
       homeParagraphs: [
         "DLF and Golf Course Road flats have high ceilings and large living rooms that allow a full styled setup — a backdrop, a balloon ceiling installation and a styled gift table with flowers.",
@@ -118,10 +118,10 @@ export const babyShowerDecoration = {
     },
     ghaziabad: {
       city: "Ghaziabad", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Ghaziabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Ghaziabad from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups in Indirapuram, Vaishali and Raj Nagar.",
+      title: "Baby Shower Decoration in Ghaziabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Ghaziabad from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups in Indirapuram, Vaishali and Raj Nagar.",
       heading: "Baby Shower Decoration in Ghaziabad",
-      intro: "Baby showers in Ghaziabad are warm family celebrations, and the decoration is how the mother-to-be knows the whole family is showing up for her. A soft pastel backdrop, balloon garland, gift table and fairy lights in the living room or community hall make the event feel festive and personal. A verified decorator arrives, handles the gate pass, and sets it up in about an hour. Baby shower decoration in Ghaziabad starts at Rs 1,499.",
+      intro: "Baby showers in Ghaziabad are warm family celebrations, and the decoration is how the mother-to-be knows the whole family is showing up for her. A soft pastel backdrop, balloon garland, gift table and fairy lights in the living room or community hall make the event feel festive and personal. A verified decorator arrives, handles the gate pass, and sets it up in about an hour. Baby shower decoration in Ghaziabad starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Ghaziabad",
       homeParagraphs: [
         "Community halls in Indirapuram and Vaishali societies are perfect for larger baby showers with family. We set up the full backdrop, balloon garland and styled seating for the mother-to-be.",
@@ -137,10 +137,10 @@ export const babyShowerDecoration = {
     },
     faridabad: {
       city: "Faridabad", category: "Baby Shower Decoration",
-      title: "Baby Shower Decoration in Faridabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Baby shower decoration in Faridabad from Rs 1,499. Pastel themes, Oh Baby backdrops and mom-to-be setups across old sectors, NIT and Greater Faridabad.",
+      title: "Baby Shower Decoration in Faridabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Baby shower decoration in Faridabad from Rs 1,599. Pastel themes, Oh Baby backdrops and mom-to-be setups across old sectors, NIT and Greater Faridabad.",
       heading: "Baby Shower Decoration in Faridabad",
-      intro: "Faridabad baby showers bring family together, and the decoration is the first thing everyone sees when they walk in. A personalised Oh Baby backdrop, soft balloon clusters, a gift table and fairy lights make the living room feel warm and celebratory. A verified decorator sets it up in about an hour. Baby shower decoration in Faridabad starts at Rs 1,499.",
+      intro: "Faridabad baby showers bring family together, and the decoration is the first thing everyone sees when they walk in. A personalised Oh Baby backdrop, soft balloon clusters, a gift table and fairy lights make the living room feel warm and celebratory. A verified decorator sets it up in about an hour. Baby shower decoration in Faridabad starts at Rs 1,599.",
       homeHeading: "Baby shower setups at home in Faridabad",
       homeParagraphs: [
         "Builder floors and independent houses in the old sectors often have a large drawing room that works beautifully for a baby shower with family — full backdrop, balloon garland and a styled seating area for the mother-to-be.",

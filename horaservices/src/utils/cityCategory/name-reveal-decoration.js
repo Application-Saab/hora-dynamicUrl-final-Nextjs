@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Name reveal decoration in Mumbai is for the moment the baby's name is announced to the family for the first time. A personalised backdrop styled with a Question Mark or We Have a Name board, balloon clusters, flowers and fairy lights — and then the big reveal. A verified decorator sets it up in about an hour. Name reveal decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Name reveal decoration in Bangalore sets up the baby's name announcement moment with a personalised backdrop, balloon clusters, flowers and fairy lights. The reveal element can be a confetti balloon pop, a drape pull or a board flip. A verified decorator sets it up at the venue. Name reveal decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Name reveal decoration in Hyderabad marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. The reveal element can be customised — a balloon pop, a drape pull or a board flip. Name reveal decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Name reveal decoration in Delhi sets up the baby's name announcement with a personalised backdrop, balloon clusters, flowers and fairy lights. The reveal element is customised to your preference. Name reveal decoration in Delhi starts at Rs 1,499.",
-  noida: "Name reveal decoration in Noida marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. A verified decorator coordinates the gate pass and sets it up at the venue. Name reveal decoration in Noida starts at Rs 1,499.",
-  gurugram: "Name reveal decoration in Gurugram sets up the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. The reveal element is customised to your preference. Name reveal decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Name reveal decoration in Ghaziabad marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. A verified decorator handles the gate pass and the setup. Name reveal decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Name reveal decoration in Faridabad sets up the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. Name reveal decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Name reveal decoration in Mumbai is for the moment the baby's name is announced to the family for the first time. A personalised backdrop styled with a Question Mark or We Have a Name board, balloon clusters, flowers and fairy lights — and then the big reveal. A verified decorator sets it up in about an hour. Name reveal decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Name reveal decoration in Bangalore sets up the baby's name announcement moment with a personalised backdrop, balloon clusters, flowers and fairy lights. The reveal element can be a confetti balloon pop, a drape pull or a board flip. A verified decorator sets it up at the venue. Name reveal decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Name reveal decoration in Hyderabad marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. The reveal element can be customised — a balloon pop, a drape pull or a board flip. Name reveal decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Name reveal decoration in Delhi sets up the baby's name announcement with a personalised backdrop, balloon clusters, flowers and fairy lights. The reveal element is customised to your preference. Name reveal decoration in Delhi starts at Rs 1,599.",
+  noida: "Name reveal decoration in Noida marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. A verified decorator coordinates the gate pass and sets it up at the venue. Name reveal decoration in Noida starts at Rs 1,599.",
+  gurugram: "Name reveal decoration in Gurugram sets up the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. The reveal element is customised to your preference. Name reveal decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Name reveal decoration in Ghaziabad marks the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. A verified decorator handles the gate pass and the setup. Name reveal decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Name reveal decoration in Faridabad sets up the baby's name announcement with a personalised backdrop, balloon clusters and fairy lights. Name reveal decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const nameRevealDecoration = {
   "name-reveal-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Name Reveal Decoration",
-    title: `Name Reveal Decoration in ${cityNames[city]}, Baby Name Announcement Setups from Rs 1,499 | HORA`,
-    metaDescription: `Name reveal decoration in ${cityNames[city]} from Rs 1,499. Personalised backdrops, balloon clusters and reveal moments for baby name announcement ceremonies.`,
+    title: `Name Reveal Decoration in ${cityNames[city]}, Baby Name Announcement Setups from Rs 1,599 | HORA`,
+    metaDescription: `Name reveal decoration in ${cityNames[city]} from Rs 1,599. Personalised backdrops, balloon clusters and reveal moments for baby name announcement ceremonies.`,
     heading: `Name Reveal Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Name reveal setups in ${cityNames[city]}`,

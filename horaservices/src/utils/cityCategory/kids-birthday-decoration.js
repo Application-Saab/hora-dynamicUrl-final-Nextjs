@@ -4,10 +4,10 @@ export const kidsBirthdayDecoration = {
   "kids-birthday-decoration": {
     mumbai: {
       city: "Mumbai", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Mumbai, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Mumbai from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes at home or the society hall across Andheri, Powai and Navi Mumbai.",
+      title: "Kids Birthday Decoration in Mumbai, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Mumbai from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes at home or the society hall across Andheri, Powai and Navi Mumbai.",
       heading: "Kids Birthday Decoration in Mumbai",
-      intro: "Kids remember the room, not the cost. A Cocomelon wall or a Unicorn balloon arch in the living room becomes the photo everyone shares, and the birthday child talks about it for months. A verified decorator comes to your Mumbai home or society hall with the full theme, puts it together in about an hour, and leaves the room ready for the party. Kids birthday decoration in Mumbai starts at Rs 1,499, with same-day slots and popular themes like Frozen, superhero, Unicorn, Cocomelon and first birthday setups.",
+      intro: "Kids remember the room, not the cost. A Cocomelon wall or a Unicorn balloon arch in the living room becomes the photo everyone shares, and the birthday child talks about it for months. A verified decorator comes to your Mumbai home or society hall with the full theme, puts it together in about an hour, and leaves the room ready for the party. Kids birthday decoration in Mumbai starts at Rs 1,599, with same-day slots and popular themes like Frozen, superhero, Unicorn, Cocomelon and first birthday setups.",
       homeHeading: "Kids birthday themes at home in Mumbai",
       homeParagraphs: [
         "Society halls and clubhouses in Mumbai are the most popular venue for kids parties when there are more than ten children. We set up the theme wall, birthday table, balloon arch and ceiling clusters to match, and the photos look like you hired a studio.",
@@ -23,10 +23,10 @@ export const kidsBirthdayDecoration = {
     },
     bangalore: {
       city: "Bangalore", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Bangalore, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Bangalore from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in Whitefield, Koramangala and HSR.",
+      title: "Kids Birthday Decoration in Bangalore, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Bangalore from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in Whitefield, Koramangala and HSR.",
       heading: "Kids Birthday Decoration in Bangalore",
-      intro: "Bangalore kids birthday parties are colourful productions, and the theme decoration is what pulls it together. From a Cocomelon setup for a toddler to a superhero backdrop for an older child, a verified decorator brings the full theme to your home or apartment clubhouse in about an hour. Kids birthday decoration in Bangalore starts at Rs 1,499, with popular themes, same-day slots and first birthday setups.",
+      intro: "Bangalore kids birthday parties are colourful productions, and the theme decoration is what pulls it together. From a Cocomelon setup for a toddler to a superhero backdrop for an older child, a verified decorator brings the full theme to your home or apartment clubhouse in about an hour. Kids birthday decoration in Bangalore starts at Rs 1,599, with popular themes, same-day slots and first birthday setups.",
       homeHeading: "Kids birthday themes at home in Bangalore",
       homeParagraphs: [
         "Bangalore's apartment communities often have a party room or clubhouse that parents book for a bigger crowd. We fill the space with a themed backdrop, a balloon arch, ceiling clusters and the birthday table, and it photographs like a professional setup.",
@@ -42,10 +42,10 @@ export const kidsBirthdayDecoration = {
     },
     hyderabad: {
       city: "Hyderabad", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Hyderabad, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Hyderabad from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in Gachibowli, HITEC City and Banjara Hills.",
+      title: "Kids Birthday Decoration in Hyderabad, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Hyderabad from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in Gachibowli, HITEC City and Banjara Hills.",
       heading: "Kids Birthday Decoration in Hyderabad",
-      intro: "Kids birthday parties in Hyderabad are full events, and the decoration sets the mood from the moment the children walk in. A Frozen backdrop, a superhero arch or a Cocomelon-themed cake table turns the living room into a party zone. A verified decorator arrives, sets the theme up in about an hour, and leaves the room ready. Kids birthday decoration in Hyderabad starts at Rs 1,499, with same-day slots and popular themes.",
+      intro: "Kids birthday parties in Hyderabad are full events, and the decoration sets the mood from the moment the children walk in. A Frozen backdrop, a superhero arch or a Cocomelon-themed cake table turns the living room into a party zone. A verified decorator arrives, sets the theme up in about an hour, and leaves the room ready. Kids birthday decoration in Hyderabad starts at Rs 1,599, with same-day slots and popular themes.",
       homeHeading: "Kids birthday themes at home in Hyderabad",
       homeParagraphs: [
         "Hyderabad kids parties often expand to include extended family, and for a larger crowd the society function room or a living room in a villa in Gachibowli or Jubilee Hills gives us space to set up a full themed environment.",
@@ -61,10 +61,10 @@ export const kidsBirthdayDecoration = {
     },
     delhi: {
       city: "Delhi", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Delhi, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Delhi from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across South Delhi, Dwarka and Rohini.",
+      title: "Kids Birthday Decoration in Delhi, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Delhi from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across South Delhi, Dwarka and Rohini.",
       heading: "Kids Birthday Decoration in Delhi",
-      intro: "Delhi kids birthday parties tend to go big, and the decoration needs to match. A full Cocomelon setup or a superhero arch in the living room or a terrace turns the party into something the children remember for years. A verified decorator arrives with the full theme, puts it together in about an hour, and the birthday child walks in to exactly what they asked for. Kids birthday decoration in Delhi starts at Rs 1,499 with popular themes and same-day slots.",
+      intro: "Delhi kids birthday parties tend to go big, and the decoration needs to match. A full Cocomelon setup or a superhero arch in the living room or a terrace turns the party into something the children remember for years. A verified decorator arrives with the full theme, puts it together in about an hour, and the birthday child walks in to exactly what they asked for. Kids birthday decoration in Delhi starts at Rs 1,599 with popular themes and same-day slots.",
       homeHeading: "Kids birthday themes at home in Delhi",
       homeParagraphs: [
         "Large flats and independent houses in south Delhi and Rohini give us room to build a proper themed environment — a full backdrop, balloon arch, character cutouts and ceiling clusters.",
@@ -80,10 +80,10 @@ export const kidsBirthdayDecoration = {
     },
     noida: {
       city: "Noida", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Noida, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Noida from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across Sectors 50, 137 and Greater Noida.",
+      title: "Kids Birthday Decoration in Noida, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Noida from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across Sectors 50, 137 and Greater Noida.",
       heading: "Kids Birthday Decoration in Noida",
-      intro: "Kids birthday parties in Noida society flats look spectacular when the theme runs from the door to the cake table. A Unicorn arch, a Frozen backdrop or a superhero setup — a verified decorator brings the whole theme to your home, sets it up in about an hour, and the party is ready. Kids birthday decoration in Noida starts at Rs 1,499 with popular themes, society setups and first birthday packages.",
+      intro: "Kids birthday parties in Noida society flats look spectacular when the theme runs from the door to the cake table. A Unicorn arch, a Frozen backdrop or a superhero setup — a verified decorator brings the whole theme to your home, sets it up in about an hour, and the party is ready. Kids birthday decoration in Noida starts at Rs 1,599 with popular themes, society setups and first birthday packages.",
       homeHeading: "Kids birthday themes at home in Noida",
       homeParagraphs: [
         "Noida societies often have a party terrace or community hall that families book for kids parties with more children. We set up the full themed backdrop, balloon arch and cake table to match the space.",
@@ -99,10 +99,10 @@ export const kidsBirthdayDecoration = {
     },
     gurugram: {
       city: "Gurugram", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Gurugram, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Gurugram from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in DLF, Golf Course Road and Sohna Road.",
+      title: "Kids Birthday Decoration in Gurugram, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Gurugram from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes in DLF, Golf Course Road and Sohna Road.",
       heading: "Kids Birthday Decoration in Gurugram",
-      intro: "Gurugram kids birthday parties happen in apartments, society halls and occasionally at a nearby venue, and the theme decoration is what ties the whole event together. From a first birthday smash-cake table to a full superhero setup for a five-year-old's party, a verified decorator brings the full theme to your door, builds it in about an hour, and handles the society gate pass so nothing is delayed. Kids birthday decoration in Gurugram starts at Rs 1,499.",
+      intro: "Gurugram kids birthday parties happen in apartments, society halls and occasionally at a nearby venue, and the theme decoration is what ties the whole event together. From a first birthday smash-cake table to a full superhero setup for a five-year-old's party, a verified decorator brings the full theme to your door, builds it in about an hour, and handles the society gate pass so nothing is delayed. Kids birthday decoration in Gurugram starts at Rs 1,599.",
       homeHeading: "Kids birthday themes at home in Gurugram",
       homeParagraphs: [
         "High-ceiling DLF flats and Golf Course Road apartments make an impressive backdrop for a full themed setup — a balloon arch, a character wall and floating ceiling clusters photograph beautifully in these spaces.",
@@ -118,10 +118,10 @@ export const kidsBirthdayDecoration = {
     },
     ghaziabad: {
       city: "Ghaziabad", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Ghaziabad, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Ghaziabad from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across Indirapuram, Vaishali and Raj Nagar.",
+      title: "Kids Birthday Decoration in Ghaziabad, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Ghaziabad from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across Indirapuram, Vaishali and Raj Nagar.",
       heading: "Kids Birthday Decoration in Ghaziabad",
-      intro: "Kids birthday parties in Ghaziabad are proper family affairs, and the decoration is the first thing everyone notices when they walk in. A Cocomelon setup, a princess backdrop or a superhero arch in the society hall or living room makes the whole event feel like a production. A verified decorator arrives with the full theme, builds it in about an hour, and handles the gate pass so you are not chasing that on the morning of the party. Kids birthday decoration in Ghaziabad starts at Rs 1,499.",
+      intro: "Kids birthday parties in Ghaziabad are proper family affairs, and the decoration is the first thing everyone notices when they walk in. A Cocomelon setup, a princess backdrop or a superhero arch in the society hall or living room makes the whole event feel like a production. A verified decorator arrives with the full theme, builds it in about an hour, and handles the gate pass so you are not chasing that on the morning of the party. Kids birthday decoration in Ghaziabad starts at Rs 1,599.",
       homeHeading: "Kids birthday themes at home in Ghaziabad",
       homeParagraphs: [
         "Community halls in Indirapuram and Vaishali societies are the top pick for bigger kids parties here. We fill the hall with a themed backdrop, balloon arch, cake table and ceiling clusters.",
@@ -137,10 +137,10 @@ export const kidsBirthdayDecoration = {
     },
     faridabad: {
       city: "Faridabad", category: "Kids Birthday Decoration",
-      title: "Kids Birthday Decoration in Faridabad, Themes from Rs 1,499 | HORA",
-      metaDescription: "Kids birthday decoration in Faridabad from Rs 1,499. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across old sectors, NIT and Greater Faridabad.",
+      title: "Kids Birthday Decoration in Faridabad, Themes from Rs 1,599 | HORA",
+      metaDescription: "Kids birthday decoration in Faridabad from Rs 1,599. Cocomelon, Unicorn, Frozen, superhero and first birthday themes across old sectors, NIT and Greater Faridabad.",
       heading: "Kids Birthday Decoration in Faridabad",
-      intro: "Kids birthday parties in Faridabad are large, warm family gatherings, and the theme decoration makes the room feel festive from the moment the first guest arrives. A Frozen backdrop, a superhero setup or a Cocomelon theme — a verified decorator brings the full theme to your home or society hall, sets it up in about an hour, and leaves the room ready. Kids birthday decoration in Faridabad starts at Rs 1,499.",
+      intro: "Kids birthday parties in Faridabad are large, warm family gatherings, and the theme decoration makes the room feel festive from the moment the first guest arrives. A Frozen backdrop, a superhero setup or a Cocomelon theme — a verified decorator brings the full theme to your home or society hall, sets it up in about an hour, and leaves the room ready. Kids birthday decoration in Faridabad starts at Rs 1,599.",
       homeHeading: "Kids birthday themes at home in Faridabad",
       homeParagraphs: [
         "Builder floors and independent houses in the old sectors often have a larger drawing room or a terrace where a full themed setup with an arch and backdrop looks spectacular for a kids party.",

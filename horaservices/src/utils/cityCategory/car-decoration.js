@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Car decoration in Mumbai is most commonly done for weddings — the bride and groom's car dressed with fresh flowers, ribbons and a just-married sign — but we also decorate cars for anniversaries, birthdays and honeymoon departures. A verified decorator sets up at your venue or parking area. Car decoration in Mumbai starts at Rs 799.",
-  bangalore: "Car decoration in Bangalore covers wedding cars, anniversary surprises and honeymoon departures. Fresh marigold or rose garlands, ribbons and a just-married board are the classic look; we can also do full floral car decoration for premium wedding setups. A verified decorator sets up at your venue or parking location. Car decoration in Bangalore starts at Rs 799.",
-  hyderabad: "Car decoration in Hyderabad is most popular for wedding cars and honeymoon departures. Fresh flower garlands, ribbons and a personalised signboard make the car look festive and photograph beautifully. A verified decorator sets up at the wedding venue or parking area in Hyderabad. Car decoration starts at Rs 799.",
-  delhi: "Car decoration in Delhi covers weddings, anniversaries and special departures. Fresh flowers, ribbons, a just-married sign and balloon clusters are the classic elements. We set up at your Delhi venue or parking area. Car decoration starts at Rs 799.",
-  noida: "Car decoration in Noida is popular for weddings, anniversary surprises and honeymoon departures. Fresh flowers, ribbons and a personalised board make the car look festive and celebratory. A verified decorator sets up at the venue or the parking area in Noida. Car decoration starts at Rs 799.",
-  gurugram: "Car decoration in Gurugram covers wedding cars, anniversary surprises and honeymoon departures. Fresh flowers, ribbons and a personalised signboard are the standard look; premium floral car decoration is also available for luxury vehicles. A verified decorator sets up at your venue. Car decoration in Gurugram starts at Rs 799.",
-  ghaziabad: "Car decoration in Ghaziabad is most common for weddings and anniversary surprises. Fresh flower garlands, ribbons and a just-married sign make the car look festive and celebratory. A verified decorator sets up at the venue or parking area. Car decoration in Ghaziabad starts at Rs 799.",
-  faridabad: "Car decoration in Faridabad covers weddings, anniversaries and special departures. Fresh flowers, ribbons and a personalised board are the classic look for a wedding or anniversary car. A verified decorator sets up at the venue. Car decoration in Faridabad starts at Rs 799.",
+  mumbai: "Car decoration in Mumbai is most commonly done for weddings — the bride and groom's car dressed with fresh flowers, ribbons and a just-married sign — but we also decorate cars for anniversaries, birthdays and honeymoon departures. A verified decorator sets up at your venue or parking area. Car decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Car decoration in Bangalore covers wedding cars, anniversary surprises and honeymoon departures. Fresh marigold or rose garlands, ribbons and a just-married board are the classic look; we can also do full floral car decoration for premium wedding setups. A verified decorator sets up at your venue or parking location. Car decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Car decoration in Hyderabad is most popular for wedding cars and honeymoon departures. Fresh flower garlands, ribbons and a personalised signboard make the car look festive and photograph beautifully. A verified decorator sets up at the wedding venue or parking area in Hyderabad. Car decoration starts at Rs 1,599.",
+  delhi: "Car decoration in Delhi covers weddings, anniversaries and special departures. Fresh flowers, ribbons, a just-married sign and balloon clusters are the classic elements. We set up at your Delhi venue or parking area. Car decoration starts at Rs 1,599.",
+  noida: "Car decoration in Noida is popular for weddings, anniversary surprises and honeymoon departures. Fresh flowers, ribbons and a personalised board make the car look festive and celebratory. A verified decorator sets up at the venue or the parking area in Noida. Car decoration starts at Rs 1,599.",
+  gurugram: "Car decoration in Gurugram covers wedding cars, anniversary surprises and honeymoon departures. Fresh flowers, ribbons and a personalised signboard are the standard look; premium floral car decoration is also available for luxury vehicles. A verified decorator sets up at your venue. Car decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Car decoration in Ghaziabad is most common for weddings and anniversary surprises. Fresh flower garlands, ribbons and a just-married sign make the car look festive and celebratory. A verified decorator sets up at the venue or parking area. Car decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Car decoration in Faridabad covers weddings, anniversaries and special departures. Fresh flowers, ribbons and a personalised board are the classic look for a wedding or anniversary car. A verified decorator sets up at the venue. Car decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const carDecoration = {
   "car-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Car Decoration",
-    title: `Car Decoration in ${cityNames[city]}, Wedding Car Setups from Rs 799 | HORA`,
-    metaDescription: `Car decoration in ${cityNames[city]} from Rs 799. Wedding car decoration with fresh flowers, ribbons and personalised signboards.`,
+    title: `Car Decoration in ${cityNames[city]}, Wedding Car Setups from Rs 1,599 | HORA`,
+    metaDescription: `Car decoration in ${cityNames[city]} from Rs 1,599. Wedding car decoration with fresh flowers, ribbons and personalised signboards.`,
     heading: `Car Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Car decoration setups in ${cityNames[city]}`,

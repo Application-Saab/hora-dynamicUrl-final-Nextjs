@@ -565,7 +565,7 @@ export const getThemeFaqs = (themeValue, catValue, city) => {
     },
     {
       question: `How much does ${label} decoration cost${where}?`,
-      answer: `${label} setups${where} start from around Rs 1,499 for a compact single-wall design, with the larger backdrops and arch-led setups typically landing between Rs 2,500 and Rs 9,000. What moves the price is the balloon count, whether the design uses chrome and foil balloons or plain latex, and the extras you add such as a lit name board or fresh flowers. Every price shown on the designs below is final and includes the setup — nothing is added on the day.`,
+      answer: `${label} setups${where} start from around Rs 1,599 for a compact single-wall design, with the larger backdrops and arch-led setups typically landing between Rs 2,500 and Rs 9,000. What moves the price is the balloon count, whether the design uses chrome and foil balloons or plain latex, and the extras you add such as a lit name board or fresh flowers. Every price shown on the designs below is final and includes the setup — nothing is added on the day.`,
     },
     {
       question: `Can I customise the ${label} setup${where}?`,

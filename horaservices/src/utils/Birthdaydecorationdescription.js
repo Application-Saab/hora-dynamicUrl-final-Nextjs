@@ -4,7 +4,7 @@ export const birthdayDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "The best birthdays happen at home now, and the setup is what turns an ordinary living room into the party. That's the bit we handle for you. You pick a design, a verified decorator arrives with the balloons, the backdrop, the foil name and number, and the lights, builds it all in about an hour, and clears it away once the cake's been cut. Setups start at Rs 1,499, the themes cover every age, and in most areas you can book for the same day. A first birthday, a surprise for your partner, a milestone number for a parent, you choose the look and we take care of the rest.",
+        text: "The best birthdays happen at home now, and the setup is what turns an ordinary living room into the party. That's the bit we handle for you. You pick a design, a verified decorator arrives with the balloons, the backdrop, the foil name and number, and the lights, builds it all in about an hour, and clears it away once the cake's been cut. Setups start at Rs 1,599, the themes cover every age, and in most areas you can book for the same day. A first birthday, a surprise for your partner, a milestone number for a parent, you choose the look and we take care of the rest.",
       },
     ],
   },
@@ -58,7 +58,7 @@ export const birthdayDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A birthday doesn't need a big production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour balloon wall, a foil Happy Birthday banner, fairy lights and a tidy cake-table corner. These are sized for regular apartment living rooms, and they're a favourite for quiet family birthdays and last-minute plans where the gesture matters more than the scale.",
+        text: "A birthday doesn't need a big production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour balloon wall, a foil Happy Birthday banner, fairy lights and a tidy cake-table corner. These are sized for regular apartment living rooms, and they're a favourite for quiet family birthdays and last-minute plans where the gesture matters more than the scale.",
       },
     ],
   },
@@ -94,13 +94,13 @@ export const birthdayDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk numbers plainly. Birthday decoration at home starts at Rs 1,499. A simple balloon wall with a banner sits between Rs 1,499 and Rs 2,499, a themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000, and premium work with a ring backdrop, a lit name board or fresh flowers goes from Rs 5,000 upward. Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the add-ons you choose, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+        text: "Let's talk numbers plainly. Birthday decoration at home starts at Rs 1,599. A simple balloon wall with a banner sits between Rs 1,599 and Rs 2,499, a themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000, and premium work with a ring backdrop, a lit name board or fresh flowers goes from Rs 1,599 upward. Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the add-ons you choose, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple, under Rs 2,000", "Rs 1,499 to Rs 1,999"],
+          ["Simple, under Rs 2,000", "Rs 1,599 to Rs 1,999"],
           ["Standard themed", "Rs 2,000 to Rs 3,499"],
           ["With fairy lights", "Rs 2,000 to Rs 4,499"],
           ["Kids theme and character", "Rs 2,499 to Rs 8,999"],
@@ -123,7 +123,7 @@ export const birthdayDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, an on-time setup and a full cleanup, and real photographs from actual birthday setups rather than stock images. Thousands of birthdays set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, an on-time setup and a full cleanup, and real photographs from actual birthday setups rather than stock images. Thousands of birthdays set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
       },
     ],
   },

@@ -4,7 +4,7 @@ export const welcomeBabyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Bringing your baby home for the first time is a moment you will never forget, and a warm welcome waiting at the door makes it even sweeter. That's what a welcome baby setup is for, a decorated entrance, a soft backdrop with the baby's name, and a gentle, photo-ready corner for those first pictures at home. We take care of all of it for you, so a tired new mother walks in to something lovely rather than an empty room. You pick a look, a verified decorator arrives and sets it up while you're still at the hospital or on the way, and it's ready the moment you reach home. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+        text: "Bringing your baby home for the first time is a moment you will never forget, and a warm welcome waiting at the door makes it even sweeter. That's what a welcome baby setup is for, a decorated entrance, a soft backdrop with the baby's name, and a gentle, photo-ready corner for those first pictures at home. We take care of all of it for you, so a tired new mother walks in to something lovely rather than an empty room. You pick a look, a verified decorator arrives and sets it up while you're still at the hospital or on the way, and it's ready the moment you reach home. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const welcomeBabyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A homecoming doesn't need a grand setup to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon wall with the baby's name, a welcomed doorway, and warm fairy lights. These are sized for a regular apartment and are a favourite for a quiet, gentle homecoming with only close family, where the warmth of the moment matters more than the scale.",
+        text: "A homecoming doesn't need a grand setup to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon wall with the baby's name, a welcomed doorway, and warm fairy lights. These are sized for a regular apartment and are a favourite for a quiet, gentle homecoming with only close family, where the warmth of the moment matters more than the scale.",
       },
     ],
   },
@@ -103,13 +103,13 @@ export const welcomeBabyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk numbers plainly. Welcome baby decoration starts at Rs 1,499 for a simple pastel balloon wall. A themed setup with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral entrance and room decoration goes from Rs 5,000 upward. Three things move the price: whether you choose balloons or fresh flowers, since flowers cost more, how much you decorate, the entrance alone or the entrance, wall and room, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+        text: "Let's talk numbers plainly. Welcome baby decoration starts at Rs 1,599 for a simple pastel balloon wall. A themed setup with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral entrance and room decoration goes from Rs 1,599 upward. Three things move the price: whether you choose balloons or fresh flowers, since flowers cost more, how much you decorate, the entrance alone or the entrance, wall and room, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple pastel balloon wall", "Rs 1,499 to Rs 2,499"],
+          ["Simple pastel balloon wall", "Rs 1,599 to Rs 2,499"],
           ["Themed with entrance and name", "Rs 2,500 to Rs 4,999"],
           ["With fresh flowers", "Rs 3,500 and above"],
           ["Premium floral, entrance and room", "Rs 6,000 and above"],
@@ -131,7 +131,7 @@ export const welcomeBabyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, quiet coordination for a surprise homecoming, an on-time setup that's ready before you reach home, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, quiet coordination for a surprise homecoming, an on-time setup that's ready before you reach home, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
       },
     ],
   },

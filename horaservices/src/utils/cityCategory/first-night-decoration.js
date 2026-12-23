@@ -53,8 +53,8 @@ const cityFaqs = {
 export const firstNightDecoration = {
   "first-night-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "First Night Decoration",
-    title: `First Night Decoration in ${cityNames[city]}, Romantic Setups from Rs 1,499 | HORA`,
-    metaDescription: `First night decoration in ${cityNames[city]} from Rs 1,499. Romantic rose petal, flower canopy and candle setups in hotels and homes.`,
+    title: `First Night Decoration in ${cityNames[city]}, Romantic Setups from Rs 1,599 | HORA`,
+    metaDescription: `First night decoration in ${cityNames[city]} from Rs 1,599. Romantic rose petal, flower canopy and candle setups in hotels and homes.`,
     heading: `First Night Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `First night setups in ${cityNames[city]}`,

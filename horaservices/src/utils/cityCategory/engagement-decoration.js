@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Engagement decoration in Mumbai sets up the ring ceremony with everything it deserves — a personalised couple backdrop, rose petals, floral arches, fairy lights, balloon clusters and a styled ring exchange table. We set up in banquet halls, hotel lawns and home spaces across the city. Engagement decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Engagement decoration in Bangalore covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights, floral arches and a styled ring exchange table. We set up in hotel banquets, lawns and home spaces. Engagement decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Engagement decoration in Hyderabad sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights, balloon clusters and a styled ring exchange table. We decorate in hotel banquets, function halls and homes. Engagement decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Engagement decoration in Delhi covers the ring ceremony setup — a personalised couple backdrop, rose petals, floral arches, fairy lights and a styled ring exchange table. We set up in farmhouses, hotel banquets and home spaces. Engagement decoration in Delhi starts at Rs 1,499.",
-  noida: "Engagement decoration in Noida sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights, balloon clusters and a styled ring exchange table. We coordinate the gate pass and set up in hotel banquets and society party halls. Engagement decoration in Noida starts at Rs 1,499.",
-  gurugram: "Engagement decoration in Gurugram covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights, floral arches and a styled ring exchange table in hotel banquets and home spaces. Engagement decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Engagement decoration in Ghaziabad sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights and a styled ring exchange table. We set up in banquet halls and home spaces. Engagement decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Engagement decoration in Faridabad covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights and a styled ring exchange table. We set up in banquet halls and home spaces. Engagement decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Engagement decoration in Mumbai sets up the ring ceremony with everything it deserves — a personalised couple backdrop, rose petals, floral arches, fairy lights, balloon clusters and a styled ring exchange table. We set up in banquet halls, hotel lawns and home spaces across the city. Engagement decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Engagement decoration in Bangalore covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights, floral arches and a styled ring exchange table. We set up in hotel banquets, lawns and home spaces. Engagement decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Engagement decoration in Hyderabad sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights, balloon clusters and a styled ring exchange table. We decorate in hotel banquets, function halls and homes. Engagement decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Engagement decoration in Delhi covers the ring ceremony setup — a personalised couple backdrop, rose petals, floral arches, fairy lights and a styled ring exchange table. We set up in farmhouses, hotel banquets and home spaces. Engagement decoration in Delhi starts at Rs 1,599.",
+  noida: "Engagement decoration in Noida sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights, balloon clusters and a styled ring exchange table. We coordinate the gate pass and set up in hotel banquets and society party halls. Engagement decoration in Noida starts at Rs 1,599.",
+  gurugram: "Engagement decoration in Gurugram covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights, floral arches and a styled ring exchange table in hotel banquets and home spaces. Engagement decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Engagement decoration in Ghaziabad sets up the ring ceremony with a personalised couple backdrop, rose petals, fairy lights and a styled ring exchange table. We set up in banquet halls and home spaces. Engagement decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Engagement decoration in Faridabad covers the ring ceremony setup — a personalised couple backdrop, rose petals, fairy lights and a styled ring exchange table. We set up in banquet halls and home spaces. Engagement decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const engagementDecoration = {
   "engagement-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Engagement Decoration",
-    title: `Engagement Decoration in ${cityNames[city]}, Ring Ceremony Setups from Rs 1,499 | HORA`,
-    metaDescription: `Engagement decoration in ${cityNames[city]} from Rs 1,499. Personalised couple backdrops, floral arches and ring exchange table setups for engagement ceremonies.`,
+    title: `Engagement Decoration in ${cityNames[city]}, Ring Ceremony Setups from Rs 1,599 | HORA`,
+    metaDescription: `Engagement decoration in ${cityNames[city]} from Rs 1,599. Personalised couple backdrops, floral arches and ring exchange table setups for engagement ceremonies.`,
     heading: `Engagement Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Engagement ceremony setups in ${cityNames[city]}`,

@@ -4,7 +4,7 @@ export const DEFAULT_CATEGORY_SLUG = "balloon-decoration";
 
 // Category ke hisaab se alag content. Wedding ka price/reviews yahan set kar lena.
 export const CATEGORY_CONFIG = {
-  "balloon-decoration": { startingPrice: 999 },
+  "balloon-decoration": { startingPrice: 1599 },
   wedding: { startingPrice: null }, // null = "starting at" line nahi dikhegi
 };
 

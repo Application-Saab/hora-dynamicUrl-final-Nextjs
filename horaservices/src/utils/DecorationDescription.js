@@ -29,7 +29,7 @@ export const decorationCityDescription = [
         headers: ["", "Doing it yourself", "Booking with HORA"],
         rows: [
           ["Time on the day", "2 to 3 hours to inflate and arrange", "60 to 90 minutes, handled for you"],
-          ["Real cost", "Balloons, pump, tape, lights, banner add up", "Fixed from Rs 1,499, all included"],
+          ["Real cost", "Balloons, pump, tape, lights, banner add up", "Fixed from Rs 1,599, all included"],
           ["The finish", "Depends on your practice", "Balanced proportions and colour, done daily"],
           ["After the party", "You clear it away", "We clear it away"],
         ],
@@ -55,13 +55,13 @@ export const decorationCityDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk about money plainly, because this is where the local market usually lets people down. Balloon decoration at home starts at Rs 1,499. A simple two-colour wall with a banner sits between Rs 1,499 and Rs 2,499. A themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000. And premium work, with a ring frame, a lit name board, fresh flowers or custom printing, goes from Rs 5,000 upward.Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the extras you choose to add, and your city. Whatever you see at booking is exactly what you pay, with no extra fee and nothing added on at the door.",
+        text: "Let's talk about money plainly, because this is where the local market usually lets people down. Balloon decoration at home starts at Rs 1,599. A simple two-colour wall with a banner sits between Rs 1,599 and Rs 2,499. A themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000. And premium work, with a ring frame, a lit name board, fresh flowers or custom printing, goes from Rs 1,599 upward.Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the extras you choose to add, and your city. Whatever you see at booking is exactly what you pay, with no extra fee and nothing added on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple, under Rs 2,000", "Rs 1,499 to Rs 1,999"],
+          ["Simple, under Rs 2,000", "Rs 1,599 to Rs 1,999"],
           ["Standard themed", "Rs 2,000 to Rs 3,499"],
           ["With fairy lights", "Rs 2,000 to Rs 4,499"],
           ["Themed and character", "Rs 2,499 to Rs 8,999"],
@@ -103,7 +103,7 @@ export const decorationCityDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A celebration really doesn't need a big setup to feel special. From Rs 1,499 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour wall, a foil banner, fairy lights and a tidy cake-table corner, all sized for a regular apartment living room.Small rooms just need a slightly different approach, and that's where planning matters. In a compact flat, a single feature wall works far better than arches on every side, ceiling clusters keep the floor clear, and a smaller name banner keeps everything in proportion. Just share your room size when you book, and we'll build the setup to fit your space rather than squeeze it in.",
+        text: "A celebration really doesn't need a big setup to feel special. From Rs 1,599 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour wall, a foil banner, fairy lights and a tidy cake-table corner, all sized for a regular apartment living room.Small rooms just need a slightly different approach, and that's where planning matters. In a compact flat, a single feature wall works far better than arches on every side, ceiling clusters keep the floor clear, and a smaller name banner keeps everything in proportion. Just share your room size when you book, and we'll build the setup to fit your space rather than squeeze it in.",
       },
     ],
   },
@@ -186,7 +186,7 @@ export const decorationCityDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, an on-time setup and a full cleanup, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly came to us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, an on-time setup and a full cleanup, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly came to us after one uneven experience elsewhere.",
       },
     ],
   },

@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Festival decoration in Mumbai covers Diwali, Navratri, Eid, Christmas, Holi and every other celebration on the calendar. Torans at the door, diyas, fairy lights, rangoli setups, themed backdrops and flower arrangements bring the festival mood into homes, offices and society common areas. A verified decorator sets it up so everything is ready before the celebration begins. Festival decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Festival decoration in Bangalore covers Diwali, Ugadi, Dussehra, Christmas, Eid and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and festive backdrops make homes and offices look celebratory. A verified decorator sets it up before the festival begins. Festival decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Festival decoration in Hyderabad covers Diwali, Eid, Dussehra, Ugadi, Christmas and every celebration on the calendar. Torans, diyas, flower garlands, fairy lights and festive rangoli bring the celebration into any home, office or community hall. Festival decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Festival decoration in Delhi covers Diwali, Navratri, Holi, Eid, Christmas and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and themed backdrops make homes and offices look festive and welcoming. Festival decoration in Delhi starts at Rs 1,499.",
-  noida: "Festival decoration in Noida covers Diwali, Navratri, Eid, Christmas, Holi and all the major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops make the home or office look celebratory. A verified decorator coordinates the gate pass and sets it up before the festival. Festival decoration in Noida starts at Rs 1,499.",
-  gurugram: "Festival decoration in Gurugram covers Diwali, Navratri, Eid, Christmas and all major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops transform homes, offices and society common areas. Festival decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Festival decoration in Ghaziabad covers Diwali, Navratri, Eid, Christmas, Holi and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and festive backdrops make any home or office look celebratory. Festival decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Festival decoration in Faridabad covers Diwali, Navratri, Eid, Christmas, Holi and all major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops bring the celebration into homes and community spaces. Festival decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Festival decoration in Mumbai covers Diwali, Navratri, Eid, Christmas, Holi and every other celebration on the calendar. Torans at the door, diyas, fairy lights, rangoli setups, themed backdrops and flower arrangements bring the festival mood into homes, offices and society common areas. A verified decorator sets it up so everything is ready before the celebration begins. Festival decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Festival decoration in Bangalore covers Diwali, Ugadi, Dussehra, Christmas, Eid and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and festive backdrops make homes and offices look celebratory. A verified decorator sets it up before the festival begins. Festival decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Festival decoration in Hyderabad covers Diwali, Eid, Dussehra, Ugadi, Christmas and every celebration on the calendar. Torans, diyas, flower garlands, fairy lights and festive rangoli bring the celebration into any home, office or community hall. Festival decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Festival decoration in Delhi covers Diwali, Navratri, Holi, Eid, Christmas and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and themed backdrops make homes and offices look festive and welcoming. Festival decoration in Delhi starts at Rs 1,599.",
+  noida: "Festival decoration in Noida covers Diwali, Navratri, Eid, Christmas, Holi and all the major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops make the home or office look celebratory. A verified decorator coordinates the gate pass and sets it up before the festival. Festival decoration in Noida starts at Rs 1,599.",
+  gurugram: "Festival decoration in Gurugram covers Diwali, Navratri, Eid, Christmas and all major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops transform homes, offices and society common areas. Festival decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Festival decoration in Ghaziabad covers Diwali, Navratri, Eid, Christmas, Holi and all the major celebrations. Torans, diyas, fairy lights, rangoli setups and festive backdrops make any home or office look celebratory. Festival decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Festival decoration in Faridabad covers Diwali, Navratri, Eid, Christmas, Holi and all major celebrations. Torans, diyas, fairy lights, rangoli and festive backdrops bring the celebration into homes and community spaces. Festival decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const festivalsDecoration = {
   "festivals-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Festival Decoration",
-    title: `Festival Decoration in ${cityNames[city]}, Diwali, Eid & All Occasions from Rs 1,499 | HORA`,
-    metaDescription: `Festival decoration in ${cityNames[city]} from Rs 1,499. Diwali, Navratri, Eid, Christmas and all celebrations with torans, diyas, fairy lights and festive setups.`,
+    title: `Festival Decoration in ${cityNames[city]}, Diwali, Eid & All Occasions from Rs 1,599 | HORA`,
+    metaDescription: `Festival decoration in ${cityNames[city]} from Rs 1,599. Diwali, Navratri, Eid, Christmas and all celebrations with torans, diyas, fairy lights and festive setups.`,
     heading: `Festival Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Festival setups in ${cityNames[city]}`,

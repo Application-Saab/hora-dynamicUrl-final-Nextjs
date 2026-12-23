@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Sangeet decoration in Mumbai sets up the most fun night of the wedding week. A stage for performances, a couple backdrop, colourful balloon installations, fairy lights, dhol and musical instrument props and table centrepieces that make the dance floor feel electric. We decorate for intimate home sangeets and large hotel banquet sangeets alike. Sangeet decoration in Mumbai starts at Rs 2,499.",
-  bangalore: "Sangeet decoration in Bangalore covers the performance stage, the couple backdrop, colourful balloon clusters, fairy lights, musical props and table centrepieces for the wedding night that the family talks about most. We decorate for hotel banquets, banquet halls and home setups. Sangeet decoration in Bangalore starts at Rs 2,499.",
-  hyderabad: "Sangeet decoration in Hyderabad sets up the most energetic night of the wedding season. A performance stage, a couple backdrop, colourful balloons, fairy lights and musical props make the venue electric. We decorate for large family sangeets in function halls and hotel banquets. Sangeet decoration in Hyderabad starts at Rs 2,499.",
-  delhi: "Sangeet decoration in Delhi covers the performance stage, a couple backdrop, colourful balloon arches, fairy lights and musical props for the most celebrated night of the wedding week. We decorate for farmhouse sangeets, hotel banquets and large home lawns. Sangeet decoration in Delhi starts at Rs 2,499.",
-  noida: "Sangeet decoration in Noida sets up the performance stage, the couple backdrop, colourful balloons and fairy lights for the wedding night everyone looks forward to most. We decorate for hotel banquets and wedding halls. Sangeet decoration in Noida starts at Rs 2,499.",
-  gurugram: "Sangeet decoration in Gurugram covers the performance stage, the couple backdrop, colourful balloon arches, fairy lights and musical props for hotel banquets and wedding lawns. Sangeet decoration in Gurugram starts at Rs 2,499.",
-  ghaziabad: "Sangeet decoration in Ghaziabad sets up the performance stage, the couple backdrop, colourful balloons and fairy lights for wedding halls and banquet venues. Sangeet decoration in Ghaziabad starts at Rs 2,499.",
-  faridabad: "Sangeet decoration in Faridabad covers the performance stage, the couple backdrop, colourful balloon installations and fairy lights for banquet halls and home setups. Sangeet decoration in Faridabad starts at Rs 2,499.",
+  mumbai: "Sangeet decoration in Mumbai sets up the most fun night of the wedding week. A stage for performances, a couple backdrop, colourful balloon installations, fairy lights, dhol and musical instrument props and table centrepieces that make the dance floor feel electric. We decorate for intimate home sangeets and large hotel banquet sangeets alike. Sangeet decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Sangeet decoration in Bangalore covers the performance stage, the couple backdrop, colourful balloon clusters, fairy lights, musical props and table centrepieces for the wedding night that the family talks about most. We decorate for hotel banquets, banquet halls and home setups. Sangeet decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Sangeet decoration in Hyderabad sets up the most energetic night of the wedding season. A performance stage, a couple backdrop, colourful balloons, fairy lights and musical props make the venue electric. We decorate for large family sangeets in function halls and hotel banquets. Sangeet decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Sangeet decoration in Delhi covers the performance stage, a couple backdrop, colourful balloon arches, fairy lights and musical props for the most celebrated night of the wedding week. We decorate for farmhouse sangeets, hotel banquets and large home lawns. Sangeet decoration in Delhi starts at Rs 1,599.",
+  noida: "Sangeet decoration in Noida sets up the performance stage, the couple backdrop, colourful balloons and fairy lights for the wedding night everyone looks forward to most. We decorate for hotel banquets and wedding halls. Sangeet decoration in Noida starts at Rs 1,599.",
+  gurugram: "Sangeet decoration in Gurugram covers the performance stage, the couple backdrop, colourful balloon arches, fairy lights and musical props for hotel banquets and wedding lawns. Sangeet decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Sangeet decoration in Ghaziabad sets up the performance stage, the couple backdrop, colourful balloons and fairy lights for wedding halls and banquet venues. Sangeet decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Sangeet decoration in Faridabad covers the performance stage, the couple backdrop, colourful balloon installations and fairy lights for banquet halls and home setups. Sangeet decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const sangeetDecoration = {
   "sangeet-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Sangeet Decoration",
-    title: `Sangeet Decoration in ${cityNames[city]}, Wedding Night Setups from Rs 2,499 | HORA`,
-    metaDescription: `Sangeet decoration in ${cityNames[city]} from Rs 2,499. Performance stage, colourful balloon installations, fairy lights and musical props for the wedding sangeet night.`,
+    title: `Sangeet Decoration in ${cityNames[city]}, Wedding Night Setups from Rs 1,599 | HORA`,
+    metaDescription: `Sangeet decoration in ${cityNames[city]} from Rs 1,599. Performance stage, colourful balloon installations, fairy lights and musical props for the wedding sangeet night.`,
     heading: `Sangeet Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Sangeet night setups in ${cityNames[city]}`,

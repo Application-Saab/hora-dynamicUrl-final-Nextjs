@@ -2,7 +2,7 @@ export const namingCeremonyFAQData = () => [
   {
     question: "How much does naming ceremony decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple balloon or pastel wall setup, and most themed and premium looks land between Rs 2,500 and Rs 6,000 and above. Where you fall in that range comes down to whether you choose balloons or fresh flowers, the size of the setup and the cradle work, and your city. You'll see the full price at booking, and it doesn't change on the day.",
+      "It starts at Rs 1,599 for a simple balloon or pastel wall setup, and most themed and premium looks land between Rs 2,500 and Rs 6,000 and above. Where you fall in that range comes down to whether you choose balloons or fresh flowers, the size of the setup and the cradle work, and your city. You'll see the full price at booking, and it doesn't change on the day.",
   },
   {
     question: "What is the difference between a naming ceremony, namkaran and cradle ceremony?",

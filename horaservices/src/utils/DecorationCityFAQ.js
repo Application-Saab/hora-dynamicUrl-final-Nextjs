@@ -2,7 +2,7 @@ export const decorationCityFAQData = () => [
   {
     question: "How much does balloon decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple setup, and most themed and premium looks land between Rs 2,500 and Rs 9,000. Where you fall in that range depends on three things: how many balloons the design uses and whether they're plain, chrome or foil, the extras you add like fresh flowers or a lit name board, and your city. You'll see the full price at booking, and it doesn't change on the day.",
+      "It starts at Rs 1,599 for a simple setup, and most themed and premium looks land between Rs 2,500 and Rs 9,000. Where you fall in that range depends on three things: how many balloons the design uses and whether they're plain, chrome or foil, the extras you add like fresh flowers or a lit name board, and your city. You'll see the full price at booking, and it doesn't change on the day.",
   },
   {
     question: "Do you offer same-day and midnight balloon decoration?",

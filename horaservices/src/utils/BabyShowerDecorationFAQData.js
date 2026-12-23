@@ -2,7 +2,7 @@ export const babyShowerDecorationFAQData = () => [
   {
     question: "How much does baby shower decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple balloon or pastel backdrop. A themed look with a decorated mum-to-be seat and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with a stage goes from Rs 5,000 upward. Fresh flowers cost more than balloons, so the style you choose is the biggest factor. You'll see the full price at booking, and it doesn't change on the day.",
+      "It starts at Rs 1,599 for a simple balloon or pastel backdrop. A themed look with a decorated mum-to-be seat and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with a stage goes from Rs 1,599 upward. Fresh flowers cost more than balloons, so the style you choose is the biggest factor. You'll see the full price at booking, and it doesn't change on the day.",
   },
   {
     question: "What do you decorate at a baby shower?",

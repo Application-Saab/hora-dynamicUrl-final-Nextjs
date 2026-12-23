@@ -1,7 +1,7 @@
 const getFAQs = (city) => [
   {
     question: `What is the cost of Anniversary Balloon Decoration in ${city}?`,
-    answer: `The cost of our Anniversary Decoration services depends on various factors such as the type of decoration, the size of the event, and the location. We offer packages starting from Rs.1200 for a simple yet elegant Anniversary Decoration.`,
+    answer: `The cost of our Anniversary Decoration services depends on various factors such as the type of decoration, the size of the event, and the location. We offer packages starting from Rs.1,599 for a simple yet elegant Anniversary Decoration.`,
   },
   {
     question: `How can I arrange for Balloon Decoration at Home in ${city} for any celebration?`,

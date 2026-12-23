@@ -20,7 +20,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The best birthdays happen at home now, and the setup is what turns an ordinary living room into the party. That's the bit we handle for you. You pick a design, a verified decorator arrives with the balloons, the backdrop, the foil name and number, and the lights, builds it all in about an hour, and clears it away once the cake's been cut. Setups start at Rs 1,499, the themes cover every age, and in most areas you can book for the same day. A first birthday, a surprise for your partner, a milestone number for a parent, you choose the look and we take care of the rest.",
+            text: "The best birthdays happen at home now, and the setup is what turns an ordinary living room into the party. That's the bit we handle for you. You pick a design, a verified decorator arrives with the balloons, the backdrop, the foil name and number, and the lights, builds it all in about an hour, and clears it away once the cake's been cut. Setups start at Rs 1,599, the themes cover every age, and in most areas you can book for the same day. A first birthday, a surprise for your partner, a milestone number for a parent, you choose the look and we take care of the rest.",
           },
         ],
       },
@@ -74,7 +74,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A birthday doesn't need a big production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour balloon wall, a foil Happy Birthday banner, fairy lights and a tidy cake-table corner. These are sized for regular apartment living rooms, and they're a favourite for quiet family birthdays and last-minute plans where the gesture matters more than the scale.",
+            text: "A birthday doesn't need a big production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for under Rs 2,000 you can have a two-colour balloon wall, a foil Happy Birthday banner, fairy lights and a tidy cake-table corner. These are sized for regular apartment living rooms, and they're a favourite for quiet family birthdays and last-minute plans where the gesture matters more than the scale.",
           },
         ],
       },
@@ -110,13 +110,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Let's talk numbers plainly. Birthday decoration at home starts at Rs 1,499. A simple balloon wall with a banner sits between Rs 1,499 and Rs 2,499, a themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000, and premium work with a ring backdrop, a lit name board or fresh flowers goes from Rs 5,000 upward. Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the add-ons you choose, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+            text: "Let's talk numbers plainly. Birthday decoration at home starts at Rs 1,599. A simple balloon wall with a banner sits between Rs 1,599 and Rs 2,499, a themed setup with foil balloons, character props and lights runs Rs 2,500 to Rs 5,000, and premium work with a ring backdrop, a lit name board or fresh flowers goes from Rs 1,599 upward. Three things move the price: the balloon count and type, since plain latex is cheapest and chrome and foil cost a little more, the add-ons you choose, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
           },
           {
             type: "table",
             headers: ["Setup", "Typical price"],
             rows: [
-              ["Simple, under Rs 2,000", "Rs 1,499 to Rs 1,999"],
+              ["Simple, under Rs 2,000", "Rs 1,599 to Rs 1,999"],
               ["Standard themed", "Rs 2,000 to Rs 3,499"],
               ["With fairy lights", "Rs 2,000 to Rs 4,499"],
               ["Kids theme and character", "Rs 2,499 to Rs 8,999"],
@@ -139,7 +139,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, an on-time setup and a full cleanup, and real photographs from actual birthday setups rather than stock images. Thousands of birthdays set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, an on-time setup and a full cleanup, and real photographs from actual birthday setups rather than stock images. Thousands of birthdays set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
           },
         ],
       },
@@ -147,7 +147,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does birthday decoration cost at home?",
-        answer: "It starts at Rs 1,499 for a simple setup, and most themed and premium birthday looks land between Rs 2,500 and Rs 9,000. Where you fall in that range comes down to the balloon count and type, the add-ons like a lit name board or fresh flowers, and your city. You'll see the full price at booking, and it doesn't change on the day.",
+        answer: "It starts at Rs 1,599 for a simple setup, and most themed and premium birthday looks land between Rs 2,500 and Rs 9,000. Where you fall in that range comes down to the balloon count and type, the add-ons like a lit name board or fresh flowers, and your city. You'll see the full price at booking, and it doesn't change on the day.",
       },
       {
         question: "Do you do surprise and midnight birthday setups?",
@@ -188,7 +188,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A naming ceremony is one of the first big days in a baby's life, and most families now hold it at home with everyone close by. The decoration is what turns the living room into the occasion, a soft backdrop for the blessings, a decorated cradle for the baby, and a corner made for the photos everyone will keep. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before the guests and the priest arrive. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+            text: "A naming ceremony is one of the first big days in a baby's life, and most families now hold it at home with everyone close by. The decoration is what turns the living room into the occasion, a soft backdrop for the blessings, a decorated cradle for the baby, and a corner made for the photos everyone will keep. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before the guests and the priest arrive. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
           },
         ],
       },
@@ -260,7 +260,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A naming ceremony doesn't need a grand production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon or floral wall, the baby's name in foil, a lightly decorated cradle corner, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for intimate ceremonies with close family, where the warmth of the day matters more than the scale of the setup.",
+            text: "A naming ceremony doesn't need a grand production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon or floral wall, the baby's name in foil, a lightly decorated cradle corner, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for intimate ceremonies with close family, where the warmth of the day matters more than the scale of the setup.",
           },
         ],
       },
@@ -287,13 +287,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Let's talk numbers plainly. Naming ceremony decoration at home starts at Rs 1,499 for a simple balloon or pastel wall setup. A themed setup with a decorated cradle, a foil name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral cradle, a name board and a stage backdrop goes from Rs 5,000 upward. Three things move the price: whether you want a balloon look or fresh flowers, since flowers cost more, the size of the setup and the cradle work, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+            text: "Let's talk numbers plainly. Naming ceremony decoration at home starts at Rs 1,599 for a simple balloon or pastel wall setup. A themed setup with a decorated cradle, a foil name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral cradle, a name board and a stage backdrop goes from Rs 1,599 upward. Three things move the price: whether you want a balloon look or fresh flowers, since flowers cost more, the size of the setup and the cradle work, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
           },
           {
             type: "table",
             headers: ["Setup", "Typical price"],
             rows: [
-              ["Simple balloon or pastel wall", "Rs 1,499 to Rs 2,499"],
+              ["Simple balloon or pastel wall", "Rs 1,599 to Rs 2,499"],
               ["Themed with decorated cradle and name", "Rs 2,500 to Rs 4,999"],
               ["With fresh flowers", "Rs 3,500 and above"],
               ["Premium floral and stage", "Rs 6,000 and above"],
@@ -315,7 +315,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, an on-time setup that's ready before your guests and priest arrive, and real photographs from actual ceremonies rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, an on-time setup that's ready before your guests and priest arrive, and real photographs from actual ceremonies rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
           },
         ],
       },
@@ -323,7 +323,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does naming ceremony decoration cost at home?",
-        answer: "It starts at Rs 1,499 for a simple balloon or pastel wall setup, and most themed and premium looks land between Rs 2,500 and Rs 6,000 and above. Where you fall in that range comes down to whether you choose balloons or fresh flowers, the size of the setup and the cradle work, and your city. You'll see the full price at booking, and it doesn't change on the day.",
+        answer: "It starts at Rs 1,599 for a simple balloon or pastel wall setup, and most themed and premium looks land between Rs 2,500 and Rs 6,000 and above. Where you fall in that range comes down to whether you choose balloons or fresh flowers, the size of the setup and the cradle work, and your city. You'll see the full price at booking, and it doesn't change on the day.",
       },
       {
         question: "What is the difference between a naming ceremony, namkaran and cradle ceremony?",
@@ -368,7 +368,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Bringing your baby home for the first time is a moment you will never forget, and a warm welcome waiting at the door makes it even sweeter. That's what a welcome baby setup is for, a decorated entrance, a soft backdrop with the baby's name, and a gentle, photo-ready corner for those first pictures at home. We take care of all of it for you, so a tired new mother walks in to something lovely rather than an empty room. You pick a look, a verified decorator arrives and sets it up while you're still at the hospital or on the way, and it's ready the moment you reach home. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+            text: "Bringing your baby home for the first time is a moment you will never forget, and a warm welcome waiting at the door makes it even sweeter. That's what a welcome baby setup is for, a decorated entrance, a soft backdrop with the baby's name, and a gentle, photo-ready corner for those first pictures at home. We take care of all of it for you, so a tired new mother walks in to something lovely rather than an empty room. You pick a look, a verified decorator arrives and sets it up while you're still at the hospital or on the way, and it's ready the moment you reach home. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
           },
         ],
       },
@@ -449,7 +449,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A homecoming doesn't need a grand setup to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon wall with the baby's name, a welcomed doorway, and warm fairy lights. These are sized for a regular apartment and are a favourite for a quiet, gentle homecoming with only close family, where the warmth of the moment matters more than the scale.",
+            text: "A homecoming doesn't need a grand setup to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon wall with the baby's name, a welcomed doorway, and warm fairy lights. These are sized for a regular apartment and are a favourite for a quiet, gentle homecoming with only close family, where the warmth of the moment matters more than the scale.",
           },
         ],
       },
@@ -467,13 +467,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Let's talk numbers plainly. Welcome baby decoration starts at Rs 1,499 for a simple pastel balloon wall. A themed setup with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral entrance and room decoration goes from Rs 5,000 upward. Three things move the price: whether you choose balloons or fresh flowers, since flowers cost more, how much you decorate, the entrance alone or the entrance, wall and room, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+            text: "Let's talk numbers plainly. Welcome baby decoration starts at Rs 1,599 for a simple pastel balloon wall. A themed setup with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral entrance and room decoration goes from Rs 1,599 upward. Three things move the price: whether you choose balloons or fresh flowers, since flowers cost more, how much you decorate, the entrance alone or the entrance, wall and room, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
           },
           {
             type: "table",
             headers: ["Setup", "Typical price"],
             rows: [
-              ["Simple pastel balloon wall", "Rs 1,499 to Rs 2,499"],
+              ["Simple pastel balloon wall", "Rs 1,599 to Rs 2,499"],
               ["Themed with entrance and name", "Rs 2,500 to Rs 4,999"],
               ["With fresh flowers", "Rs 3,500 and above"],
               ["Premium floral, entrance and room", "Rs 6,000 and above"],
@@ -495,7 +495,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, quiet coordination for a surprise homecoming, an on-time setup that's ready before you reach home, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, quiet coordination for a surprise homecoming, an on-time setup that's ready before you reach home, and real photographs from actual setups rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
           },
         ],
       },
@@ -503,7 +503,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does welcome baby decoration cost at home?",
-        answer: "It starts at Rs 1,499 for a simple pastel balloon wall. A themed look with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with entrance and room decoration goes from Rs 5,000 upward. Fresh flowers cost more than balloons, and decorating the entrance, wall and room together costs more than a single wall. You'll see the full price at booking, and it doesn't change on the day.",
+        answer: "It starts at Rs 1,599 for a simple pastel balloon wall. A themed look with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with entrance and room decoration goes from Rs 1,599 upward. Fresh flowers cost more than balloons, and decorating the entrance, wall and room together costs more than a single wall. You'll see the full price at booking, and it doesn't change on the day.",
       },
       {
         question: "Can you set it up as a surprise before we get home?",
@@ -548,7 +548,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A baby shower is really a celebration of the mother-to-be, a warm afternoon of family, food and blessings before the baby arrives, and the decoration is what turns the room into the occasion. A pretty backdrop, a special decorated seat for her, soft flowers or balloons, and a corner made for all the photos everyone will take that day. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before your guests arrive. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+            text: "A baby shower is really a celebration of the mother-to-be, a warm afternoon of family, food and blessings before the baby arrives, and the decoration is what turns the room into the occasion. A pretty backdrop, a special decorated seat for her, soft flowers or balloons, and a corner made for all the photos everyone will take that day. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before your guests arrive. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
           },
         ],
       },
@@ -629,7 +629,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A baby shower doesn't need a grand production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel or floral backdrop, a nicely decorated seat for the mum-to-be, and warm fairy lights.",
+            text: "A baby shower doesn't need a grand production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel or floral backdrop, a nicely decorated seat for the mum-to-be, and warm fairy lights.",
           },
         ],
       },
@@ -638,13 +638,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Let's talk numbers plainly. Baby shower decoration starts at Rs 1,499 for a simple balloon or pastel backdrop. A themed setup with a decorated mum-to-be seat, a backdrop and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral seat and a stage goes from Rs 5,000 upward.",
+            text: "Let's talk numbers plainly. Baby shower decoration starts at Rs 1,599 for a simple balloon or pastel backdrop. A themed setup with a decorated mum-to-be seat, a backdrop and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral seat and a stage goes from Rs 1,599 upward.",
           },
           {
             type: "table",
             headers: ["Setup", "Typical price"],
             rows: [
-              ["Simple balloon or pastel backdrop", "Rs 1,499 to Rs 2,499"],
+              ["Simple balloon or pastel backdrop", "Rs 1,599 to Rs 2,499"],
               ["Themed with decorated seat", "Rs 2,500 to Rs 4,999"],
               ["With fresh flowers", "Rs 3,500 and above"],
               ["Premium floral and stage", "Rs 6,000 and above"],
@@ -666,7 +666,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, fresh flowers sourced on the morning of the celebration, an on-time setup that's ready before your guests arrive, and real photographs from actual showers rather than stock images.",
+            text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, fresh flowers sourced on the morning of the celebration, an on-time setup that's ready before your guests arrive, and real photographs from actual showers rather than stock images.",
           },
         ],
       },
@@ -674,7 +674,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does baby shower decoration cost at home?",
-        answer: "It starts at Rs 1,499 for a simple balloon or pastel backdrop. A themed look with a decorated mum-to-be seat and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with a stage goes from Rs 5,000 upward. Fresh flowers cost more than balloons, so the style you choose is the biggest factor. You'll see the full price at booking, and it doesn't change on the day.",
+        answer: "It starts at Rs 1,599 for a simple balloon or pastel backdrop. A themed look with a decorated mum-to-be seat and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with a stage goes from Rs 1,599 upward. Fresh flowers cost more than balloons, so the style you choose is the biggest factor. You'll see the full price at booking, and it doesn't change on the day.",
       },
       {
         question: "What do you decorate at a baby shower?",
@@ -711,7 +711,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "An anniversary isn't really about the date, it's about everything since the wedding day, the years, the ordinary evenings, the whole life the two of you have quietly built together. And that deserves a bit more than a card and a dinner booking. What it deserves is a moment, the kind where they walk in, stop in the doorway, and find soft lights, flowers and a little surprise waiting just for them. That's the bit we set up for you, so you choose a look, a verified decorator turns up and builds it while you keep your partner busy, and it's ready and waiting for the reveal. Setups start at Rs 1,499, and in most areas we can do same-day and even midnight slots, right across all 8 cities.",
+            text: "An anniversary isn't really about the date, it's about everything since the wedding day, the years, the ordinary evenings, the whole life the two of you have quietly built together. And that deserves a bit more than a card and a dinner booking. What it deserves is a moment, the kind where they walk in, stop in the doorway, and find soft lights, flowers and a little surprise waiting just for them. That's the bit we set up for you, so you choose a look, a verified decorator turns up and builds it while you keep your partner busy, and it's ready and waiting for the reveal. Setups start at Rs 1,599, and in most areas we can do same-day and even midnight slots, right across all 8 cities.",
           },
         ],
       },
@@ -792,7 +792,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "An anniversary doesn't need a grand production to feel special, and a lot of what we set up is deliberately simple. From Rs 1,499 you'll get a warm, photo-ready look, and even on a modest budget that can be a heart balloon wall, or a cosy little corner with fairy lights, candles and a few flowers.",
+            text: "An anniversary doesn't need a grand production to feel special, and a lot of what we set up is deliberately simple. From Rs 1,599 you'll get a warm, photo-ready look, and even on a modest budget that can be a heart balloon wall, or a cosy little corner with fairy lights, candles and a few flowers.",
           },
         ],
       },
@@ -801,13 +801,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Let's talk money plainly. Anniversary decoration at home starts at Rs 1,499 for a simple balloon or romantic corner setup, and from there a themed room with a canopy, candles and fairy lights runs Rs 2,500 to Rs 5,000. A premium look, whether that's fresh flowers, a candlelight dinner or a milestone silver or golden setup, goes from Rs 5,000 upward.",
+            text: "Let's talk money plainly. Anniversary decoration at home starts at Rs 1,599 for a simple balloon or romantic corner setup, and from there a themed room with a canopy, candles and fairy lights runs Rs 2,500 to Rs 5,000. A premium look, whether that's fresh flowers, a candlelight dinner or a milestone silver or golden setup, goes from Rs 1,599 upward.",
           },
           {
             type: "table",
             headers: ["Setup", "Typical price"],
             rows: [
-              ["Simple balloon or romantic corner", "Rs 1,499 to Rs 2,499"],
+              ["Simple balloon or romantic corner", "Rs 1,599 to Rs 2,499"],
               ["Themed room with canopy and lights", "Rs 2,500 to Rs 4,999"],
               ["With fresh flowers or candlelight dinner", "Rs 3,500 and above"],
               ["Premium and milestone (25th, 50th)", "Rs 5,000 and above"],
@@ -829,7 +829,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "It comes down to a few simple things, really. Verified decorators in all 8 cities, honest pricing from Rs 1,499, discreet coordination when it's a surprise, a setup that's ready on time for the reveal, and real photographs from actual anniversaries rather than stock images.",
+            text: "It comes down to a few simple things, really. Verified decorators in all 8 cities, honest pricing from Rs 1,599, discreet coordination when it's a surprise, a setup that's ready on time for the reveal, and real photographs from actual anniversaries rather than stock images.",
           },
         ],
       },
@@ -837,7 +837,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does anniversary decoration cost at home?",
-        answer: "It starts at Rs 1,499 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 5,000 upward.",
+        answer: "It starts at Rs 1,599 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 1,599 upward.",
       },
       {
         question: "How can I make our anniversary special at home?",
@@ -1021,7 +1021,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A kids birthday is really about the theme, and the right one makes the whole room feel like it stepped out of their favourite show. You pick the character or the colour story, a verified decorator brings everything the design needs, and builds it in about an hour. The balloons, the backdrop, the foil name, the character props and the lights all come with the decorator. Setups start at Rs 1,499, same-day slots are open in most areas, and if it's a surprise, we'll quietly coordinate the access so it's all ready before the little one walks in.",
+            text: "A kids birthday is really about the theme, and the right one makes the whole room feel like it stepped out of their favourite show. You pick the character or the colour story, a verified decorator brings everything the design needs, and builds it in about an hour. The balloons, the backdrop, the foil name, the character props and the lights all come with the decorator. Setups start at Rs 1,599, same-day slots are open in most areas, and if it's a surprise, we'll quietly coordinate the access so it's all ready before the little one walks in.",
           },
         ],
       },
@@ -1048,13 +1048,13 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple themed wall with a foil name and age starts at Rs 1,499. A character-themed setup with props, a backdrop, lights and ceiling balloons runs between Rs 2,500 and Rs 6,000. Premium setups with a full photo booth corner, a smash-cake station, custom printing or fresh florals go from Rs 6,000 upward.",
+            text: "A simple themed wall with a foil name and age starts at Rs 1,599. A character-themed setup with props, a backdrop, lights and ceiling balloons runs between Rs 2,500 and Rs 6,000. Premium setups with a full photo booth corner, a smash-cake station, custom printing or fresh florals go from Rs 1,599 upward.",
           },
           {
             type: "table",
             headers: ["Setup type", "Typical price"],
             rows: [
-              ["Simple themed wall and name", "Rs 1,499 to Rs 2,499"],
+              ["Simple themed wall and name", "Rs 1,599 to Rs 2,499"],
               ["Character theme with props", "Rs 2,500 to Rs 4,999"],
               ["Full theme with backdrop and ceiling balloons", "Rs 3,000 to Rs 6,999"],
               ["Premium with photo booth and smash-cake station", "Rs 6,000 and above"],
@@ -1075,7 +1075,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does kids birthday decoration cost?",
-        answer: "It starts at Rs 1,499 for a simple themed wall with a name and age. A character setup with props and lights runs Rs 2,500 to Rs 5,000, and a premium look with a full backdrop, smash-cake station or photo booth goes from Rs 6,000. The price you see at booking is the price you pay on the day.",
+        answer: "It starts at Rs 1,599 for a simple themed wall with a name and age. A character setup with props and lights runs Rs 2,500 to Rs 5,000, and a premium look with a full backdrop, smash-cake station or photo booth goes from Rs 1,599. The price you see at booking is the price you pay on the day.",
       },
       {
         question: "Which kids themes do you offer?",
@@ -1108,7 +1108,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The first night together deserves a room that feels different from any other. Soft lights, flowers and the right arrangement change a bedroom into something that feels intentional and special. A verified decorator sets up the room while the couple is at the wedding venue, finishes before they return, and leaves without needing to be there for the moment. First night room decoration starts at Rs 1,999.",
+            text: "The first night together deserves a room that feels different from any other. Soft lights, flowers and the right arrangement change a bedroom into something that feels intentional and special. A verified decorator sets up the room while the couple is at the wedding venue, finishes before they return, and leaves without needing to be there for the moment. First night room decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1135,7 +1135,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple rose petal, candle and fairy light setup starts at Rs 1,999. A full setup with a balloon or flower backdrop, petal arrangement, candles and foil letter banner runs Rs 3,500 to Rs 7,000. A premium setup with a canopy of fairy lights, fresh flower arch and champagne table goes from Rs 7,000.",
+            text: "A simple rose petal, candle and fairy light setup starts at Rs 1,599. A full setup with a balloon or flower backdrop, petal arrangement, candles and foil letter banner runs Rs 3,500 to Rs 7,000. A premium setup with a canopy of fairy lights, fresh flower arch and champagne table goes from Rs 7,000.",
           },
           {
             type: "table",
@@ -1161,7 +1161,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does first night decoration cost?",
-        answer: "A simple rose petal, candle and fairy light setup starts at Rs 1,999. A full setup with a backdrop, petal arrangement and foil banner runs Rs 3,500 to Rs 7,000. A premium setup with a canopy, fresh flower arch and champagne table goes from Rs 7,000.",
+        answer: "A simple rose petal, candle and fairy light setup starts at Rs 1,599. A full setup with a backdrop, petal arrangement and foil banner runs Rs 3,500 to Rs 7,000. A premium setup with a canopy, fresh flower arch and champagne table goes from Rs 7,000.",
       },
       {
         question: "What does first night decoration include?",
@@ -1194,7 +1194,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A griha pravesh or house warming is the first celebration in a new home, and the decoration sets the tone for everything that follows. Marigold and mango leaf strings at the entrance, a floral rangoli at the threshold and a decorated puja corner are the traditional anchors of the ceremony. A verified decorator sets everything up before the pandit and the guests arrive. House warming decoration starts at Rs 1,499.",
+            text: "A griha pravesh or house warming is the first celebration in a new home, and the decoration sets the tone for everything that follows. Marigold and mango leaf strings at the entrance, a floral rangoli at the threshold and a decorated puja corner are the traditional anchors of the ceremony. A verified decorator sets everything up before the pandit and the guests arrive. House warming decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1221,7 +1221,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple entrance toran, rangoli and puja corner decoration starts at Rs 1,499. A full griha pravesh setup with marigold garlands, flower rangoli, decorated puja area and a family photo backdrop runs Rs 2,500 to Rs 5,000. A premium setup with a fresh flower arch, full entrance decoration and a reception area setup goes from Rs 5,000.",
+            text: "A simple entrance toran, rangoli and puja corner decoration starts at Rs 1,599. A full griha pravesh setup with marigold garlands, flower rangoli, decorated puja area and a family photo backdrop runs Rs 2,500 to Rs 5,000. A premium setup with a fresh flower arch, full entrance decoration and a reception area setup goes from Rs 1,599.",
           },
         ],
       },
@@ -1238,7 +1238,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does house warming decoration cost?",
-        answer: "A simple entrance toran, rangoli and puja corner starts at Rs 1,499. A full griha pravesh setup runs Rs 2,500 to Rs 5,000. A premium setup with a fresh flower arch and reception area goes from Rs 5,000.",
+        answer: "A simple entrance toran, rangoli and puja corner starts at Rs 1,599. A full griha pravesh setup runs Rs 2,500 to Rs 5,000. A premium setup with a fresh flower arch and reception area goes from Rs 1,599.",
       },
       {
         question: "What does house warming decoration include?",
@@ -1267,7 +1267,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The haldi and mehendi are the most candid, joyful ceremonies in a wedding week, and the decoration should match that energy. Yellow marigolds, banana leaves, colourful fabrics and flower garlands everywhere. A verified decorator sets up both ceremony spaces, and the result is a setting that looks exactly like it should. Haldi mehendi decoration starts at Rs 2,499 for a combined setup.",
+            text: "The haldi and mehendi are the most candid, joyful ceremonies in a wedding week, and the decoration should match that energy. Yellow marigolds, banana leaves, colourful fabrics and flower garlands everywhere. A verified decorator sets up both ceremony spaces, and the result is a setting that looks exactly like it should. Haldi mehendi decoration starts at Rs 1,599 for a combined setup.",
           },
         ],
       },
@@ -1294,7 +1294,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple haldi and mehendi setup starts at Rs 2,499. A full combined setup with marigold arch, banana leaf backdrop, floor arrangements and string lights runs Rs 5,000 to Rs 10,000. A premium setup for a large terrace or function room with full perimeter decoration goes from Rs 10,000.",
+            text: "A simple haldi and mehendi setup starts at Rs 1,599. A full combined setup with marigold arch, banana leaf backdrop, floor arrangements and string lights runs Rs 5,000 to Rs 10,000. A premium setup for a large terrace or function room with full perimeter decoration goes from Rs 10,000.",
           },
         ],
       },
@@ -1311,7 +1311,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does haldi mehendi decoration cost?",
-        answer: "A simple combined setup starts at Rs 2,499. A full setup with marigold arch, banana leaf backdrop and string lights runs Rs 5,000 to Rs 10,000. A premium large-venue setup goes from Rs 10,000.",
+        answer: "A simple combined setup starts at Rs 1,599. A full setup with marigold arch, banana leaf backdrop and string lights runs Rs 5,000 to Rs 10,000. A premium large-venue setup goes from Rs 10,000.",
       },
       {
         question: "Can you decorate both haldi and mehendi?",
@@ -1340,7 +1340,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The engagement is the first celebration of a couple together, and the decoration should feel as significant as the occasion. A ring backdrop, a flower arch, fairy lights and a decorated couple's seating area set the stage. A verified decorator arrives before the guests, builds the setup in about an hour, and leaves everything ready for the ceremony and the photographs. Engagement decoration starts at Rs 1,999.",
+            text: "The engagement is the first celebration of a couple together, and the decoration should feel as significant as the occasion. A ring backdrop, a flower arch, fairy lights and a decorated couple's seating area set the stage. A verified decorator arrives before the guests, builds the setup in about an hour, and leaves everything ready for the ceremony and the photographs. Engagement decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1367,7 +1367,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple balloon arch, couple's seating decoration and a banner starts at Rs 1,999. A full engagement setup with a flower arch, backdrop, fairy lights and ring table decoration runs Rs 4,000 to Rs 8,000. A premium setup for a banquet or outdoor venue with a stage, entry decoration and photo corner goes from Rs 8,000.",
+            text: "A simple balloon arch, couple's seating decoration and a banner starts at Rs 1,599. A full engagement setup with a flower arch, backdrop, fairy lights and ring table decoration runs Rs 4,000 to Rs 8,000. A premium setup for a banquet or outdoor venue with a stage, entry decoration and photo corner goes from Rs 8,000.",
           },
         ],
       },
@@ -1384,7 +1384,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does engagement decoration cost?",
-        answer: "A simple balloon arch, couple's seating and banner starts at Rs 1,999. A full setup with a flower arch, backdrop and ring table runs Rs 4,000 to Rs 8,000. A premium banquet or outdoor setup goes from Rs 8,000.",
+        answer: "A simple balloon arch, couple's seating and banner starts at Rs 1,599. A full setup with a flower arch, backdrop and ring table runs Rs 4,000 to Rs 8,000. A premium banquet or outdoor setup goes from Rs 8,000.",
       },
       {
         question: "What does engagement decoration include?",
@@ -1413,7 +1413,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A bachelorette is the bride's night before the wedding begins, and the decoration should match the energy: fun, a little over the top and absolutely photograph-ready. A verified decorator sets up the space before the squad arrives and leaves everything ready for the evening. Bachelorette decoration starts at Rs 1,999.",
+            text: "A bachelorette is the bride's night before the wedding begins, and the decoration should match the energy: fun, a little over the top and absolutely photograph-ready. A verified decorator sets up the space before the squad arrives and leaves everything ready for the evening. Bachelorette decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1440,7 +1440,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple 'Bride to Be' balloon wall with a banner and photo props starts at Rs 1,999. A full setup with a balloon arch, personalised banner, dessert table and photo corner runs Rs 3,500 to Rs 7,000. A premium venue or rooftop setup goes from Rs 7,000.",
+            text: "A simple 'Bride to Be' balloon wall with a banner and photo props starts at Rs 1,599. A full setup with a balloon arch, personalised banner, dessert table and photo corner runs Rs 3,500 to Rs 7,000. A premium venue or rooftop setup goes from Rs 7,000.",
           },
         ],
       },
@@ -1457,7 +1457,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does bachelorette decoration cost?",
-        answer: "A simple 'Bride to Be' balloon wall with a banner and props starts at Rs 1,999. A full setup with a balloon arch, personalised banner and photo corner runs Rs 3,500 to Rs 7,000. A premium venue setup goes from Rs 7,000.",
+        answer: "A simple 'Bride to Be' balloon wall with a banner and props starts at Rs 1,599. A full setup with a balloon arch, personalised banner and photo corner runs Rs 3,500 to Rs 7,000. A premium venue setup goes from Rs 7,000.",
       },
       {
         question: "What does bachelorette decoration include?",
@@ -1559,7 +1559,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The sangeet is the night everyone has been looking forward to, and the decoration should match that energy: colourful, vibrant and built for dancing and photographs. A verified decorator and their team set up the sangeet venue before the evening begins and leave the space looking exactly as planned. Sangeet decoration starts at Rs 5,000.",
+            text: "The sangeet is the night everyone has been looking forward to, and the decoration should match that energy: colourful, vibrant and built for dancing and photographs. A verified decorator and their team set up the sangeet venue before the evening begins and leave the space looking exactly as planned. Sangeet decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1586,7 +1586,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple sangeet setup with a stage backdrop, string lights and entry decoration starts at Rs 5,000. A full sangeet with a balloon or flower wall, ceiling draping, photo corner and table decorations runs Rs 10,000 to Rs 25,000. A premium setup for a large venue with a full floral installation and LED lighting goes from Rs 25,000.",
+            text: "A simple sangeet setup with a stage backdrop, string lights and entry decoration starts at Rs 1,599. A full sangeet with a balloon or flower wall, ceiling draping, photo corner and table decorations runs Rs 10,000 to Rs 25,000. A premium setup for a large venue with a full floral installation and LED lighting goes from Rs 25,000.",
           },
         ],
       },
@@ -1603,7 +1603,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does sangeet decoration cost?",
-        answer: "A simple stage backdrop, string lights and entry starts at Rs 5,000. A full sangeet with a balloon or flower wall and ceiling draping runs Rs 10,000 to Rs 25,000. A premium large-venue setup goes from Rs 25,000.",
+        answer: "A simple stage backdrop, string lights and entry starts at Rs 1,599. A full sangeet with a balloon or flower wall and ceiling draping runs Rs 10,000 to Rs 25,000. A premium large-venue setup goes from Rs 25,000.",
       },
       {
         question: "What does sangeet decoration include?",
@@ -1705,7 +1705,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A decorated car is a surprise that lands before a single word is said. The right balloon arrangement inside the car, or a flower and ribbon setup outside it, turns a regular journey into the start of a celebration. A verified decorator arrives at the car's location, sets up in 30 to 45 minutes, and leaves the car ready. Car decoration starts at Rs 999.",
+            text: "A decorated car is a surprise that lands before a single word is said. The right balloon arrangement inside the car, or a flower and ribbon setup outside it, turns a regular journey into the start of a celebration. A verified decorator arrives at the car's location, sets up in 30 to 45 minutes, and leaves the car ready. Car decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1732,7 +1732,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple interior balloon setup starts at Rs 999. A full interior balloon pack with a foil number or name and ribbon accents runs Rs 1,499 to Rs 2,999. An exterior flower and ribbon setup starts at Rs 1,999. A combined interior and exterior setup runs Rs 2,999 to Rs 4,999.",
+            text: "A simple interior balloon setup starts at Rs 1,599. A full interior balloon pack with a foil number or name and ribbon accents runs Rs 1,599 to Rs 2,999. An exterior flower and ribbon setup starts at Rs 1,599. A combined interior and exterior setup runs Rs 2,999 to Rs 4,999.",
           },
         ],
       },
@@ -1749,7 +1749,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does car decoration cost?",
-        answer: "A simple interior balloon setup starts at Rs 999. A full interior with a foil number and ribbon accents runs Rs 1,499 to Rs 2,999. An exterior flower and ribbon setup starts at Rs 1,999. A combined interior and exterior setup runs Rs 2,999 to Rs 4,999.",
+        answer: "A simple interior balloon setup starts at Rs 1,599. A full interior with a foil number and ribbon accents runs Rs 1,599 to Rs 2,999. An exterior flower and ribbon setup starts at Rs 1,599. A combined interior and exterior setup runs Rs 2,999 to Rs 4,999.",
       },
       {
         question: "What does car decoration include?",
@@ -1778,7 +1778,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A pet birthday is a real celebration now, and the decoration should feel as joyful as any other. Paw print balloons, a 'Happy Pawty' banner, a decorated cake corner for the pet cake and a photo setup that makes the photographs look as good as the dog or cat does. Pet birthday decoration starts at Rs 999.",
+            text: "A pet birthday is a real celebration now, and the decoration should feel as joyful as any other. Paw print balloons, a 'Happy Pawty' banner, a decorated cake corner for the pet cake and a photo setup that makes the photographs look as good as the dog or cat does. Pet birthday decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1805,7 +1805,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple banner, cake corner and a few paw print balloons starts at Rs 999. A full pet birthday setup with a backdrop, foil name, cake corner and photo props runs Rs 1,999 to Rs 3,499. A premium setup for a pet birthday party with guest pets and owners goes from Rs 3,500.",
+            text: "A simple banner, cake corner and a few paw print balloons starts at Rs 1,599. A full pet birthday setup with a backdrop, foil name, cake corner and photo props runs Rs 1,999 to Rs 3,499. A premium setup for a pet birthday party with guest pets and owners goes from Rs 1,599.",
           },
         ],
       },
@@ -1822,7 +1822,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does pet birthday decoration cost?",
-        answer: "A simple banner, cake corner and paw print balloons starts at Rs 999. A full pet birthday setup runs Rs 1,999 to Rs 3,499. A premium party setup goes from Rs 3,500.",
+        answer: "A simple banner, cake corner and paw print balloons starts at Rs 1,599. A full pet birthday setup runs Rs 1,999 to Rs 3,499. A premium party setup goes from Rs 1,599.",
       },
       {
         question: "Is the decoration safe for pets?",
@@ -1851,7 +1851,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Festivals deserve a home that looks as celebratory as the occasion. Whether it's Diwali lights and rangoli, a Ganesh Chaturthi flower and fabric setup, a Christmas tree and garland arrangement or an Eid decoration, a verified decorator sets up your home before the celebration begins. Festival decoration starts at Rs 1,499.",
+            text: "Festivals deserve a home that looks as celebratory as the occasion. Whether it's Diwali lights and rangoli, a Ganesh Chaturthi flower and fabric setup, a Christmas tree and garland arrangement or an Eid decoration, a verified decorator sets up your home before the celebration begins. Festival decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1878,7 +1878,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple Diwali light and rangoli setup starts at Rs 1,499. A full home decoration for Diwali, Ganesh or Christmas with garlands, lights and a puja or tree setup runs Rs 3,000 to Rs 6,000. A premium full-home festival decoration goes from Rs 6,000.",
+            text: "A simple Diwali light and rangoli setup starts at Rs 1,599. A full home decoration for Diwali, Ganesh or Christmas with garlands, lights and a puja or tree setup runs Rs 3,000 to Rs 6,000. A premium full-home festival decoration goes from Rs 1,599.",
           },
         ],
       },
@@ -1895,7 +1895,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does festival decoration cost?",
-        answer: "A simple Diwali light and rangoli setup starts at Rs 1,499. A full home decoration with garlands, lights and a puja or tree setup runs Rs 3,000 to Rs 6,000. A premium full-home setup goes from Rs 6,000.",
+        answer: "A simple Diwali light and rangoli setup starts at Rs 1,599. A full home decoration with garlands, lights and a puja or tree setup runs Rs 3,000 to Rs 6,000. A premium full-home setup goes from Rs 1,599.",
       },
       {
         question: "Which festivals do you decorate for?",
@@ -1928,7 +1928,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "Independence Day and Republic Day celebrations at schools, offices, housing societies and community spaces deserve a decoration that matches the occasion. Tricolour balloon arches, flag bunting, patriotic banners and a stage setup for the flag hoisting ceremony are the most common requirements. Nation pride decoration starts at Rs 1,999.",
+            text: "Independence Day and Republic Day celebrations at schools, offices, housing societies and community spaces deserve a decoration that matches the occasion. Tricolour balloon arches, flag bunting, patriotic banners and a stage setup for the flag hoisting ceremony are the most common requirements. Nation pride decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -1955,7 +1955,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple tricolour balloon arrangement and flag bunting starts at Rs 1,999. A full setup with a tricolour arch, stage decoration and photo corner runs Rs 3,500 to Rs 7,000. A premium setup for a large school or corporate event goes from Rs 7,000.",
+            text: "A simple tricolour balloon arrangement and flag bunting starts at Rs 1,599. A full setup with a tricolour arch, stage decoration and photo corner runs Rs 3,500 to Rs 7,000. A premium setup for a large school or corporate event goes from Rs 7,000.",
           },
         ],
       },
@@ -1972,7 +1972,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does nation pride decoration cost?",
-        answer: "A simple tricolour balloon arrangement and flag bunting starts at Rs 1,999. A full stage and entry setup runs Rs 3,500 to Rs 7,000. A premium school or corporate event setup goes from Rs 7,000.",
+        answer: "A simple tricolour balloon arrangement and flag bunting starts at Rs 1,599. A full stage and entry setup runs Rs 3,500 to Rs 7,000. A premium school or corporate event setup goes from Rs 7,000.",
       },
       {
         question: "What does nation pride decoration include?",
@@ -1997,7 +1997,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A product launch, a store opening, a corporate milestone or an office event needs decoration that looks professional and on-brand. A verified decorator and their team set up the venue before the event begins and leave the space looking exactly as planned. Corporate and showroom decoration starts at Rs 3,000.",
+            text: "A product launch, a store opening, a corporate milestone or an office event needs decoration that looks professional and on-brand. A verified decorator and their team set up the venue before the event begins and leave the space looking exactly as planned. Corporate and showroom decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2024,7 +2024,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple office event setup with a balloon arrangement and banner starts at Rs 3,000. A store opening or product launch with a balloon arch, ribbon-cutting area and photo backdrop runs Rs 6,000 to Rs 15,000. A premium corporate event or large showroom opening goes from Rs 15,000.",
+            text: "A simple office event setup with a balloon arrangement and banner starts at Rs 1,599. A store opening or product launch with a balloon arch, ribbon-cutting area and photo backdrop runs Rs 6,000 to Rs 15,000. A premium corporate event or large showroom opening goes from Rs 15,000.",
           },
         ],
       },
@@ -2041,7 +2041,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does corporate decoration cost?",
-        answer: "A simple office event setup starts at Rs 3,000. A store opening or product launch setup runs Rs 6,000 to Rs 15,000. A premium corporate event or large showroom opening goes from Rs 15,000.",
+        answer: "A simple office event setup starts at Rs 1,599. A store opening or product launch setup runs Rs 6,000 to Rs 15,000. A premium corporate event or large showroom opening goes from Rs 15,000.",
       },
       {
         question: "What does corporate and showroom decoration include?",
@@ -2070,7 +2070,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A premium decoration is for the celebrations where the setup itself is part of the gift. Fresh flowers, custom printing, a lit name board, a ring frame installation or a full flower wall — the elements that turn a setup from beautiful into unforgettable. A verified premium decorator and their team arrive with the full setup, build it in two to three hours and leave a space that photographs like a professional shoot. Premium decoration starts at Rs 5,000.",
+            text: "A premium decoration is for the celebrations where the setup itself is part of the gift. Fresh flowers, custom printing, a lit name board, a ring frame installation or a full flower wall — the elements that turn a setup from beautiful into unforgettable. A verified premium decorator and their team arrive with the full setup, build it in two to three hours and leave a space that photographs like a professional shoot. Premium decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2097,7 +2097,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A premium setup starts at Rs 5,000 and goes up based on the elements chosen. A chrome balloon wall with fresh flowers and a lit name board runs Rs 5,000 to Rs 9,999. A full flower wall or ring frame installation runs Rs 10,000 to Rs 20,000. A bespoke large-format setup for a milestone birthday, anniversary or proposal goes from Rs 20,000.",
+            text: "A premium setup starts at Rs 1,599 and goes up based on the elements chosen. A chrome balloon wall with fresh flowers and a lit name board runs Rs 5,000 to Rs 9,999. A full flower wall or ring frame installation runs Rs 10,000 to Rs 20,000. A bespoke large-format setup for a milestone birthday, anniversary or proposal goes from Rs 20,000.",
           },
           {
             type: "table",
@@ -2123,7 +2123,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does premium decoration cost?",
-        answer: "Premium setups start at Rs 5,000. A chrome balloon wall with fresh flowers and a lit name board runs Rs 5,000 to Rs 10,000. A full flower wall or ring frame installation runs Rs 10,000 to Rs 20,000. A bespoke large-format setup goes from Rs 20,000.",
+        answer: "Premium setups start at Rs 1,599. A chrome balloon wall with fresh flowers and a lit name board runs Rs 5,000 to Rs 10,000. A full flower wall or ring frame installation runs Rs 10,000 to Rs 20,000. A bespoke large-format setup goes from Rs 20,000.",
       },
       {
         question: "What makes a decoration premium?",
@@ -2152,7 +2152,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The wedding car is in every photograph from the departure, and the right decoration makes it look like it was always part of the plan. A verified decorator arrives at the vehicle's location, sets up the floral and ribbon arrangement in 30 to 45 minutes, and leaves the car ready to drive. Wedding car decoration starts at Rs 1,999, with same-day bookings available in most cities.",
+            text: "The wedding car is in every photograph from the departure, and the right decoration makes it look like it was always part of the plan. A verified decorator arrives at the vehicle's location, sets up the floral and ribbon arrangement in 30 to 45 minutes, and leaves the car ready to drive. Wedding car decoration starts at Rs 1,599, with same-day bookings available in most cities.",
           },
         ],
       },
@@ -2179,7 +2179,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple flower bonnet decoration with ribbon and a Just Married sign starts at Rs 1,999. A full wedding car with fresh roses on the bonnet, ribbon draping along the body and a floral arch over the roof runs Rs 3,500 to Rs 7,000. A premium setup with a custom floral arch, rose garland inside the cabin and personalised pennant goes from Rs 7,000.",
+            text: "A simple flower bonnet decoration with ribbon and a Just Married sign starts at Rs 1,599. A full wedding car with fresh roses on the bonnet, ribbon draping along the body and a floral arch over the roof runs Rs 3,500 to Rs 7,000. A premium setup with a custom floral arch, rose garland inside the cabin and personalised pennant goes from Rs 7,000.",
           },
           {
             type: "table",
@@ -2205,7 +2205,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does wedding car decoration cost?",
-        answer: "A simple bonnet flower arrangement with ribbon draping and a Just Married sign starts at Rs 1,999. A full floral car with a roof arch runs Rs 3,500 to Rs 7,000. A premium setup with a cabin rose garland and personalised pennant goes from Rs 7,000.",
+        answer: "A simple bonnet flower arrangement with ribbon draping and a Just Married sign starts at Rs 1,599. A full floral car with a roof arch runs Rs 3,500 to Rs 7,000. A premium setup with a cabin rose garland and personalised pennant goes from Rs 7,000.",
       },
       {
         question: "What does wedding car decoration include?",
@@ -2234,7 +2234,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The mehendi evening is its own occasion: intimate, unhurried, and full of the kind of conversation and colour that only happens with the women closest to the bride. The decoration should match that energy, vibrant, layered and warm, without swallowing the event. A verified decorator sets up the mehendi space before the artist and the guests arrive. Mehendi decoration starts at Rs 1,999.",
+            text: "The mehendi evening is its own occasion: intimate, unhurried, and full of the kind of conversation and colour that only happens with the women closest to the bride. The decoration should match that energy, vibrant, layered and warm, without swallowing the event. A verified decorator sets up the mehendi space before the artist and the guests arrive. Mehendi decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2261,7 +2261,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple mehendi setup with a fabric backdrop, marigold garlands and a floor cushion seating arrangement starts at Rs 1,999. A fuller setup with tassel embellishments, string lights and a printed name backdrop runs Rs 3,500 to Rs 7,000. A premium setup for a large terrace or function room goes from Rs 7,000.",
+            text: "A simple mehendi setup with a fabric backdrop, marigold garlands and a floor cushion seating arrangement starts at Rs 1,599. A fuller setup with tassel embellishments, string lights and a printed name backdrop runs Rs 3,500 to Rs 7,000. A premium setup for a large terrace or function room goes from Rs 7,000.",
           },
           {
             type: "table",
@@ -2287,7 +2287,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does mehendi decoration cost?",
-        answer: "A simple backdrop, garlands and floor cushion seating starts at Rs 1,999. A full setup with tassel embellishments, string lights and a rangoli runs Rs 3,500 to Rs 7,000. A premium terrace or function room setup goes from Rs 7,000.",
+        answer: "A simple backdrop, garlands and floor cushion seating starts at Rs 1,599. A full setup with tassel embellishments, string lights and a rangoli runs Rs 3,500 to Rs 7,000. A premium terrace or function room setup goes from Rs 7,000.",
       },
       {
         question: "What does mehendi decoration include?",
@@ -2316,7 +2316,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The haldi ceremony is the purest, most unscripted moment in a wedding, and the decoration should match that joyful, a little chaotic energy. Yellow everywhere, marigolds, banana leaves and the smell of turmeric in the air. A verified decorator sets up the haldi space before the family gathers and leaves the area ready for the ceremony, the laughter and the photographs that follow. Haldi decoration starts at Rs 1,999.",
+            text: "The haldi ceremony is the purest, most unscripted moment in a wedding, and the decoration should match that joyful, a little chaotic energy. Yellow everywhere, marigolds, banana leaves and the smell of turmeric in the air. A verified decorator sets up the haldi space before the family gathers and leaves the area ready for the ceremony, the laughter and the photographs that follow. Haldi decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2343,7 +2343,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple marigold backdrop and seating arrangement starts at Rs 1,999. A full haldi setup with a banana leaf and flower arch, marigold draping and a floor arrangement runs Rs 3,500 to Rs 6,999. A premium setup for a large lawn or function area goes from Rs 7,000.",
+            text: "A simple marigold backdrop and seating arrangement starts at Rs 1,599. A full haldi setup with a banana leaf and flower arch, marigold draping and a floor arrangement runs Rs 3,500 to Rs 6,999. A premium setup for a large lawn or function area goes from Rs 7,000.",
           },
           {
             type: "table",
@@ -2369,7 +2369,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does haldi decoration cost?",
-        answer: "A simple marigold backdrop and seating starts at Rs 1,999. A full haldi with a banana leaf arch and marigold draping runs Rs 3,500 to Rs 7,000. A premium lawn or large venue setup goes from Rs 7,000.",
+        answer: "A simple marigold backdrop and seating starts at Rs 1,599. A full haldi with a banana leaf arch and marigold draping runs Rs 3,500 to Rs 7,000. A premium lawn or large venue setup goes from Rs 7,000.",
       },
       {
         question: "What does haldi decoration include?",
@@ -2398,7 +2398,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The annaprashan, or rice ceremony, is one of the first major milestones in a baby's life, and it deserves a setting that feels as special as the moment. A verified decorator sets up the ceremony area before the family arrives, builds the backdrop and the seating arrangement in about an hour, and leaves everything ready for the pandit, the photographs and the first bite. Annaprashan decoration starts at Rs 1,499.",
+            text: "The annaprashan, or rice ceremony, is one of the first major milestones in a baby's life, and it deserves a setting that feels as special as the moment. A verified decorator sets up the ceremony area before the family arrives, builds the backdrop and the seating arrangement in about an hour, and leaves everything ready for the pandit, the photographs and the first bite. Annaprashan decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2425,7 +2425,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple backdrop and baby seating area decoration starts at Rs 1,499. A full annaprashan setup with a pastel balloon wall, foil name and puja corner runs Rs 2,500 to Rs 5,000. A premium setup with fresh flowers, a flower arch and full ceremony area decoration goes from Rs 5,000.",
+            text: "A simple backdrop and baby seating area decoration starts at Rs 1,599. A full annaprashan setup with a pastel balloon wall, foil name and puja corner runs Rs 2,500 to Rs 5,000. A premium setup with fresh flowers, a flower arch and full ceremony area decoration goes from Rs 1,599.",
           },
         ],
       },
@@ -2442,7 +2442,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does annaprashan decoration cost?",
-        answer: "A simple backdrop and baby seating area starts at Rs 1,499. A full setup with a pastel balloon wall, foil name and puja corner runs Rs 2,500 to Rs 5,000. A premium fresh flower setup goes from Rs 5,000.",
+        answer: "A simple backdrop and baby seating area starts at Rs 1,599. A full setup with a pastel balloon wall, foil name and puja corner runs Rs 2,500 to Rs 5,000. A premium fresh flower setup goes from Rs 1,599.",
       },
       {
         question: "What does annaprashan decoration include?",
@@ -2471,7 +2471,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "The name reveal is a growing tradition in Indian families, a moment to gather the people who matter most and announce the baby's name with the same joy it was chosen with. A verified decorator sets up the reveal space before the guests arrive, and leaves everything ready for the announcement. Name reveal decoration starts at Rs 1,499.",
+            text: "The name reveal is a growing tradition in Indian families, a moment to gather the people who matter most and announce the baby's name with the same joy it was chosen with. A verified decorator sets up the reveal space before the guests arrive, and leaves everything ready for the announcement. Name reveal decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2498,7 +2498,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple name reveal setup with a balloon backdrop and foil letters starts at Rs 1,999. A full setup with a question mark backdrop, balloon garland, reveal mechanic and decorated name board runs Rs 3,000 to Rs 5,999. A premium setup with a confetti pull, fresh flowers and a large foil letter installation goes from Rs 6,000.",
+            text: "A simple name reveal setup with a balloon backdrop and foil letters starts at Rs 1,599. A full setup with a question mark backdrop, balloon garland, reveal mechanic and decorated name board runs Rs 3,000 to Rs 5,999. A premium setup with a confetti pull, fresh flowers and a large foil letter installation goes from Rs 1,599.",
           },
         ],
       },
@@ -2515,7 +2515,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does name reveal decoration cost?",
-        answer: "A simple balloon backdrop and foil name letters starts at Rs 1,999. A full setup with a question mark backdrop, reveal mechanic and decorated name board runs Rs 3,000 to Rs 6,000. A premium setup with a confetti pull and fresh flowers goes from Rs 6,000.",
+        answer: "A simple balloon backdrop and foil name letters starts at Rs 1,599. A full setup with a question mark backdrop, reveal mechanic and decorated name board runs Rs 3,000 to Rs 6,000. A premium setup with a confetti pull and fresh flowers goes from Rs 1,599.",
       },
       {
         question: "What does a name reveal decoration include?",
@@ -2544,7 +2544,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A baptism is a deeply personal milestone, the beginning of a faith journey celebrated with family and community. A verified decorator sets up the ceremony and reception area before guests arrive, with everything ready for the service, the photographs and the celebration. Baptism decoration starts at Rs 1,999.",
+            text: "A baptism is a deeply personal milestone, the beginning of a faith journey celebrated with family and community. A verified decorator sets up the ceremony and reception area before guests arrive, with everything ready for the service, the photographs and the celebration. Baptism decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2571,7 +2571,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A simple balloon arch and personalised banner with a cake table decoration starts at Rs 1,999. A full baptism setup with a white floral backdrop, cross or dove balloon accents and a photo corner runs Rs 3,500 to Rs 6,999. A premium setup for both a church ceremony area and a home reception goes from Rs 7,000.",
+            text: "A simple balloon arch and personalised banner with a cake table decoration starts at Rs 1,599. A full baptism setup with a white floral backdrop, cross or dove balloon accents and a photo corner runs Rs 3,500 to Rs 6,999. A premium setup for both a church ceremony area and a home reception goes from Rs 7,000.",
           },
         ],
       },
@@ -2588,7 +2588,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does baptism decoration cost?",
-        answer: "A simple balloon arch and personalised banner with cake table starts at Rs 1,999. A full setup with a floral backdrop, cross accent and photo corner runs Rs 3,500 to Rs 7,000. A premium setup for both the church and a home reception goes from Rs 7,000.",
+        answer: "A simple balloon arch and personalised banner with cake table starts at Rs 1,599. A full setup with a floral backdrop, cross accent and photo corner runs Rs 3,500 to Rs 7,000. A premium setup for both the church and a home reception goes from Rs 7,000.",
       },
       {
         question: "What does baptism decoration include?",
@@ -2617,7 +2617,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A proposal is a moment you plan for weeks and it lasts about sixty seconds. The right decoration sets the scene before the moment and becomes the backdrop for every picture taken after yes. A verified decorator sets up the proposal space, leaves before you arrive and leaves the flowers, the lighting and the layout exactly as planned. Proposal decoration starts at Rs 1,999.",
+            text: "A proposal is a moment you plan for weeks and it lasts about sixty seconds. The right decoration sets the scene before the moment and becomes the backdrop for every picture taken after yes. A verified decorator sets up the proposal space, leaves before you arrive and leaves the flowers, the lighting and the layout exactly as planned. Proposal decoration starts at Rs 1,599.",
           },
         ],
       },
@@ -2644,7 +2644,7 @@ export const allCategoryContent = {
         blocks: [
           {
             type: "paragraph",
-            text: "A rose petal heart arrangement with fairy lights and candles starts at Rs 1,999. A full proposal setup with a balloon wall, fresh flower arch, personalised banner and candle arrangement runs Rs 4,000 to Rs 8,999. A premium setup with a full floral canopy, rose petal floor and a champagne table goes from Rs 9,000.",
+            text: "A rose petal heart arrangement with fairy lights and candles starts at Rs 1,599. A full proposal setup with a balloon wall, fresh flower arch, personalised banner and candle arrangement runs Rs 4,000 to Rs 8,999. A premium setup with a full floral canopy, rose petal floor and a champagne table goes from Rs 9,000.",
           },
           {
             type: "table",
@@ -2670,7 +2670,7 @@ export const allCategoryContent = {
     faqData: () => [
       {
         question: "How much does proposal decoration cost?",
-        answer: "A rose petal arrangement with fairy lights and candles starts at Rs 1,999. A full setup with a balloon wall, fresh flower arch and personalised banner runs Rs 4,000 to Rs 9,000. A premium setup with a floral canopy and champagne table goes from Rs 9,000.",
+        answer: "A rose petal arrangement with fairy lights and candles starts at Rs 1,599. A full setup with a balloon wall, fresh flower arch and personalised banner runs Rs 4,000 to Rs 9,000. A premium setup with a floral canopy and champagne table goes from Rs 9,000.",
       },
       {
         question: "What does proposal decoration include?",

@@ -4,7 +4,7 @@ export const namingCeremonyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A naming ceremony is one of the first big days in a baby's life, and most families now hold it at home with everyone close by. The decoration is what turns the living room into the occasion, a soft backdrop for the blessings, a decorated cradle for the baby, and a corner made for the photos everyone will keep. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before the guests and the priest arrive. Setups start at Rs 1,499, and same-day slots are open in most areas across all 8 cities.",
+        text: "A naming ceremony is one of the first big days in a baby's life, and most families now hold it at home with everyone close by. The decoration is what turns the living room into the occasion, a soft backdrop for the blessings, a decorated cradle for the baby, and a corner made for the photos everyone will keep. That's the part we handle for you. You pick a look, a verified decorator arrives with the whole setup, builds it in about an hour, and has it ready before the guests and the priest arrive. Setups start at Rs 1,599, and same-day slots are open in most areas across all 8 cities.",
       },
     ],
   },
@@ -76,7 +76,7 @@ export const namingCeremonyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "A naming ceremony doesn't need a grand production to feel special. From Rs 1,499 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon or floral wall, the baby's name in foil, a lightly decorated cradle corner, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for intimate ceremonies with close family, where the warmth of the day matters more than the scale of the setup.",
+        text: "A naming ceremony doesn't need a grand production to feel special. From Rs 1,599 you get a clean, photo-ready look, and for a modest budget you can have a pastel balloon or floral wall, the baby's name in foil, a lightly decorated cradle corner, and warm fairy lights. These are sized for a regular apartment living room and are a favourite for intimate ceremonies with close family, where the warmth of the day matters more than the scale of the setup.",
       },
     ],
   },
@@ -103,13 +103,13 @@ export const namingCeremonyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk numbers plainly. Naming ceremony decoration at home starts at Rs 1,499 for a simple balloon or pastel wall setup. A themed setup with a decorated cradle, a foil name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral cradle, a name board and a stage backdrop goes from Rs 5,000 upward. Three things move the price: whether you want a balloon look or fresh flowers, since flowers cost more, the size of the setup and the cradle work, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
+        text: "Let's talk numbers plainly. Naming ceremony decoration at home starts at Rs 1,599 for a simple balloon or pastel wall setup. A themed setup with a decorated cradle, a foil name and lights runs Rs 2,500 to Rs 5,000, and a premium look with fresh flowers, a full floral cradle, a name board and a stage backdrop goes from Rs 1,599 upward. Three things move the price: whether you want a balloon look or fresh flowers, since flowers cost more, the size of the setup and the cradle work, and your city. Whatever you see at booking is what you pay, with no visit fee and nothing added on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple balloon or pastel wall", "Rs 1,499 to Rs 2,499"],
+          ["Simple balloon or pastel wall", "Rs 1,599 to Rs 2,499"],
           ["Themed with decorated cradle and name", "Rs 2,500 to Rs 4,999"],
           ["With fresh flowers", "Rs 3,500 and above"],
           ["Premium floral and stage", "Rs 6,000 and above"],
@@ -131,7 +131,7 @@ export const namingCeremonyDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,499, an on-time setup that's ready before your guests and priest arrive, and real photographs from actual ceremonies rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things. Verified decorators in all 8 cities, honest pricing from Rs 1,599, an on-time setup that's ready before your guests and priest arrive, and real photographs from actual ceremonies rather than stock images. Thousands of celebrations set up, and a 5.0 rating from verified customers who mostly found us after one uneven experience elsewhere.",
       },
     ],
   },

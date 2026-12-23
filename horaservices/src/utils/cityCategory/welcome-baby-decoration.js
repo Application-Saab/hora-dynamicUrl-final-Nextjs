@@ -4,10 +4,10 @@ export const welcomeBabyDecoration = {
   "welcome-baby-decoration": {
     mumbai: {
       city: "Mumbai", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Mumbai, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Mumbai from Rs 1,499. Pastel welcome home setups for newborns at home in Andheri, Powai and Navi Mumbai.",
+      title: "Welcome Baby Decoration in Mumbai, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Mumbai from Rs 1,599. Pastel welcome home setups for newborns at home in Andheri, Powai and Navi Mumbai.",
       heading: "Welcome Baby Decoration in Mumbai",
-      intro: "A newborn's first day home should feel like the occasion it is. Soft balloon clusters, a Welcome Baby backdrop, flowers and fairy lights turn the living room into a gentle, beautiful greeting for the baby and a memorable moment for the parents. A verified decorator sets it up while the parents are still at the hospital, so everything is ready when they walk in the door. Welcome baby decoration in Mumbai starts at Rs 1,499.",
+      intro: "A newborn's first day home should feel like the occasion it is. Soft balloon clusters, a Welcome Baby backdrop, flowers and fairy lights turn the living room into a gentle, beautiful greeting for the baby and a memorable moment for the parents. A verified decorator sets it up while the parents are still at the hospital, so everything is ready when they walk in the door. Welcome baby decoration in Mumbai starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Mumbai",
       homeParagraphs: [
         "We time the setup carefully so the room is decorated and the decorator is gone before the family arrives home. Share the expected time and whoever has access to the flat, and we coordinate around that.",
@@ -23,10 +23,10 @@ export const welcomeBabyDecoration = {
     },
     bangalore: {
       city: "Bangalore", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Bangalore, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Bangalore from Rs 1,499. Pastel welcome home setups for newborns in Whitefield, Koramangala and HSR.",
+      title: "Welcome Baby Decoration in Bangalore, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Bangalore from Rs 1,599. Pastel welcome home setups for newborns in Whitefield, Koramangala and HSR.",
       heading: "Welcome Baby Decoration in Bangalore",
-      intro: "The day a newborn comes home is one of the most significant days in any family's life, and the decoration should match that feeling. A soft pastel Welcome Baby backdrop, balloon clusters, flowers and warm lights transform the living room into a gentle celebration. A verified decorator arrives while the family is still at the hospital, sets up quietly, and leaves everything perfect for when the parents walk in. Welcome baby decoration in Bangalore starts at Rs 1,499.",
+      intro: "The day a newborn comes home is one of the most significant days in any family's life, and the decoration should match that feeling. A soft pastel Welcome Baby backdrop, balloon clusters, flowers and warm lights transform the living room into a gentle celebration. A verified decorator arrives while the family is still at the hospital, sets up quietly, and leaves everything perfect for when the parents walk in. Welcome baby decoration in Bangalore starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Bangalore",
       homeParagraphs: [
         "Share the expected arrival time and who has access, and we coordinate the setup around the hospital discharge time so the room is ready and the decorator is gone when the family arrives.",
@@ -42,10 +42,10 @@ export const welcomeBabyDecoration = {
     },
     hyderabad: {
       city: "Hyderabad", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Hyderabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Hyderabad from Rs 1,499. Pastel welcome home setups for newborns in Gachibowli, HITEC City and Banjara Hills.",
+      title: "Welcome Baby Decoration in Hyderabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Hyderabad from Rs 1,599. Pastel welcome home setups for newborns in Gachibowli, HITEC City and Banjara Hills.",
       heading: "Welcome Baby Decoration in Hyderabad",
-      intro: "A newborn coming home to a decorated living room is one of those moments that gets photographed and remembered for years. Soft pastels, a Welcome Baby backdrop, balloon clusters and flowers make the room feel warm and celebratory without being overwhelming. A verified decorator sets it up while the family is still at the hospital and leaves everything perfect. Welcome baby decoration in Hyderabad starts at Rs 1,499.",
+      intro: "A newborn coming home to a decorated living room is one of those moments that gets photographed and remembered for years. Soft pastels, a Welcome Baby backdrop, balloon clusters and flowers make the room feel warm and celebratory without being overwhelming. A verified decorator sets it up while the family is still at the hospital and leaves everything perfect. Welcome baby decoration in Hyderabad starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Hyderabad",
       homeParagraphs: [
         "For joint family setups in Hyderabad where grandparents and extended family are at home, we can dress a larger space — a full living room backdrop, balloon garland and flower arrangement.",
@@ -60,10 +60,10 @@ export const welcomeBabyDecoration = {
     },
     delhi: {
       city: "Delhi", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Delhi, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Delhi from Rs 1,499. Pastel welcome home setups for newborns across South Delhi, Dwarka and Rohini.",
+      title: "Welcome Baby Decoration in Delhi, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Delhi from Rs 1,599. Pastel welcome home setups for newborns across South Delhi, Dwarka and Rohini.",
       heading: "Welcome Baby Decoration in Delhi",
-      intro: "The first moments a newborn spends at home deserve a beautiful welcome. A soft pastel backdrop, gentle balloon clusters, fresh flowers and warm lights make the living room feel like a celebration without being too loud or bright. A verified decorator sets it up while the family is at the hospital, leaves well before they arrive, and the room is ready. Welcome baby decoration in Delhi starts at Rs 1,499.",
+      intro: "The first moments a newborn spends at home deserve a beautiful welcome. A soft pastel backdrop, gentle balloon clusters, fresh flowers and warm lights make the living room feel like a celebration without being too loud or bright. A verified decorator sets it up while the family is at the hospital, leaves well before they arrive, and the room is ready. Welcome baby decoration in Delhi starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Delhi",
       homeParagraphs: [
         "Larger homes in south Delhi and Rohini allow for a full living room setup — backdrop, balloon garland, flower arrangement and fairy lights across the room.",
@@ -78,10 +78,10 @@ export const welcomeBabyDecoration = {
     },
     noida: {
       city: "Noida", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Noida, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Noida from Rs 1,499. Pastel welcome home setups for newborns across Sectors 50, 137 and Greater Noida.",
+      title: "Welcome Baby Decoration in Noida, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Noida from Rs 1,599. Pastel welcome home setups for newborns across Sectors 50, 137 and Greater Noida.",
       heading: "Welcome Baby Decoration in Noida",
-      intro: "A welcome baby setup in a Noida society flat is a beautiful way to greet a newborn's first day home. Soft pastels, a backdrop, balloon clusters and fairy lights in the living room make the moment feel as significant as it is. A verified decorator coordinates the gate pass, sets up while the family is still at the hospital, and leaves well before they arrive. Welcome baby decoration in Noida starts at Rs 1,499.",
+      intro: "A welcome baby setup in a Noida society flat is a beautiful way to greet a newborn's first day home. Soft pastels, a backdrop, balloon clusters and fairy lights in the living room make the moment feel as significant as it is. A verified decorator coordinates the gate pass, sets up while the family is still at the hospital, and leaves well before they arrive. Welcome baby decoration in Noida starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Noida",
       homeParagraphs: [
         "Share the tower, flat number and a security contact, and we coordinate the gate pass so the decorator can access the flat and set up without any delay.",
@@ -96,10 +96,10 @@ export const welcomeBabyDecoration = {
     },
     gurugram: {
       city: "Gurugram", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Gurugram, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Gurugram from Rs 1,499. Pastel welcome home setups for newborns in DLF, Golf Course Road and Sohna Road.",
+      title: "Welcome Baby Decoration in Gurugram, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Gurugram from Rs 1,599. Pastel welcome home setups for newborns in DLF, Golf Course Road and Sohna Road.",
       heading: "Welcome Baby Decoration in Gurugram",
-      intro: "A newborn coming home to a decorated room is a moment no one forgets. A Welcome Baby backdrop, soft balloon clusters, flowers and warm lights in the living room make it feel like a proper celebration without being loud or overwhelming. A verified decorator handles the society gate pass, sets up while the family is still at the hospital, and is gone before they arrive. Welcome baby decoration in Gurugram starts at Rs 1,499.",
+      intro: "A newborn coming home to a decorated room is a moment no one forgets. A Welcome Baby backdrop, soft balloon clusters, flowers and warm lights in the living room make it feel like a proper celebration without being loud or overwhelming. A verified decorator handles the society gate pass, sets up while the family is still at the hospital, and is gone before they arrive. Welcome baby decoration in Gurugram starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Gurugram",
       homeParagraphs: [
         "DLF and Golf Course Road flats with large living rooms allow for a full backdrop, balloon garland and flower arrangement that fills the space beautifully.",
@@ -114,10 +114,10 @@ export const welcomeBabyDecoration = {
     },
     ghaziabad: {
       city: "Ghaziabad", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Ghaziabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Ghaziabad from Rs 1,499. Pastel welcome home setups for newborns in Indirapuram, Vaishali and Raj Nagar.",
+      title: "Welcome Baby Decoration in Ghaziabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Ghaziabad from Rs 1,599. Pastel welcome home setups for newborns in Indirapuram, Vaishali and Raj Nagar.",
       heading: "Welcome Baby Decoration in Ghaziabad",
-      intro: "A newborn's first day at home is a family occasion, and the decoration makes it feel like one. A Welcome Baby backdrop, soft balloon clusters and fairy lights in the living room set the tone perfectly. A verified decorator coordinates the gate pass, sets up while the family is still at the hospital, and leaves everything ready. Welcome baby decoration in Ghaziabad starts at Rs 1,499.",
+      intro: "A newborn's first day at home is a family occasion, and the decoration makes it feel like one. A Welcome Baby backdrop, soft balloon clusters and fairy lights in the living room set the tone perfectly. A verified decorator coordinates the gate pass, sets up while the family is still at the hospital, and leaves everything ready. Welcome baby decoration in Ghaziabad starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Ghaziabad",
       homeParagraphs: [
         "Share the society, tower and flat number along with a security contact, and we coordinate the gate pass so the decorator can set up undisturbed.",
@@ -132,10 +132,10 @@ export const welcomeBabyDecoration = {
     },
     faridabad: {
       city: "Faridabad", category: "Welcome Baby Decoration",
-      title: "Welcome Baby Decoration in Faridabad, Setups from Rs 1,499 | HORA",
-      metaDescription: "Welcome baby decoration in Faridabad from Rs 1,499. Pastel welcome home setups for newborns across old sectors, NIT and Greater Faridabad.",
+      title: "Welcome Baby Decoration in Faridabad, Setups from Rs 1,599 | HORA",
+      metaDescription: "Welcome baby decoration in Faridabad from Rs 1,599. Pastel welcome home setups for newborns across old sectors, NIT and Greater Faridabad.",
       heading: "Welcome Baby Decoration in Faridabad",
-      intro: "The day a newborn comes home deserves a setup that makes the moment feel as big as it is. Soft pastel balloons, a Welcome Baby backdrop and fairy lights in the living room create a warm, beautiful greeting. A verified decorator sets it up while the family is at the hospital and leaves well before they arrive home. Welcome baby decoration in Faridabad starts at Rs 1,499.",
+      intro: "The day a newborn comes home deserves a setup that makes the moment feel as big as it is. Soft pastel balloons, a Welcome Baby backdrop and fairy lights in the living room create a warm, beautiful greeting. A verified decorator sets it up while the family is at the hospital and leaves well before they arrive home. Welcome baby decoration in Faridabad starts at Rs 1,599.",
       homeHeading: "Welcome home setups in Faridabad",
       homeParagraphs: [
         "Builder floors and independent houses in the old sectors often have a large drawing room that works beautifully for a welcome baby setup with extended family gathered.",

@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Mehendi decoration in Mumbai sets up the pre-wedding function that the bridesmaids look forward to most. A soft floral backdrop, fairy lights, boho cushion seating on the floor, a styled mehendi table with tea lights and fresh flowers, and a Welcome Bride-To-Be sign. The look is warm, romantic and designed for photographs. A verified decorator sets it up at the venue. Mehendi decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Mehendi decoration in Bangalore creates the perfect pre-wedding setting for the bride and her squad. A soft floral backdrop, fairy lights, boho floor cushion seating, a styled mehendi table with tea lights and flowers. The look is relaxed, romantic and photograph-ready. Mehendi decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Mehendi decoration in Hyderabad sets up the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. The look is warm and romantic, designed for the photographs that the wedding album remembers. Mehendi decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Mehendi decoration in Delhi covers the most photographed pre-wedding function. A soft floral backdrop, fairy lights, boho floor cushion seating, a styled mehendi table and a welcome sign set the mood for the bride and her squad. Mehendi decoration in Delhi starts at Rs 1,499.",
-  noida: "Mehendi decoration in Noida sets up the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. A verified decorator coordinates the gate pass and sets it up at the venue. Mehendi decoration in Noida starts at Rs 1,499.",
-  gurugram: "Mehendi decoration in Gurugram sets up the pre-wedding function with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table with tea lights. The look is romantic and photograph-ready. Mehendi decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Mehendi decoration in Ghaziabad covers the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. A verified decorator handles the gate pass and setup. Mehendi decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Mehendi decoration in Faridabad sets up the pre-wedding function with a soft floral backdrop, fairy lights, boho floor cushion seating and a styled mehendi table. Mehendi decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Mehendi decoration in Mumbai sets up the pre-wedding function that the bridesmaids look forward to most. A soft floral backdrop, fairy lights, boho cushion seating on the floor, a styled mehendi table with tea lights and fresh flowers, and a Welcome Bride-To-Be sign. The look is warm, romantic and designed for photographs. A verified decorator sets it up at the venue. Mehendi decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Mehendi decoration in Bangalore creates the perfect pre-wedding setting for the bride and her squad. A soft floral backdrop, fairy lights, boho floor cushion seating, a styled mehendi table with tea lights and flowers. The look is relaxed, romantic and photograph-ready. Mehendi decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Mehendi decoration in Hyderabad sets up the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. The look is warm and romantic, designed for the photographs that the wedding album remembers. Mehendi decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Mehendi decoration in Delhi covers the most photographed pre-wedding function. A soft floral backdrop, fairy lights, boho floor cushion seating, a styled mehendi table and a welcome sign set the mood for the bride and her squad. Mehendi decoration in Delhi starts at Rs 1,599.",
+  noida: "Mehendi decoration in Noida sets up the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. A verified decorator coordinates the gate pass and sets it up at the venue. Mehendi decoration in Noida starts at Rs 1,599.",
+  gurugram: "Mehendi decoration in Gurugram sets up the pre-wedding function with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table with tea lights. The look is romantic and photograph-ready. Mehendi decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Mehendi decoration in Ghaziabad covers the pre-wedding celebration with a soft floral backdrop, fairy lights, boho cushion seating and a styled mehendi table. A verified decorator handles the gate pass and setup. Mehendi decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Mehendi decoration in Faridabad sets up the pre-wedding function with a soft floral backdrop, fairy lights, boho floor cushion seating and a styled mehendi table. Mehendi decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const mehendiDecoration = {
   "mehendi-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Mehendi Decoration",
-    title: `Mehendi Decoration in ${cityNames[city]}, Boho Floral Setups from Rs 1,499 | HORA`,
-    metaDescription: `Mehendi decoration in ${cityNames[city]} from Rs 1,499. Soft floral backdrops, boho cushion seating and fairy lights for pre-wedding mehendi functions.`,
+    title: `Mehendi Decoration in ${cityNames[city]}, Boho Floral Setups from Rs 1,599 | HORA`,
+    metaDescription: `Mehendi decoration in ${cityNames[city]} from Rs 1,599. Soft floral backdrops, boho cushion seating and fairy lights for pre-wedding mehendi functions.`,
     heading: `Mehendi Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Mehendi function setups in ${cityNames[city]}`,

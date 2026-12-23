@@ -2,7 +2,7 @@ export const welcomeBabyDecorationFAQData = () => [
   {
     question: "How much does welcome baby decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple pastel balloon wall. A themed look with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with entrance and room decoration goes from Rs 5,000 upward. Fresh flowers cost more than balloons, and decorating the entrance, wall and room together costs more than a single wall. You'll see the full price at booking, and it doesn't change on the day.",
+      "It starts at Rs 1,599 for a simple pastel balloon wall. A themed look with a decorated entrance, the baby's name and lights runs Rs 2,500 to Rs 5,000, and a premium floral setup with entrance and room decoration goes from Rs 1,599 upward. Fresh flowers cost more than balloons, and decorating the entrance, wall and room together costs more than a single wall. You'll see the full price at booking, and it doesn't change on the day.",
   },
   {
     question: "Can you set it up as a surprise before we get home?",

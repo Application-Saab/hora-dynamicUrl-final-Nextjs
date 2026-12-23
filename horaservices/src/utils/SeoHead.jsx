@@ -10,8 +10,8 @@ const seoData = {
   "kids-birthday-decoration": {
     title: (location) =>
       location
-        ? `Kids Birthday Balloon Decoration in ${location} by Professional Decorators, Starting at ₹1199`
-        : "Kids' Birthday Balloon Decoration by Professional Decorators, Starting at ₹1199",
+        ? `Kids Birthday Balloon Decoration in ${location} by Professional Decorators, Starting at ₹1599`
+        : "Kids' Birthday Balloon Decoration by Professional Decorators, Starting at ₹1599",
     description: (location) =>
       location
         ? `At Hora in ${location}, 🎉 Explore popular themes like jungle 🌴, Cocomelon 🍉, candy 🍭, unicorn 🦄, dinosaur 🦖, superhero 🦸‍♂️, princess 👑, space 🚀, pirate 🏴‍☠️, Baby Boss 👔, Barbie 💖, and cars 🚗. Book your perfect party decor today! 🎈✨`
@@ -20,8 +20,8 @@ const seoData = {
   "birthday-decoration": {
     title: (location) =>
       location
-        ? `Birthday Balloon Decoration in ${location} at Home by Professional Decorators, Starting at ₹1199`
-        : "Birthday Balloon Decoration at Home by Professional Decorators, Starting at ₹1199",
+        ? `Birthday Balloon Decoration in ${location} at Home by Professional Decorators, Starting at ₹1599`
+        : "Birthday Balloon Decoration at Home by Professional Decorators, Starting at ₹1599",
     description: (location) =>
       location
         ? `Celebrate birthdays in ${location} with balloon & flower decorations by professional decorators. Customize your party and make it unforgettable! 🎉`
@@ -30,8 +30,8 @@ const seoData = {
   "anniversary-decoration": {
     title: (location) =>
       location
-        ? `Anniversary Decorations in ${location} with Balloon & Rose Petals, Starting at ₹1199`
-        : "Anniversary Decorations with Balloon & Rose Petals, Starting at ₹1199",
+        ? `Anniversary Decorations in ${location} with Balloon & Rose Petals, Starting at ₹1599`
+        : "Anniversary Decorations with Balloon & Rose Petals, Starting at ₹1599",
     description: (location) =>
       location
         ? `Make your anniversary in ${location} magical with elegant balloon & rose petal decorations. Book directly online! 💖`
@@ -40,8 +40,8 @@ const seoData = {
   "first-night-decoration": {
     title: (location) =>
       location
-        ? `First Night Decorations in ${location} with Balloon & Rose Petals, Starting at ₹1199`
-        : "First Night Decorations with Balloon & Rose Petals, Starting at ₹1199",
+        ? `First Night Decorations in ${location} with Balloon & Rose Petals, Starting at ₹1599`
+        : "First Night Decorations with Balloon & Rose Petals, Starting at ₹1599",
     description: (location) =>
       location
         ? `Make your first night in ${location} special with beautiful balloon & rose petal decorations. Book online today! 💕`
@@ -50,8 +50,8 @@ const seoData = {
   "baby-shower-decoration": {
     title: (location) =>
       location
-        ? `Baby Shower in ${location} with Latest Designs by Professional Decorators, Starting at ₹1199`
-        : "Baby Shower with Latest Designs by Professional Decorators, Starting at ₹1199",
+        ? `Baby Shower in ${location} with Latest Designs by Professional Decorators, Starting at ₹1599`
+        : "Baby Shower with Latest Designs by Professional Decorators, Starting at ₹1599",
     description: (location) =>
       location
         ? `Plan the perfect baby shower in ${location} with stunning balloon & floral decorations by professional decorators. Book now! 🍼`
@@ -60,8 +60,8 @@ const seoData = {
   "welcome-baby-decoration": {
     title: (location) =>
       location
-        ? `Baby Welcome Decoration in ${location} at Home by Professional Decorators, Starting at ₹1199`
-        : "Baby Welcome Decoration at Home by Professional Decorators, Starting at ₹1199",
+        ? `Baby Welcome Decoration in ${location} at Home by Professional Decorators, Starting at ₹1599`
+        : "Baby Welcome Decoration at Home by Professional Decorators, Starting at ₹1599",
     description: (location) =>
       location
         ? `Welcome your little one in ${location} with beautiful home decorations by professional decorators. Book today! 👶`
@@ -70,8 +70,8 @@ const seoData = {
   "haldi-mehendi-decoration": {
     title: (location) =>
       location
-        ? `Haldi Decoration in ${location} with Latest Designs, Starting at ₹3000`
-        : "Haldi Decoration with Latest Designs, Starting at ₹3000",
+        ? `Haldi Decoration in ${location} with Latest Designs, Starting at ₹1599`
+        : "Haldi Decoration with Latest Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Brighten up your Haldi ceremony in ${location} with vibrant and elegant décor! 🌼✨ Explore our stunning Haldi decoration setups.`
@@ -80,8 +80,8 @@ const seoData = {
   "naming-ceremony-decoration": {
     title: (location) =>
       location
-        ? `Naming Ceremony Decoration in ${location} with Latest Designs, Starting at ₹3000`
-        : "Naming Ceremony Decoration with Latest Designs, Starting at ₹3000",
+        ? `Naming Ceremony Decoration in ${location} with Latest Designs, Starting at ₹1599`
+        : "Naming Ceremony Decoration with Latest Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Celebrate your baby's naming ceremony in ${location} with beautiful & customized decorations. Book HORA today! 🎀`
@@ -90,8 +90,8 @@ const seoData = {
   "nation-pride-decoration": {
     title: (location) =>
       location
-        ? `Nation Pride Decoration in ${location} with Latest Designs, Starting at ₹3000`
-        : "Nation Pride Decoration with Latest Designs, Starting at ₹3000",
+        ? `Nation Pride Decoration in ${location} with Latest Designs, Starting at ₹1599`
+        : "Nation Pride Decoration with Latest Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Celebrate national pride in ${location} with patriotic balloon & flag decorations. Book HORA today! 🇮🇳`
@@ -100,8 +100,8 @@ const seoData = {
   "house-warming-decoration": {
     title: (location) =>
       location
-        ? `House Warming Decoration in ${location} with Elegant Balloon & Flower Decor, Starting at ₹1999`
-        : "House Warming Decoration with Elegant Balloon & Flower Decor, Starting at ₹1999",
+        ? `House Warming Decoration in ${location} with Elegant Balloon & Flower Decor, Starting at ₹1599`
+        : "House Warming Decoration with Elegant Balloon & Flower Decor, Starting at ₹1599",
     description: (location) =>
       location
         ? `Celebrate your new home in ${location} with elegant balloon & flower decorations. Book HORA today! 🏠✨`
@@ -110,8 +110,8 @@ const seoData = {
   "premium-decoration": {
     title: (location) =>
       location
-        ? `Stage Decoration in ${location} with Premium Balloon & Flower Designs, Starting at ₹3000`
-        : "Stage Decoration with Premium Balloon & Flower Designs, Starting at ₹3000",
+        ? `Stage Decoration in ${location} with Premium Balloon & Flower Designs, Starting at ₹1599`
+        : "Stage Decoration with Premium Balloon & Flower Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Get premium stage decoration in ${location} with stunning balloon & floral designs for any occasion. Book HORA! 🌸`
@@ -120,8 +120,8 @@ const seoData = {
   "wedding": {
     title: (location) =>
       location
-        ? `Wedding Decoration in ${location} with Stunning Balloon & Floral Designs, Starting at ₹4999`
-        : "Wedding Decoration with Stunning Balloon & Floral Designs, Starting at ₹4999",
+        ? `Wedding Decoration in ${location} with Stunning Balloon & Floral Designs, Starting at ₹1599`
+        : "Wedding Decoration with Stunning Balloon & Floral Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Make your wedding in ${location} unforgettable with stunning balloon & floral decorations. Book HORA today! 💍`
@@ -130,8 +130,8 @@ const seoData = {
   "wedding-decoration": {
     title: (location) =>
       location
-        ? `Wedding Decoration in ${location} with Stunning Balloon & Floral Designs, Starting at ₹4999`
-        : "Wedding Decoration with Stunning Balloon & Floral Designs, Starting at ₹4999",
+        ? `Wedding Decoration in ${location} with Stunning Balloon & Floral Designs, Starting at ₹1599`
+        : "Wedding Decoration with Stunning Balloon & Floral Designs, Starting at ₹1599",
     description: (location) =>
       location
         ? `Make your wedding in ${location} unforgettable with stunning balloon & floral decorations. Book HORA today! 💍`
@@ -140,8 +140,8 @@ const seoData = {
   "bachelorette-decoration": {
     title: (location) =>
       location
-        ? `Bachelorette Party Decoration in ${location} with Trendy Balloon & Theme Decor, Starting at ₹1999`
-        : "Bachelorette Party Decoration with Trendy Balloon & Theme Decor, Starting at ₹1999",
+        ? `Bachelorette Party Decoration in ${location} with Trendy Balloon & Theme Decor, Starting at ₹1599`
+        : "Bachelorette Party Decoration with Trendy Balloon & Theme Decor, Starting at ₹1599",
     description: (location) =>
       location
         ? `Throw the ultimate bachelorette party in ${location} with trendy balloon & theme decorations. Book HORA! 🥂`
@@ -150,8 +150,8 @@ const seoData = {
   "corporate-showrooms-decoration": {
     title: (location) =>
       location
-        ? `Corporate Showroom Decoration in ${location} for Product Launches & Brand Promotions, Starting at ₹3999`
-        : "Corporate Showroom Decoration for Product Launches & Brand Promotions, Starting at ₹3999",
+        ? `Corporate Showroom Decoration in ${location} for Product Launches & Brand Promotions, Starting at ₹1599`
+        : "Corporate Showroom Decoration for Product Launches & Brand Promotions, Starting at ₹1599",
     description: (location) =>
       location
         ? `Transform your corporate showroom in ${location} with professional decoration for product launches, exhibitions & brand promotions. Book HORA today! 🏢✨`
@@ -160,8 +160,8 @@ const seoData = {
   "car-decoration": {
     title: (location) =>
       location
-        ? `Car Decoration in ${location} for Weddings, Engagements & Special Occasions, Starting at ₹999`
-        : "Car Decoration for Weddings, Engagements & Special Occasions, Starting at ₹999",
+        ? `Car Decoration in ${location} for Weddings, Engagements & Special Occasions, Starting at ₹1599`
+        : "Car Decoration for Weddings, Engagements & Special Occasions, Starting at ₹1599",
     description: (location) =>
       location
         ? `Make your special moments memorable with beautiful car decoration in ${location} for weddings, engagements & anniversaries. Book HORA! 🚗🎊`
@@ -170,8 +170,8 @@ const seoData = {
   "Pet-Animals-Decoration": {
     title: (location) =>
       location
-        ? `Pet Animal Decoration in ${location} for Pet Birthdays, Adoption Celebrations & Parties, Starting at ₹999`
-        : "Pet Animal Decoration for Pet Birthdays, Adoption Celebrations & Parties, Starting at ₹999",
+        ? `Pet Animal Decoration in ${location} for Pet Birthdays, Adoption Celebrations & Parties, Starting at ₹1599`
+        : "Pet Animal Decoration for Pet Birthdays, Adoption Celebrations & Parties, Starting at ₹1599",
     description: (location) =>
       location
         ? `Celebrate your furry friend in ${location} with creative pet decoration for birthdays, adoption parties & special occasions. Book HORA! 🐾🎉`
@@ -180,8 +180,8 @@ const seoData = {
   "festivals-decoration": {
     title: (location) =>
       location
-        ? `Festival Decoration in ${location} for Diwali, Holi, Christmas, New Year & More, Starting at ₹1499`
-        : "Festival Decoration for Diwali, Holi, Christmas, New Year & More, Starting at ₹1499",
+        ? `Festival Decoration in ${location} for Diwali, Holi, Christmas, New Year & More, Starting at ₹1599`
+        : "Festival Decoration for Diwali, Holi, Christmas, New Year & More, Starting at ₹1599",
     description: (location) =>
       location
         ? `Light up your festivals in ${location} with stunning decoration for Diwali, Holi, Christmas, New Year & Navratri. Book HORA! 🪔🎊`
@@ -190,8 +190,8 @@ const seoData = {
   "engagement-decoration": {
     title: (location) =>
       location
-        ? `Engagement Decoration in ${location} with Stage, Ring Ceremony & Couple Themes, Starting at ₹1999`
-        : "Engagement Decoration with Stage, Ring Ceremony & Couple Themes, Starting at ₹1999",
+        ? `Engagement Decoration in ${location} with Stage, Ring Ceremony & Couple Themes, Starting at ₹1599`
+        : "Engagement Decoration with Stage, Ring Ceremony & Couple Themes, Starting at ₹1599",
     description: (location) =>
       location
         ? `Engagement Decoration in ${location} | Romantic Stage Setup, Couple Theme & Ring Ceremony Decor ✨ Book HORA for dreamy celebrations 💍🎊`
@@ -265,8 +265,8 @@ export const getPageTitle = (catValue, city, locality, theme) => {
   const baseTitle = normalizedKey
     ? seoData[normalizedKey].title(location)
     : location
-      ? `Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings in ${location} – Starting at ₹1199`
-      : "Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1199";
+      ? `Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings in ${location} – Starting at ₹1599`
+      : "Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1599";
 
   // Theme pages that aren't in the SEO sheet fall back to this. The theme name
   // leads so the title is distinct from the parent category page's title —
@@ -293,8 +293,8 @@ export const getPageMetaDescription = (catValue, city, locality) => {
   return normalizedKey
     ? seoData[normalizedKey].description(location)
     : location
-      ? `Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings in ${location} – Starting at ₹1199`
-      : "Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1199";
+      ? `Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings in ${location} – Starting at ₹1599`
+      : "Professional Balloon & Flower Decorations for Birthdays, Parties, & Weddings – Starting at ₹1599";
 };
 
 // ─────────────────────────────────────────────

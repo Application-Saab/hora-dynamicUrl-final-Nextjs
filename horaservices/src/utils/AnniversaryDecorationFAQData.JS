@@ -2,7 +2,7 @@ export const anniversaryDecorationFAQData = () => [
   {
     question: "How much does anniversary decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 5,000 upward. The main thing that moves it is whether you go for balloons or fresh flowers, and either way you'll see the full price at booking, so it won't change on the day.",
+      "It starts at Rs 1,599 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 1,599 upward. The main thing that moves it is whether you go for balloons or fresh flowers, and either way you'll see the full price at booking, so it won't change on the day.",
   },
   {
     question: "How can I make our anniversary special at home?",

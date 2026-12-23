@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Wedding car decoration in Mumbai is for the bridal car and groom's car — fresh flowers garlands at the front, hood and back, ribbons along the sides, a personalised just-married or name signboard, and balloon clusters. Premium full-floral car decoration with roses and exotic flowers is also available for luxury vehicles. A verified decorator sets up at the venue. Wedding car decoration in Mumbai starts at Rs 999.",
-  bangalore: "Wedding car decoration in Bangalore covers the bridal and groom's car — fresh flower garlands, ribbons, a just-married signboard and balloon clusters. Premium full-floral decoration for luxury vehicles is also available. A verified decorator sets up at the wedding venue. Wedding car decoration in Bangalore starts at Rs 999.",
-  hyderabad: "Wedding car decoration in Hyderabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married or name signboard. Premium full-floral decoration is available for luxury vehicles. A verified decorator sets up at the wedding venue. Wedding car decoration in Hyderabad starts at Rs 999.",
-  delhi: "Wedding car decoration in Delhi is for the bridal and groom's cars — fresh flower garlands, ribbons, a personalised signboard and balloon clusters. Premium full-floral decoration with roses and exotic flowers is available for luxury vehicles. A verified decorator sets up at the venue. Wedding car decoration in Delhi starts at Rs 999.",
-  noida: "Wedding car decoration in Noida covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator coordinates the gate pass and sets up at the wedding venue. Wedding car decoration in Noida starts at Rs 999.",
-  gurugram: "Wedding car decoration in Gurugram covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. Premium full-floral decoration for luxury vehicles is also available. A verified decorator sets up at the wedding venue. Wedding car decoration in Gurugram starts at Rs 999.",
-  ghaziabad: "Wedding car decoration in Ghaziabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator sets up at the wedding venue. Wedding car decoration in Ghaziabad starts at Rs 999.",
-  faridabad: "Wedding car decoration in Faridabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator sets up at the wedding venue. Wedding car decoration in Faridabad starts at Rs 999.",
+  mumbai: "Wedding car decoration in Mumbai is for the bridal car and groom's car — fresh flowers garlands at the front, hood and back, ribbons along the sides, a personalised just-married or name signboard, and balloon clusters. Premium full-floral car decoration with roses and exotic flowers is also available for luxury vehicles. A verified decorator sets up at the venue. Wedding car decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Wedding car decoration in Bangalore covers the bridal and groom's car — fresh flower garlands, ribbons, a just-married signboard and balloon clusters. Premium full-floral decoration for luxury vehicles is also available. A verified decorator sets up at the wedding venue. Wedding car decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Wedding car decoration in Hyderabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married or name signboard. Premium full-floral decoration is available for luxury vehicles. A verified decorator sets up at the wedding venue. Wedding car decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Wedding car decoration in Delhi is for the bridal and groom's cars — fresh flower garlands, ribbons, a personalised signboard and balloon clusters. Premium full-floral decoration with roses and exotic flowers is available for luxury vehicles. A verified decorator sets up at the venue. Wedding car decoration in Delhi starts at Rs 1,599.",
+  noida: "Wedding car decoration in Noida covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator coordinates the gate pass and sets up at the wedding venue. Wedding car decoration in Noida starts at Rs 1,599.",
+  gurugram: "Wedding car decoration in Gurugram covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. Premium full-floral decoration for luxury vehicles is also available. A verified decorator sets up at the wedding venue. Wedding car decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Wedding car decoration in Ghaziabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator sets up at the wedding venue. Wedding car decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Wedding car decoration in Faridabad covers the bridal and groom's car — fresh flower garlands, ribbons and a personalised just-married signboard. A verified decorator sets up at the wedding venue. Wedding car decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const weddingCarDecoration = {
   "wedding-car-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Wedding Car Decoration",
-    title: `Wedding Car Decoration in ${cityNames[city]}, Bridal Car Setups from Rs 999 | HORA`,
-    metaDescription: `Wedding car decoration in ${cityNames[city]} from Rs 999. Fresh flower garlands, ribbons and personalised signboards for bridal and groom cars.`,
+    title: `Wedding Car Decoration in ${cityNames[city]}, Bridal Car Setups from Rs 1,599 | HORA`,
+    metaDescription: `Wedding car decoration in ${cityNames[city]} from Rs 1,599. Fresh flower garlands, ribbons and personalised signboards for bridal and groom cars.`,
     heading: `Wedding Car Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Wedding car setups in ${cityNames[city]}`,

@@ -2,7 +2,7 @@ export const birthdayDecorationFAQData = () => [
   {
     question: "How much does birthday decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple setup, and most themed and premium birthday looks land between Rs 2,500 and Rs 9,000. Where you fall in that range comes down to the balloon count and type, the add-ons like a lit name board or fresh flowers, and your city. You'll see the full price at booking, and it doesn't change on the day.",
+      "It starts at Rs 1,599 for a simple setup, and most themed and premium birthday looks land between Rs 2,500 and Rs 9,000. Where you fall in that range comes down to the balloon count and type, the add-ons like a lit name board or fresh flowers, and your city. You'll see the full price at booking, and it doesn't change on the day.",
   },
   {
     question: "Do you do surprise and midnight birthday setups?",

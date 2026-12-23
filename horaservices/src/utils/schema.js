@@ -8,7 +8,7 @@ export const getPhotographyOrganizationSchema = () => ({
    "keywords":
     "couple photoshoot, romantic photoshoot for couples, pre wedding photoshoot, pre wedding photography, couple pre wedding photography, candid pre wedding shoot, pre bridal photography, pre wedding shoot price, pre wedding shoot in bangalore, couples photography, maternity photoshoot, maternity photoshoot near me, maternity photo sessions, maternity photoshoot in bangalore, maternity couple photoshoot, mother to be photoshoot, maternity shoot near me, pregnancy photoshoot near me, pregnancy photo shoot, photography in pregnancy, pregnant women photoshoot, motherhood photoshoot, pregnant ladies photoshoot, couple pregnancy photoshoot, seemantham photoshoot, pregnancy photoshoot in bangalore, newborn photography, infant photography, baby photography near me, newborn photography near me, newborn photoshoot, infant photographers near me, newborn portraits near me, newborn family photoshoot, family photography with newborn, cake smash photoshoot, first birthday cake smash photoshoot, engagement photo shoot, engagement photoshoot, engagement couple photography, engagement photography, wedding photographer, wedding photographer near me, wedding photoshoot, photographer wedding, candid wedding photography, marriage photoshoot, post wedding photoshoot, bridal photoshoot, traditional photography, wedding photographers in bangalore, marriage photographers in bangalore, birthday photoshoot, first birthday photoshoot, pre birthday photoshoot, birthday celebration photoshoot, birthday photo session, 18th photoshoot, birthday party photographer, event photography, photoshoot for wedding anniversary, anniversary photoshoot, candid photography, cinematic photography, fashion photography, model photography, black and white photography, landscape photography, portrait photography, photographers near me, professional photographer near me, professional photographer, freelance photographer, best photographers near me, photoshoot near me, photographer in bangalore, photography in bangalore, bangalore photoshoot, photography services",
  "description":
-    "📸 Professional photography services for weddings, baby showers, birthday parties, anniversaries, corporate events, and more — starting from just ₹3500! Book instantly online with Hora.",
+    "📸 Professional photography services for weddings, baby showers, birthday parties, anniversaries, corporate events, and more — starting from just ₹1599! Book instantly online with Hora.",
   "logo": "https://horaservices.com/api/uploads/logo-icon.png",
   "priceRange": "3500-25000",
   "aggregateRating": {
@@ -263,7 +263,7 @@ export const getDecorationProductOrganizationSchema = (product, city) => {
         "name": `What is the cost of Anniversary Balloon Decoration in ${location?.toUpperCase()}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `The cost of our Anniversary Decoration services depends on various factors such as the type of decoration, the size of the event, and the location. We offer packages starting from Rs.1200 for a simple yet elegant Anniversary Decoration.`
+          "text": `The cost of our Anniversary Decoration services depends on various factors such as the type of decoration, the size of the event, and the location. We offer packages starting from Rs.1,599 for a simple yet elegant Anniversary Decoration.`
         }
       },
       {
@@ -510,7 +510,7 @@ export const getPhotographyCategoryBreadcrumbSchema = (catValue, city) => {
 // ── Photography: FAQPage schema (per category) ────────────────
 const PHOTOGRAPHY_FAQS = {
   "birthday-photography": [
-    { q: "How much does a birthday photoshoot cost?", a: "Birthday photoshoot packages at Hora Services start from ₹3,500, including a 1-hour session and 50+ edited digital photos. Price varies by duration and package." },
+    { q: "How much does a birthday photoshoot cost?", a: "Birthday photoshoot packages at Hora Services start from ₹1599, including a 1-hour session and 50+ edited digital photos. Price varies by duration and package." },
     { q: "Can I book a birthday photographer at home?", a: "Yes, Hora photographers come to your home, venue or any outdoor location of your choice across 17+ cities in India." },
     { q: "How many edited photos do I get?", a: "Depending on the package, you receive between 50 and 200+ edited digital photos. Your gallery is delivered online within 5–7 working days." },
     { q: "Are female photographers available for birthday shoots?", a: "Yes, female birthday photographers are available on request in most cities. Please mention your preference at the time of booking." }
@@ -525,10 +525,10 @@ const PHOTOGRAPHY_FAQS = {
     { q: "When is the best time for a maternity photoshoot?", a: "The ideal time for a maternity photoshoot is between 28 and 36 weeks of pregnancy, when the baby bump is prominent and the mother is most comfortable." },
     { q: "Can my partner and family be included in the maternity shoot?", a: "Yes, partners, children and family members are always welcome in maternity photoshoots. Let us know your preference when booking." },
     { q: "What should I wear for a maternity photoshoot?", a: "Hora's photographers will advise on outfits and props. Flowy dresses and fitted tops are popular choices. Colour themes can be discussed in advance." },
-    { q: "How much does a maternity photoshoot cost?", a: "Maternity photoshoot packages at Hora start from ₹3,500 for a studio or at-home session with edited photos delivered digitally." }
+    { q: "How much does a maternity photoshoot cost?", a: "Maternity photoshoot packages at Hora start from ₹1599 for a studio or at-home session with edited photos delivered digitally." }
   ],
   "anniversary-photography": [
-    { q: "How much does an anniversary photoshoot cost?", a: "Anniversary photoshoot packages at Hora Services start from ₹3,500, including a 1-hour session and 50+ edited digital photos." },
+    { q: "How much does an anniversary photoshoot cost?", a: "Anniversary photoshoot packages at Hora Services start from ₹1599, including a 1-hour session and 50+ edited digital photos." },
     { q: "Can Hora set up a surprise anniversary photoshoot?", a: "Yes, surprise setup and photography sessions for anniversaries are available. Contact our team when booking to arrange a surprise shoot." },
     { q: "Is outdoor couple photography available for anniversaries?", a: "Yes, outdoor locations including gardens, cafes, rooftops and landmarks are available for anniversary photoshoots across all supported cities." },
     { q: "Can decoration be added to the anniversary photoshoot?", a: "Yes, balloon and floral decoration setups can be combined with the photography booking for a complete anniversary experience." }
@@ -546,7 +546,7 @@ const PHOTOGRAPHY_FAQS = {
   "engagement-photography": [
     { q: "Can Hora combine an engagement shoot with ring ceremony photography?", a: "Yes, Hora photographers cover both the ring ceremony and a standalone couple engagement shoot in a single booking." },
     { q: "What locations are available for engagement photoshoots?", a: "Indoor studio, outdoor garden, rooftop, beach and heritage location shoots are all available depending on your city." },
-    { q: "How much does an engagement photoshoot cost?", a: "Engagement photoshoot packages at Hora start from ₹3,500, including an edited digital photo gallery delivered online." }
+    { q: "How much does an engagement photoshoot cost?", a: "Engagement photoshoot packages at Hora start from ₹1599, including an edited digital photo gallery delivered online." }
   ],
   "house-warming-photography": [
     { q: "Do you cover griha pravesh and gruhapravesam ceremonies?", a: "Yes, Hora photographers cover all housewarming ceremonies including Griha Pravesh, Gruhapravesam and Vastu Pooja in all supported cities." },
@@ -560,7 +560,7 @@ const PHOTOGRAPHY_FAQS = {
   ],
   "bachelorette-photography": [
     { q: "Can Hora provide props and setups for bachelorette photoshoots?", a: "Yes, fun props, balloon setups and photo booth experiences are available as add-ons for bachelorette photoshoots." },
-    { q: "How much does a bachelorette photoshoot cost?", a: "Bachelorette photoshoot packages start from ₹3,500 for a 1-hour session. Group and multi-location packages are also available." }
+    { q: "How much does a bachelorette photoshoot cost?", a: "Bachelorette photoshoot packages start from ₹1599 for a 1-hour session. Group and multi-location packages are also available." }
   ],
   "naming-ceremony-photography": [
     { q: "Do you cover annaprashan and cradle ceremony photography?", a: "Yes, Hora photographers cover naming ceremonies, annaprashan, barasala, cradle ceremonies, baptism and christening events across India." },
@@ -573,7 +573,7 @@ const PHOTOGRAPHY_FAQS = {
 };
 
 const DEFAULT_PHOTOGRAPHY_FAQS = [
-  { q: "How much does it cost to hire a photographer?", a: "Photography packages at Hora Services start from ₹3,500 for a 1-hour session. Prices vary based on duration, event type and package selected." },
+  { q: "How much does it cost to hire a photographer?", a: "Photography packages at Hora Services start from ₹1599 for a 1-hour session. Prices vary based on duration, event type and package selected." },
   { q: "Can I book a photographer at home?", a: "Yes, Hora photographers come to your home, venue or any outdoor location across 17+ cities in India." },
   { q: "How do I book a photographer online?", a: "Choose your occasion and package, select your city, and confirm with a small advance. Booking takes a few minutes and same-day slots are often available." },
   { q: "When will I receive my edited photos?", a: "Edited photos are delivered via an online gallery within 5–7 working days of your event." },

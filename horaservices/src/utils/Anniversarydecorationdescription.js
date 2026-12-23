@@ -4,7 +4,7 @@ export const anniversaryDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "An anniversary isn't really about the date, it's about everything since the wedding day, the years, the ordinary evenings, the whole life the two of you have quietly built together. And that deserves a bit more than a card and a dinner booking. What it deserves is a moment, the kind where they walk in, stop in the doorway, and find soft lights, flowers and a little surprise waiting just for them. That's the bit we set up for you, so you choose a look, a verified decorator turns up and builds it while you keep your partner busy, and it's ready and waiting for the reveal. Setups start at Rs 1,499, and in most areas we can do same-day and even midnight slots, right across all 8 cities.",
+        text: "An anniversary isn't really about the date, it's about everything since the wedding day, the years, the ordinary evenings, the whole life the two of you have quietly built together. And that deserves a bit more than a card and a dinner booking. What it deserves is a moment, the kind where they walk in, stop in the doorway, and find soft lights, flowers and a little surprise waiting just for them. That's the bit we set up for you, so you choose a look, a verified decorator turns up and builds it while you keep your partner busy, and it's ready and waiting for the reveal. Setups start at Rs 1,599, and in most areas we can do same-day and even midnight slots, right across all 8 cities.",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const anniversaryDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "An anniversary doesn't need a grand production to feel special, and a lot of what we set up is deliberately simple. From Rs 1,499 you'll get a warm, photo-ready look, and even on a modest budget that can be a heart balloon wall, or a cosy little corner with fairy lights, candles and a few flowers. They're sized for a regular apartment room, and they're a favourite for a low-key anniversary at home, where the gesture and the surprise matter far more than the scale.",
+        text: "An anniversary doesn't need a grand production to feel special, and a lot of what we set up is deliberately simple. From Rs 1,599 you'll get a warm, photo-ready look, and even on a modest budget that can be a heart balloon wall, or a cosy little corner with fairy lights, candles and a few flowers. They're sized for a regular apartment room, and they're a favourite for a low-key anniversary at home, where the gesture and the surprise matter far more than the scale.",
       },
     ],
   },
@@ -94,13 +94,13 @@ export const anniversaryDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "Let's talk money plainly. Anniversary decoration at home starts at Rs 1,499 for a simple balloon or romantic corner setup, and from there a themed room with a canopy, candles and fairy lights runs Rs 2,500 to Rs 5,000. A premium look, whether that's fresh flowers, a candlelight dinner or a milestone silver or golden setup, goes from Rs 5,000 upward. Really only two things move the price, whether you want balloons or fresh flowers, and how much of the room you'd like transformed, and whatever you see at booking is what you pay, with no visit fee and nothing sneaking on at the door.",
+        text: "Let's talk money plainly. Anniversary decoration at home starts at Rs 1,599 for a simple balloon or romantic corner setup, and from there a themed room with a canopy, candles and fairy lights runs Rs 2,500 to Rs 5,000. A premium look, whether that's fresh flowers, a candlelight dinner or a milestone silver or golden setup, goes from Rs 1,599 upward. Really only two things move the price, whether you want balloons or fresh flowers, and how much of the room you'd like transformed, and whatever you see at booking is what you pay, with no visit fee and nothing sneaking on at the door.",
       },
       {
         type: "table",
         headers: ["Setup", "Typical price"],
         rows: [
-          ["Simple balloon or romantic corner", "Rs 1,499 to Rs 2,499"],
+          ["Simple balloon or romantic corner", "Rs 1,599 to Rs 2,499"],
           ["Themed room with canopy and lights", "Rs 2,500 to Rs 4,999"],
           ["With fresh flowers or candlelight dinner", "Rs 3,500 and above"],
           ["Premium and milestone (25th, 50th)", "Rs 5,000 and above"],
@@ -122,7 +122,7 @@ export const anniversaryDecorationDescription = [
     blocks: [
       {
         type: "paragraph",
-        text: "It comes down to a few simple things, really. Verified decorators in all 8 cities, honest pricing from Rs 1,499, discreet coordination when it's a surprise, a setup that's ready on time for the reveal, and real photographs from actual anniversaries rather than stock images. Thousands of celebrations set up so far, and a 5.0 rating from verified customers, most of whom came to us after one uneven experience elsewhere.",
+        text: "It comes down to a few simple things, really. Verified decorators in all 8 cities, honest pricing from Rs 1,599, discreet coordination when it's a surprise, a setup that's ready on time for the reveal, and real photographs from actual anniversaries rather than stock images. Thousands of celebrations set up so far, and a 5.0 rating from verified customers, most of whom came to us after one uneven experience elsewhere.",
       },
     ],
   },
@@ -132,7 +132,7 @@ export const anniversaryDecorationFAQData = () => [
   {
     question: "How much does anniversary decoration cost at home?",
     answer:
-      "It starts at Rs 1,499 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 5,000 upward. The main thing that moves it is whether you go for balloons or fresh flowers, and either way you'll see the full price at booking, so it won't change on the day.",
+      "It starts at Rs 1,599 for a simple balloon or romantic corner, and from there a themed room with a canopy, candles and lights runs Rs 2,500 to Rs 5,000, while a premium setup with fresh flowers, a candlelight dinner or a milestone design goes from Rs 1,599 upward. The main thing that moves it is whether you go for balloons or fresh flowers, and either way you'll see the full price at booking, so it won't change on the day.",
   },
   {
     question: "How can I make our anniversary special at home?",

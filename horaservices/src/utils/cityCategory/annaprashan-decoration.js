@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Annaprashan decoration in Mumbai sets up the baby's first solid food ceremony with the warmth and care the occasion deserves. A personalised backdrop with the baby's name, soft flower arrangements, balloon clusters in gentle colours, marigold strings and a styled highchair or ceremony space make the occasion feel as significant as it is. A verified decorator sets it up in about an hour. Annaprashan decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Annaprashan decoration in Bangalore marks the baby's rice-eating ceremony with a personalised backdrop, soft balloon clusters, flower arrangements and marigold strings. The setup is gentle and celebratory without being overwhelming. A verified decorator sets it up in about an hour. Annaprashan decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Annaprashan decoration in Hyderabad sets up the rice-eating ceremony for large family gatherings. A personalised backdrop with the baby's name, marigold strings, flower arrangements and soft balloon clusters make the occasion feel festive and traditional. Annaprashan decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Annaprashan decoration in Delhi covers the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. The setup is traditional and celebratory for the family gathering. Annaprashan decoration in Delhi starts at Rs 1,499.",
-  noida: "Annaprashan decoration in Noida sets up the baby's rice-eating ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. A verified decorator coordinates the gate pass and sets it up at the venue. Annaprashan decoration in Noida starts at Rs 1,499.",
-  gurugram: "Annaprashan decoration in Gurugram marks the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters in a society flat or community hall. Annaprashan decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Annaprashan decoration in Ghaziabad sets up the baby's rice-eating ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. A verified decorator handles the gate pass and the setup. Annaprashan decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Annaprashan decoration in Faridabad covers the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. Annaprashan decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Annaprashan decoration in Mumbai sets up the baby's first solid food ceremony with the warmth and care the occasion deserves. A personalised backdrop with the baby's name, soft flower arrangements, balloon clusters in gentle colours, marigold strings and a styled highchair or ceremony space make the occasion feel as significant as it is. A verified decorator sets it up in about an hour. Annaprashan decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Annaprashan decoration in Bangalore marks the baby's rice-eating ceremony with a personalised backdrop, soft balloon clusters, flower arrangements and marigold strings. The setup is gentle and celebratory without being overwhelming. A verified decorator sets it up in about an hour. Annaprashan decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Annaprashan decoration in Hyderabad sets up the rice-eating ceremony for large family gatherings. A personalised backdrop with the baby's name, marigold strings, flower arrangements and soft balloon clusters make the occasion feel festive and traditional. Annaprashan decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Annaprashan decoration in Delhi covers the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. The setup is traditional and celebratory for the family gathering. Annaprashan decoration in Delhi starts at Rs 1,599.",
+  noida: "Annaprashan decoration in Noida sets up the baby's rice-eating ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. A verified decorator coordinates the gate pass and sets it up at the venue. Annaprashan decoration in Noida starts at Rs 1,599.",
+  gurugram: "Annaprashan decoration in Gurugram marks the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters in a society flat or community hall. Annaprashan decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Annaprashan decoration in Ghaziabad sets up the baby's rice-eating ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. A verified decorator handles the gate pass and the setup. Annaprashan decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Annaprashan decoration in Faridabad covers the baby's first food ceremony with a personalised backdrop, marigold strings, flower arrangements and soft balloon clusters. Annaprashan decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const annaprashanDecoration = {
   "annaprashan-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Annaprashan Decoration",
-    title: `Annaprashan Decoration in ${cityNames[city]}, Rice Eating Ceremony Setups from Rs 1,499 | HORA`,
-    metaDescription: `Annaprashan decoration in ${cityNames[city]} from Rs 1,499. Personalised backdrops, marigold strings and soft balloon setups for the baby's first food ceremony.`,
+    title: `Annaprashan Decoration in ${cityNames[city]}, Rice Eating Ceremony Setups from Rs 1,599 | HORA`,
+    metaDescription: `Annaprashan decoration in ${cityNames[city]} from Rs 1,599. Personalised backdrops, marigold strings and soft balloon setups for the baby's first food ceremony.`,
     heading: `Annaprashan Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Annaprashan ceremony setups in ${cityNames[city]}`,

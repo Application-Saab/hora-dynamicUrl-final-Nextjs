@@ -34,11 +34,11 @@ export default function BalloonDecorationCityPage({
 
   const pageTitle =
     sheetSeo?.title ||
-    `HORA Decorations in ${city} | Balloon & Flower Decorations for Birthdays, Weddings, Baby Showers & More – Starting at ₹1199`;
+    `HORA Decorations in ${city} | Balloon & Flower Decorations for Birthdays, Weddings, Baby Showers & More – Starting at ₹1599`;
 
   const pageDescription =
     sheetSeo?.description ||
-    `Book balloon decoration at home in ${city} from Rs 1,499. Professional decorators for birthdays, weddings, baby showers & more. Same-day and midnight slots available.`;
+    `Book balloon decoration at home in ${city} from Rs 1,599. Professional decorators for birthdays, weddings, baby showers & more. Same-day and midnight slots available.`;
 
   const canonicalUrl = `https://horaservices.com/${citySlug}/balloon-decoration`;
 
@@ -48,7 +48,7 @@ export default function BalloonDecorationCityPage({
     name: "HORA Services",
     url: canonicalUrl,
     telephone: "+917338584828",
-    priceRange: "₹1,499 - ₹39,999",
+    priceRange: "₹1,599 - ₹39,999",
     description: pageDescription,
     areaServed: {
       "@type": "City",

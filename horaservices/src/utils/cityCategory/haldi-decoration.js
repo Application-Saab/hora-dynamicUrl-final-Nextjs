@@ -4,14 +4,14 @@ const cities = ["mumbai","bangalore","hyderabad","delhi","noida","gurugram","gha
 const cityNames = { mumbai:"Mumbai", bangalore:"Bangalore", hyderabad:"Hyderabad", delhi:"Delhi", noida:"Noida", gurugram:"Gurugram", ghaziabad:"Ghaziabad", faridabad:"Faridabad" };
 
 const cityIntros = {
-  mumbai: "Haldi decoration in Mumbai is all colour and tradition — the ceremony where the family comes together and the photographs are always the most joyful in the wedding album. Marigold strings, a fresh flower canopy overhead, orange and yellow balloon clusters, a haldi-themed backdrop and traditional props set the mood. A verified decorator sets it up at the venue. Haldi decoration in Mumbai starts at Rs 1,499.",
-  bangalore: "Haldi decoration in Bangalore brings the energy of the turmeric ceremony to life. Marigold strings, a fresh flower canopy, yellow and orange balloons, a haldi backdrop and traditional props make the ceremony space look celebratory and photograph beautifully. Haldi decoration in Bangalore starts at Rs 1,499.",
-  hyderabad: "Haldi decoration in Hyderabad sets up the brightest ceremony of the wedding week. Marigold strings, a flower canopy, orange and yellow balloon clusters and a haldi backdrop create the traditional mood for the turmeric ceremony. Haldi decoration in Hyderabad starts at Rs 1,499.",
-  delhi: "Haldi decoration in Delhi sets up the most colourful pre-wedding function with marigold strings, a fresh flower canopy, orange and yellow balloon clusters, a haldi backdrop and traditional ceremony props. The look is traditional, vibrant and photograph-ready. Haldi decoration in Delhi starts at Rs 1,499.",
-  noida: "Haldi decoration in Noida covers the turmeric ceremony setup — marigold strings, a flower canopy overhead, orange and yellow balloons and a haldi backdrop. A verified decorator coordinates the gate pass and sets it up at the venue. Haldi decoration in Noida starts at Rs 1,499.",
-  gurugram: "Haldi decoration in Gurugram sets up the turmeric ceremony with marigold strings, a fresh flower canopy, orange and yellow balloon clusters and a haldi backdrop. A verified decorator handles the setup at the venue. Haldi decoration in Gurugram starts at Rs 1,499.",
-  ghaziabad: "Haldi decoration in Ghaziabad covers the pre-wedding turmeric ceremony with marigold strings, a flower canopy, orange and yellow balloons and a haldi backdrop. A verified decorator handles the gate pass and the setup. Haldi decoration in Ghaziabad starts at Rs 1,499.",
-  faridabad: "Haldi decoration in Faridabad sets up the turmeric ceremony with marigold strings, a fresh flower canopy, orange and yellow balloon clusters and a haldi backdrop. Haldi decoration in Faridabad starts at Rs 1,499.",
+  mumbai: "Haldi decoration in Mumbai is all colour and tradition — the ceremony where the family comes together and the photographs are always the most joyful in the wedding album. Marigold strings, a fresh flower canopy overhead, orange and yellow balloon clusters, a haldi-themed backdrop and traditional props set the mood. A verified decorator sets it up at the venue. Haldi decoration in Mumbai starts at Rs 1,599.",
+  bangalore: "Haldi decoration in Bangalore brings the energy of the turmeric ceremony to life. Marigold strings, a fresh flower canopy, yellow and orange balloons, a haldi backdrop and traditional props make the ceremony space look celebratory and photograph beautifully. Haldi decoration in Bangalore starts at Rs 1,599.",
+  hyderabad: "Haldi decoration in Hyderabad sets up the brightest ceremony of the wedding week. Marigold strings, a flower canopy, orange and yellow balloon clusters and a haldi backdrop create the traditional mood for the turmeric ceremony. Haldi decoration in Hyderabad starts at Rs 1,599.",
+  delhi: "Haldi decoration in Delhi sets up the most colourful pre-wedding function with marigold strings, a fresh flower canopy, orange and yellow balloon clusters, a haldi backdrop and traditional ceremony props. The look is traditional, vibrant and photograph-ready. Haldi decoration in Delhi starts at Rs 1,599.",
+  noida: "Haldi decoration in Noida covers the turmeric ceremony setup — marigold strings, a flower canopy overhead, orange and yellow balloons and a haldi backdrop. A verified decorator coordinates the gate pass and sets it up at the venue. Haldi decoration in Noida starts at Rs 1,599.",
+  gurugram: "Haldi decoration in Gurugram sets up the turmeric ceremony with marigold strings, a fresh flower canopy, orange and yellow balloon clusters and a haldi backdrop. A verified decorator handles the setup at the venue. Haldi decoration in Gurugram starts at Rs 1,599.",
+  ghaziabad: "Haldi decoration in Ghaziabad covers the pre-wedding turmeric ceremony with marigold strings, a flower canopy, orange and yellow balloons and a haldi backdrop. A verified decorator handles the gate pass and the setup. Haldi decoration in Ghaziabad starts at Rs 1,599.",
+  faridabad: "Haldi decoration in Faridabad sets up the turmeric ceremony with marigold strings, a fresh flower canopy, orange and yellow balloon clusters and a haldi backdrop. Haldi decoration in Faridabad starts at Rs 1,599.",
 };
 
 const cityFaqs = {
@@ -53,8 +53,8 @@ const cityFaqs = {
 export const haldiDecoration = {
   "haldi-decoration": Object.fromEntries(cities.map(city => [city, {
     city: cityNames[city], category: "Haldi Decoration",
-    title: `Haldi Decoration in ${cityNames[city]}, Turmeric Ceremony Setups from Rs 1,499 | HORA`,
-    metaDescription: `Haldi decoration in ${cityNames[city]} from Rs 1,499. Marigold canopies, orange-yellow balloon clusters and haldi backdrops for pre-wedding turmeric ceremonies.`,
+    title: `Haldi Decoration in ${cityNames[city]}, Turmeric Ceremony Setups from Rs 1,599 | HORA`,
+    metaDescription: `Haldi decoration in ${cityNames[city]} from Rs 1,599. Marigold canopies, orange-yellow balloon clusters and haldi backdrops for pre-wedding turmeric ceremonies.`,
     heading: `Haldi Decoration in ${cityNames[city]}`,
     intro: cityIntros[city],
     homeHeading: `Haldi ceremony setups in ${cityNames[city]}`,

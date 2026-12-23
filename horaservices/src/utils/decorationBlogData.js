@@ -44,7 +44,7 @@ export const DECORATION_BLOG_ARTICLES = [
       },
       {
         heading: "What a professional decorator does that you can't easily replicate",
-        body: "Three things: the balloon stuffing technique that keeps organic garlands from looking like a bunch of tied balloons, the anchoring method that keeps backdrops straight on textured walls without damaging them, and the speed — a professional has it done in an hour while you are handling the food and the guests. If you have the time and enjoy it, DIY balloon decoration is completely feasible. If the birthday is a weekday or you have twenty people arriving at 7 PM, handing it off to a professional for Rs 1,499–2,500 is the easier call.",
+        body: "Three things: the balloon stuffing technique that keeps organic garlands from looking like a bunch of tied balloons, the anchoring method that keeps backdrops straight on textured walls without damaging them, and the speed — a professional has it done in an hour while you are handling the food and the guests. If you have the time and enjoy it, DIY balloon decoration is completely feasible. If the birthday is a weekday or you have twenty people arriving at 7 PM, handing it off to a professional for Rs 1,599–2,500 is the easier call.",
       },
       {
         heading: "Society party halls vs the flat: which should you use?",
@@ -62,7 +62,7 @@ export const DECORATION_BLOG_ARTICLES = [
     title: "How Much Does Birthday Decoration Cost in India? (2026 Prices)",
     metaTitle: "Birthday Decoration Cost India 2026: Full Price Breakdown | HORA Blog",
     metaDescription:
-      "Birthday decoration in India costs Rs 1,499 to Rs 15,000+ depending on theme, city and setup size. Here is the full price breakdown with what each tier includes.",
+      "Birthday decoration in India costs Rs 1,599 to Rs 15,000+ depending on theme, city and setup size. Here is the full price breakdown with what each tier includes.",
     publishedDate: "2026-10-12",
     readingTime: 6,
     category: "Birthday Decoration",

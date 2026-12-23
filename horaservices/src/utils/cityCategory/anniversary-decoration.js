@@ -4,10 +4,10 @@ export const anniversaryDecoration = {
   "anniversary-decoration": {
     mumbai: {
       city: "Mumbai", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Mumbai, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Mumbai from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across Andheri, Powai and Navi Mumbai.",
+      title: "Anniversary Decoration in Mumbai, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Mumbai from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across Andheri, Powai and Navi Mumbai.",
       heading: "Anniversary Decoration in Mumbai",
-      intro: "An anniversary in a compact Mumbai flat can look like a hotel suite if the setup is right. One styled wall of flowers and balloons behind a table set for two, warm lighting overhead, and the room does the talking before you say a word. A verified decorator comes to you, builds the setup in about an hour while the plan is kept secret, sends you a photo when it is done, and leaves before the moment arrives. Anniversary decoration in Mumbai starts at Rs 1,499, with same-day and midnight slots across the city.",
+      intro: "An anniversary in a compact Mumbai flat can look like a hotel suite if the setup is right. One styled wall of flowers and balloons behind a table set for two, warm lighting overhead, and the room does the talking before you say a word. A verified decorator comes to you, builds the setup in about an hour while the plan is kept secret, sends you a photo when it is done, and leaves before the moment arrives. Anniversary decoration in Mumbai starts at Rs 1,599, with same-day and midnight slots across the city.",
       homeHeading: "Anniversary surprises at home in Mumbai",
       homeParagraphs: [
         "Most anniversary surprises in Mumbai are organised by a partner or a family member who needs the decorator in while the other person is out. We coordinate quietly with whoever has access, set up without giving anything away, and clear out before the surprise is sprung.",
@@ -23,10 +23,10 @@ export const anniversaryDecoration = {
     },
     bangalore: {
       city: "Bangalore", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Bangalore, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Bangalore from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles in Whitefield, Koramangala and HSR.",
+      title: "Anniversary Decoration in Bangalore, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Bangalore from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles in Whitefield, Koramangala and HSR.",
       heading: "Anniversary Decoration in Bangalore",
-      intro: "Bangalore evenings are made for anniversaries, and the right decoration turns a regular flat into a moment neither of you forgets. A flower wall behind a table for two, rose petals on the floor, candles and warm lights — it takes about an hour to put together, and a verified decorator handles every bit of it so you can focus on being there for the moment. Anniversary decoration in Bangalore starts at Rs 1,499, with same-day and midnight slots across the city.",
+      intro: "Bangalore evenings are made for anniversaries, and the right decoration turns a regular flat into a moment neither of you forgets. A flower wall behind a table for two, rose petals on the floor, candles and warm lights — it takes about an hour to put together, and a verified decorator handles every bit of it so you can focus on being there for the moment. Anniversary decoration in Bangalore starts at Rs 1,599, with same-day and midnight slots across the city.",
       homeHeading: "Anniversary surprises at home in Bangalore",
       homeParagraphs: [
         "A lot of Bangalore anniversary surprises happen when one partner is away for a few hours — at work, running an errand — giving us the window to set up and vanish. Share who can give access and when, and we will time the decorator perfectly.",
@@ -42,10 +42,10 @@ export const anniversaryDecoration = {
     },
     hyderabad: {
       city: "Hyderabad", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Hyderabad, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Hyderabad from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles in Gachibowli, HITEC City and Banjara Hills.",
+      title: "Anniversary Decoration in Hyderabad, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Hyderabad from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles in Gachibowli, HITEC City and Banjara Hills.",
       heading: "Anniversary Decoration in Hyderabad",
-      intro: "Hyderabad knows how to mark an occasion, and an anniversary is worth doing properly. A bedroom or living room dressed with fresh flowers, foil balloons and candles becomes the kind of surprise that photographs itself. A verified decorator arrives, sets it up quietly while your partner is away, sends you a confirmation photo and clears out in time. Anniversary decoration in Hyderabad starts at Rs 1,499, with same-day and midnight slots across the city.",
+      intro: "Hyderabad knows how to mark an occasion, and an anniversary is worth doing properly. A bedroom or living room dressed with fresh flowers, foil balloons and candles becomes the kind of surprise that photographs itself. A verified decorator arrives, sets it up quietly while your partner is away, sends you a confirmation photo and clears out in time. Anniversary decoration in Hyderabad starts at Rs 1,599, with same-day and midnight slots across the city.",
       homeHeading: "Anniversary surprises at home in Hyderabad",
       homeParagraphs: [
         "Hyderabad sees a lot of large-gathering anniversaries for milestone years, and for those we can scale the setup to a full living or dining room — flowers, lights, a big backdrop, the works.",
@@ -61,10 +61,10 @@ export const anniversaryDecoration = {
     },
     delhi: {
       city: "Delhi", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Delhi, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Delhi from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across South Delhi, Dwarka and Rohini.",
+      title: "Anniversary Decoration in Delhi, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Delhi from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across South Delhi, Dwarka and Rohini.",
       heading: "Anniversary Decoration in Delhi",
-      intro: "Delhi does big feelings properly, and an anniversary is the right occasion. Whether it is a quiet bedroom surprise with candles and rose petals or a full dining room dressed for a milestone, a verified decorator comes to your door, sets it up in about an hour, and leaves the room ready long before you are. Anniversary decoration in Delhi starts at Rs 1,499, with same-day and midnight slots across south, west, east and north Delhi.",
+      intro: "Delhi does big feelings properly, and an anniversary is the right occasion. Whether it is a quiet bedroom surprise with candles and rose petals or a full dining room dressed for a milestone, a verified decorator comes to your door, sets it up in about an hour, and leaves the room ready long before you are. Anniversary decoration in Delhi starts at Rs 1,599, with same-day and midnight slots across south, west, east and north Delhi.",
       homeHeading: "Anniversary surprises at home in Delhi",
       homeParagraphs: [
         "Larger homes in south Delhi and Dwarka give us more room to work — a full backdrop, a flower arch and candles on every surface make a big living room feel like a venue.",
@@ -80,10 +80,10 @@ export const anniversaryDecoration = {
     },
     noida: {
       city: "Noida", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Noida, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Noida from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across Sectors 50, 137 and Greater Noida.",
+      title: "Anniversary Decoration in Noida, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Noida from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across Sectors 50, 137 and Greater Noida.",
       heading: "Anniversary Decoration in Noida",
-      intro: "Noida society flats look great dressed up for an anniversary, and the surprise is easier here than you think. While your partner is away, a decorator arrives at the tower, clears the society security with the flat number you shared, sets up the room and is gone before anyone is the wiser. Anniversary decoration in Noida starts at Rs 1,499, with same-day and midnight slots across the sectors.",
+      intro: "Noida society flats look great dressed up for an anniversary, and the surprise is easier here than you think. While your partner is away, a decorator arrives at the tower, clears the society security with the flat number you shared, sets up the room and is gone before anyone is the wiser. Anniversary decoration in Noida starts at Rs 1,599, with same-day and midnight slots across the sectors.",
       homeHeading: "Anniversary surprises at home in Noida",
       homeParagraphs: [
         "Most Noida anniversary bookings are society flat surprises, and we are used to coordinating with building security to get access. Share the tower, flat and a contact number for the security desk, and we handle the rest.",
@@ -99,10 +99,10 @@ export const anniversaryDecoration = {
     },
     gurugram: {
       city: "Gurugram", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Gurugram, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Gurugram from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across DLF, Golf Course Road and Sohna Road.",
+      title: "Anniversary Decoration in Gurugram, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Gurugram from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across DLF, Golf Course Road and Sohna Road.",
       heading: "Anniversary Decoration in Gurugram",
-      intro: "Gurugram's busy pace means anniversary plans can come together on short notice, and we are built for that. Pick up the phone in the morning, a decorator arrives at your door by evening with flowers, balloons and candles, builds the surprise in about an hour, and the room is ready before your partner walks in. Anniversary decoration in Gurugram starts at Rs 1,499, with same-day and midnight slots across the city.",
+      intro: "Gurugram's busy pace means anniversary plans can come together on short notice, and we are built for that. Pick up the phone in the morning, a decorator arrives at your door by evening with flowers, balloons and candles, builds the surprise in about an hour, and the room is ready before your partner walks in. Anniversary decoration in Gurugram starts at Rs 1,599, with same-day and midnight slots across the city.",
       homeHeading: "Anniversary surprises at home in Gurugram",
       homeParagraphs: [
         "DLF flats and Golf Course Road apartments have high ceilings and large drawing rooms that look stunning with a full flower wall and floating balloon clusters. We use the space well.",
@@ -118,10 +118,10 @@ export const anniversaryDecoration = {
     },
     ghaziabad: {
       city: "Ghaziabad", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Ghaziabad, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Ghaziabad from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across Indirapuram, Vaishali and Raj Nagar.",
+      title: "Anniversary Decoration in Ghaziabad, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Ghaziabad from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across Indirapuram, Vaishali and Raj Nagar.",
       heading: "Anniversary Decoration in Ghaziabad",
-      intro: "Ghaziabad anniversaries range from intimate bedroom surprises to full family gatherings for milestone years, and we set up beautifully for both. A decorator arrives, arranges the room with flowers, candles and balloons, and clears out before the celebration begins. Anniversary decoration in Ghaziabad starts at Rs 1,499, with same-day and midnight slots across Indirapuram, Vaishali, Vasundhara and beyond.",
+      intro: "Ghaziabad anniversaries range from intimate bedroom surprises to full family gatherings for milestone years, and we set up beautifully for both. A decorator arrives, arranges the room with flowers, candles and balloons, and clears out before the celebration begins. Anniversary decoration in Ghaziabad starts at Rs 1,599, with same-day and midnight slots across Indirapuram, Vaishali, Vasundhara and beyond.",
       homeHeading: "Anniversary surprises at home in Ghaziabad",
       homeParagraphs: [
         "Society flats in Indirapuram and Vaishali are our most common venue here. We coordinate with the society gate in advance so the decorator is inside and set up before anyone arrives.",
@@ -137,10 +137,10 @@ export const anniversaryDecoration = {
     },
     faridabad: {
       city: "Faridabad", category: "Anniversary Decoration",
-      title: "Anniversary Decoration in Faridabad, Surprise Setups from Rs 1,499 | HORA",
-      metaDescription: "Anniversary decoration at home in Faridabad from Rs 1,499. Surprise and midnight setups with flowers, balloons and candles across old sectors, NIT and Greater Faridabad.",
+      title: "Anniversary Decoration in Faridabad, Surprise Setups from Rs 1,599 | HORA",
+      metaDescription: "Anniversary decoration at home in Faridabad from Rs 1,599. Surprise and midnight setups with flowers, balloons and candles across old sectors, NIT and Greater Faridabad.",
       heading: "Anniversary Decoration in Faridabad",
-      intro: "An anniversary surprise in Faridabad is something we have down to a routine. While your partner is away, a verified decorator arrives, sets up the room with flowers, balloons and candles, and leaves it looking like you spent all day planning it — even if you booked this morning. Anniversary decoration in Faridabad starts at Rs 1,499, with same-day and midnight slots across the old sectors and Greater Faridabad.",
+      intro: "An anniversary surprise in Faridabad is something we have down to a routine. While your partner is away, a verified decorator arrives, sets up the room with flowers, balloons and candles, and leaves it looking like you spent all day planning it — even if you booked this morning. Anniversary decoration in Faridabad starts at Rs 1,599, with same-day and midnight slots across the old sectors and Greater Faridabad.",
       homeHeading: "Anniversary surprises at home in Faridabad",
       homeParagraphs: [
         "Builder floors and independent houses in the old sectors often have a large drawing room or a terrace that gives us real space to work — a full flower arch, lights and candles look stunning in that kind of room.",
