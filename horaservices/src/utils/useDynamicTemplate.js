@@ -427,7 +427,10 @@ const bakeRotatedPhotos = async (container, scale = 2, savedDeg = 0) => {
       await baked.decode();
 
       const prevStyle = wrap.getAttribute("style");
-      if (wrap.dataset.tl) baked.dataset.tl = wrap.dataset.tl;
+      // baked photo ka bhi wahi time rahe
+      ["--show-at", "--hide-at"].forEach((name) =>
+        baked.style.setProperty(name, cs.getPropertyValue(name) || "0"),
+      );
       wrap.after(baked);
       wrap.style.setProperty("display", "none", "important");
       restores.push(() => {
@@ -635,18 +638,20 @@ const readTimings = (css = "") => {
   return [...map.values()].sort((a, b) => a.show - b.show || a.hide - b.hide);
 };
 
-// har element par likho ki wo kis time group ka hai ("0" = hamesha dikhta hai)
-const tagTimings = (node, timings) => {
-  node.querySelectorAll(".invite-card > *").forEach((el) => {
-    const css = window.getComputedStyle(el);
+// Capture wali copy (clone) mein sirf ek time group ka text rakho.
+// Time seedha CSS se padhte hain, taaki React ke re-render se kuch na mite.
+const keepOnlyGroup = (doc, timings, only) => {
+  doc.querySelectorAll(".invite-card > *").forEach((el) => {
+    const css = doc.defaultView.getComputedStyle(el);
     const show = parseFloat(css.getPropertyValue("--show-at")) || 0;
     const hide = parseFloat(css.getPropertyValue("--hide-at")) || 0;
-    el.dataset.tl = String(timings.findIndex((t) => t.show === show && t.hide === hide) + 1);
+    const group = timings.findIndex((t) => t.show === show && t.hide === hide) + 1;
+    if (group !== only) el.style.setProperty("display", "none", "important");
   });
 };
 
-// only = null: saara text. only = "0", "1"...: sirf us time group ka text
-const captureOverlay = async (node, outputWidth, only = null) => {
+// only = null: saara text. only = 0, 1...: sirf us time group ka text
+const captureOverlay = async (node, outputWidth, timings = [], only = null) => {
   const layer = node.querySelector(".text-layer");
   if (!layer) return null;
 
@@ -660,11 +665,7 @@ const captureOverlay = async (node, outputWidth, only = null) => {
     ignoreElements: (el) =>
       el.classList?.contains("hide-in-download") || el.tagName === "VIDEO",
     onclone: (doc) => {
-      if (only !== null) {
-        doc.querySelectorAll(".invite-card [data-tl]").forEach((el) => {
-          if (el.dataset.tl !== only) el.style.setProperty("display", "none", "important");
-        });
-      }
+      if (only !== null) keepOnlyGroup(doc, timings, only);
       doc.querySelectorAll("video.bg-video").forEach((v) => v.remove());
       // container aur uske saare parents transparent
       let p = doc.querySelector(".template-container");
@@ -685,7 +686,6 @@ const captureOverlay = async (node, outputWidth, only = null) => {
     let op = 0;
     for (let i = 3; i < d.length; i += 4 * 16) if (d[i] > 200) op++;
     const pct = Math.round((op / (d.length / 64)) * 100);
-    console.log("[video] overlay opaque %:", pct);
     if (pct > 60) console.warn("[video] overlay bahut opaque hai - bg video dhak jayegi");
   } catch (e) {}
 
@@ -1484,10 +1484,9 @@ export default function useDynamicTemplate() {
     const outH = even((outW * node.clientHeight) / Math.max(1, node.clientWidth));
     const renderScale = outW / Math.max(1, node.clientWidth);
 
-    // VIDEO TIMING: capture se pehle har element ka time group mark karo
+    // VIDEO TIMING: template ke alag alag time
     const timings = hasVideo ? readTimings(templateMeta?.cssCode) : [];
-    if (timings.length) tagTimings(node, timings);
-
+   
     // CURVE: curved text ko standalone SVG image bana do
     const restoreCurves = await bakeCurvedText(
       node,
@@ -1514,7 +1513,7 @@ export default function useDynamicTemplate() {
           // ek ke peeche ek PNG: [hamesha wala text, time group 1, time group 2, ...]
           const parts = [];
           for (let i = 0; i <= timings.length; i++) {
-            const part = await captureOverlay(node, outW, String(i));
+            const part = await captureOverlay(node, outW, timings, i);
             if (!part) throw new Error("Could not create invite video. Please try again.");
             parts.push(part);
           }
