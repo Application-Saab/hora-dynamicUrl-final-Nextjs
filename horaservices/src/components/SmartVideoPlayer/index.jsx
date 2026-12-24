@@ -10,6 +10,7 @@ const SmartVideoPlayer = ({
   src,
   isActive = true,
   defaultMuted = false, // Default unmute
+  defaultVolume = 0.7, // Default 70% volume (range: 0.0 to 1.0)
   loop = false,
   onEnded,
   // Layout & Control Variants
@@ -20,9 +21,9 @@ const SmartVideoPlayer = ({
   className = "",
   mirrorClassName = "",
   videoClassName = "",
-  volumeIconHeight = 19, 
+  volumeIconHeight = 19,
   volumeIconWidth = 27,
-  isCheckoutPage = false 
+  isCheckoutPage = false,
 }) => {
   const mainVidRef = useRef(null);
   const mirrorVidRef = useRef(null);
@@ -47,6 +48,12 @@ const SmartVideoPlayer = ({
     }, 2500);
   }, [clearHideTimer]);
 
+  useEffect(() => {
+    if (mainVidRef.current) {
+      mainVidRef.current.volume = Math.min(1, Math.max(0, defaultVolume));
+    }
+  }, [defaultVolume, src]);
+
   // Active slide change hone par Play / Pause + Reset
   useEffect(() => {
     const mainVid = mainVidRef.current;
@@ -59,7 +66,8 @@ const SmartVideoPlayer = ({
       setProgress(0);
       setControlsVisible(false);
 
-      // Try playing with defaultMuted (false = unmuted)
+      // Ensure 70% volume & mute state before playing
+      mainVid.volume = Math.min(1, Math.max(0, defaultVolume));
       mainVid.muted = isMuted;
       const playPromise = mainVid.play();
 
@@ -96,14 +104,17 @@ const SmartVideoPlayer = ({
     }
 
     return () => clearHideTimer();
-  }, [isActive, src]);
+  }, [isActive, src, defaultVolume]);
 
-  // Sync mute attribute
+  // Sync mute attribute & volume
   useEffect(() => {
     if (mainVidRef.current) {
       mainVidRef.current.muted = isMuted;
+      if (!isMuted) {
+        mainVidRef.current.volume = Math.min(1, Math.max(0, defaultVolume));
+      }
     }
-  }, [isMuted]);
+  }, [isMuted, defaultVolume]);
 
   const handleTimeUpdate = () => {
     const vid = mainVidRef.current;
@@ -123,6 +134,7 @@ const SmartVideoPlayer = ({
     if (!mainVid) return;
 
     if (mainVid.paused) {
+      mainVid.volume = Math.min(1, Math.max(0, defaultVolume));
       mainVid
         .play()
         .then(() => {
@@ -148,6 +160,9 @@ const SmartVideoPlayer = ({
     setIsMuted(nextMuted);
     if (mainVidRef.current) {
       mainVidRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        mainVidRef.current.volume = Math.min(1, Math.max(0, defaultVolume));
+      }
     }
     if (isPlaying) {
       setControlsVisible(true);
@@ -176,6 +191,7 @@ const SmartVideoPlayer = ({
     if (loop) {
       if (mainVidRef.current) {
         mainVidRef.current.currentTime = 0;
+        mainVidRef.current.volume = Math.min(1, Math.max(0, defaultVolume));
         mainVidRef.current.play().catch(() => {});
       }
       if (mirrorVidRef.current) {
@@ -295,23 +311,25 @@ const SmartVideoPlayer = ({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Left Play / Pause Icon */}
-         {!showCenterPlayBtn && <button
-            type="button"
-            className="svp-bar-icon-btn"
-            onClick={togglePlayPause}
-            aria-label={isPlaying ? "Pause" : "Play"}
-          >
-            {isPlaying ? (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
-                <rect x="6" y="4" width="4" height="16" rx="1" />
-                <rect x="14" y="4" width="4" height="16" rx="1" />
-              </svg>
-            ) : (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
-                <path d="M7 4.5v15a1 1 0 0 0 1.54.84l11.5-7.5a1 1 0 0 0 0-1.68l-11.5-7.5A1 1 0 0 0 7 4.5z" />
-              </svg>
-            )}
-          </button>}
+          {!showCenterPlayBtn && (
+            <button
+              type="button"
+              className="svp-bar-icon-btn"
+              onClick={togglePlayPause}
+              aria-label={isPlaying ? "Pause" : "Play"}
+            >
+              {isPlaying ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              ) : (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+                  <path d="M7 4.5v15a1 1 0 0 0 1.54.84l11.5-7.5a1 1 0 0 0 0-1.68l-11.5-7.5A1 1 0 0 0 7 4.5z" />
+                </svg>
+              )}
+            </button>
+          )}
 
           {/* Center Progress / Seek Line */}
           <div className="svp-progress-wrap">
@@ -338,14 +356,19 @@ const SmartVideoPlayer = ({
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              //   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              //     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff" />
-              //     <line x1="23" y1="9" x2="17" y2="15" />
-              //     <line x1="17" y1="9" x2="23" y2="15" />
-              //   </svg>
-              <Image src={Muted} alt="Unmute" height={volumeIconHeight} width={volumeIconWidth} />
+              <Image
+                src={Muted}
+                alt="Unmute"
+                height={volumeIconHeight}
+                width={volumeIconWidth}
+              />
             ) : (
-              <Image src={Unmuted} alt="Mute" height={volumeIconHeight} width={volumeIconWidth} />
+              <Image
+                src={Unmuted}
+                alt="Mute"
+                height={volumeIconHeight}
+                width={volumeIconWidth}
+              />
             )}
           </button>
         </div>
