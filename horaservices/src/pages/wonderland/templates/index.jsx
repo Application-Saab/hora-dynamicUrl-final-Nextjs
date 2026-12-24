@@ -15,6 +15,12 @@ import { safeGetItem, safeGetSessionItem, safeSetSessionItem } from "@/utils/saf
 // latest update (ya create) ka time
 const getTime = (t) => new Date(t.updatedAt || t.createdAt || 0).getTime();
 
+// "Baby Shower" aur "BabyShower" ko ek hi maano
+const categoryKey = (value) => {
+  const key = String(value || "").toLowerCase().replace(/\s+/g, "");
+  return key === "namingceremony" ? "namingcermony" : key; // constants wali spelling
+};
+
 const TemplatesPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -81,13 +87,25 @@ const TemplatesPage = () => {
     };
   }, []);
 
+  // fixed list + templates mein lagi nayi categories
+  const categories = useMemo(() => {
+    const map = new Map(INVITE_CATEGORIES.map((c) => [categoryKey(c), c]));
+    templates.forEach((t) => {
+      const name = t.category?.trim();
+      if (name && !t.isDisabled && !map.has(categoryKey(name))) {
+        map.set(categoryKey(name), name);
+      }
+    });
+    return [...map.values()];
+  }, [templates]);
+
   const filteredTemplates = useMemo(
     () =>
       templates
         .filter(
           (template) =>
-            template.category?.trim().toLowerCase() ===
-              activeCategory.toLowerCase().trim() && !template.isDisabled,
+            categoryKey(template.category) === categoryKey(activeCategory) &&
+            !template.isDisabled,
         )
         .sort((a, b) => getTime(b) - getTime(a)) // latest sabse upar
         // sirf "small" likha ho to small, baaki sab big
@@ -158,7 +176,7 @@ const TemplatesPage = () => {
       <h2 className="templates-title">Explore Themes</h2>
 
       <CategoryTabs
-        categories={INVITE_CATEGORIES}
+        categories={categories}
         selectedCategory={activeCategory}
         onSelectCategory={setActiveCategory}
       />
