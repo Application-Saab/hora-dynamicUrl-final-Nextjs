@@ -427,6 +427,7 @@ const bakeRotatedPhotos = async (container, scale = 2, savedDeg = 0) => {
       await baked.decode();
 
       const prevStyle = wrap.getAttribute("style");
+      if (wrap.dataset.tl) baked.dataset.tl = wrap.dataset.tl;
       wrap.after(baked);
       wrap.style.setProperty("display", "none", "important");
       restores.push(() => {
@@ -623,7 +624,29 @@ const stripBigBackgrounds = (doc, root) => {
 };
 
 // Sirf text / photo wali transparent PNG (video aur bg ke bina)
-const captureOverlay = async (node, outputWidth) => {
+// cssCode ke alag alag (show, hide) time. Server bhi isi order mein padhta hai.
+const readTimings = (css = "") => {
+  const map = new Map();
+  for (const m of css.matchAll(/--show-at:\s*([\d.]+);\s*--hide-at:\s*([\d.]+)/g)) {
+    const show = Number(m[1]) || 0;
+    const hide = Number(m[2]) || 0;
+    if (show || hide) map.set(`${show}_${hide}`, { show, hide });
+  }
+  return [...map.values()].sort((a, b) => a.show - b.show || a.hide - b.hide);
+};
+
+// har element par likho ki wo kis time group ka hai ("0" = hamesha dikhta hai)
+const tagTimings = (node, timings) => {
+  node.querySelectorAll(".invite-card > *").forEach((el) => {
+    const css = window.getComputedStyle(el);
+    const show = parseFloat(css.getPropertyValue("--show-at")) || 0;
+    const hide = parseFloat(css.getPropertyValue("--hide-at")) || 0;
+    el.dataset.tl = String(timings.findIndex((t) => t.show === show && t.hide === hide) + 1);
+  });
+};
+
+// only = null: saara text. only = "0", "1"...: sirf us time group ka text
+const captureOverlay = async (node, outputWidth, only = null) => {
   const layer = node.querySelector(".text-layer");
   if (!layer) return null;
 
@@ -637,6 +660,11 @@ const captureOverlay = async (node, outputWidth) => {
     ignoreElements: (el) =>
       el.classList?.contains("hide-in-download") || el.tagName === "VIDEO",
     onclone: (doc) => {
+      if (only !== null) {
+        doc.querySelectorAll(".invite-card [data-tl]").forEach((el) => {
+          if (el.dataset.tl !== only) el.style.setProperty("display", "none", "important");
+        });
+      }
       doc.querySelectorAll("video.bg-video").forEach((v) => v.remove());
       // container aur uske saare parents transparent
       let p = doc.querySelector(".template-container");
@@ -745,6 +773,46 @@ export const CURVE_FIX_CSS = `
 }
 `;
 
+/* ---------- VIDEO TEXT TIMING ---------- */
+const ATTR = "data-tb-hidden";
+const STYLE_ID = "tb-video-timing";
+
+// Video template: cssCode ke --show-at / --hide-at ke hisaab se text + edit border dikhata hai.
+function useVideoTextTiming(containerRef) {
+  useEffect(() => {
+    // Submit ke waqt body par "saved-mode" hota hai: tab sab text dikhta hai,
+    // isliye download / overlay capture mein koi text gayab nahi hota.
+    let style = document.getElementById(STYLE_ID);
+    if (!style) {
+      style = document.createElement("style");
+      style.id = STYLE_ID;
+      style.textContent = `body:not(.saved-mode) [${ATTR}] { visibility: hidden !important; }`;
+      document.head.appendChild(style);
+    }
+
+    let frame;
+    const tick = () => {
+      const root = containerRef.current;
+      const video = root?.querySelector("video.bg-video");
+
+      root?.querySelectorAll(".invite-card > *").forEach((node) => {
+        const css = window.getComputedStyle(node);
+        const show = parseFloat(css.getPropertyValue("--show-at")) || 0;
+        const hide = parseFloat(css.getPropertyValue("--hide-at")) || 0;
+        const t = video?.currentTime || 0;
+        // user abhi type kar raha hai to text mat chhupao
+        const editing = node.matches(".editing") || node.querySelector(".editing");
+        const hidden = Boolean(video) && !editing && (t < show || (hide > 0 && t >= hide));
+        node.toggleAttribute(ATTR, hidden);
+      });
+
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [containerRef]);
+}
+
 /* ---------- hook: poora logic yahan hai ---------- */
 export default function useDynamicTemplate() {
   const router = useRouter();
@@ -755,6 +823,7 @@ export default function useDynamicTemplate() {
   const fileInputRef = useRef(null);
   const afterCloseRef = useRef(null);
   const submitRef = useRef(false); // double click guard
+  useVideoTextTiming(templateRef); // video template: text + edit border apne time par
 
   const templateId = searchParams.get("templateId") || "";
   const eventId = searchParams.get("id");
@@ -1415,6 +1484,10 @@ export default function useDynamicTemplate() {
     const outH = even((outW * node.clientHeight) / Math.max(1, node.clientWidth));
     const renderScale = outW / Math.max(1, node.clientWidth);
 
+    // VIDEO TIMING: capture se pehle har element ka time group mark karo
+    const timings = hasVideo ? readTimings(templateMeta?.cssCode) : [];
+    if (timings.length) tagTimings(node, timings);
+
     // CURVE: curved text ko standalone SVG image bana do
     const restoreCurves = await bakeCurvedText(
       node,
@@ -1429,11 +1502,25 @@ export default function useDynamicTemplate() {
     const restorePhotos = await bakeObjectFit(node, renderScale);
 
     let blob = null;
-    let overlayBlob = null;
+    let overlayBlob = null; // saara text (local preview ke liye)
+    let serverOverlay = null; // server ke liye
+    let timed = null; // local preview ki timing
     try {
       if (hasVideo) {
         // Text layer usi resolution par jis par final video banegi
         overlayBlob = await captureOverlay(node, outW);
+        serverOverlay = overlayBlob;
+        if (timings.length) {
+          // ek ke peeche ek PNG: [hamesha wala text, time group 1, time group 2, ...]
+          const parts = [];
+          for (let i = 0; i <= timings.length; i++) {
+            const part = await captureOverlay(node, outW, String(i));
+            if (!part) throw new Error("Could not create invite video. Please try again.");
+            parts.push(part);
+          }
+          serverOverlay = new Blob(parts, { type: "image/png" });
+          timed = { parts, timings };
+        }
       }
       const restoreFrame = hasVideo ? await bakeVideoFrame(node) : () => {};
       try {
@@ -1468,7 +1555,7 @@ export default function useDynamicTemplate() {
       // VIDEO: server is overlay ko bg video ke upar jod ke MP4 banayega (background mein)
       form.append(
         "overlay",
-        new File([overlayBlob], `overlay_${eventId || "invite"}.png`, { type: "image/png" }),
+        new File([serverOverlay], `overlay_${eventId || "invite"}.png`, { type: "image/png" }),
       );
       form.append("templateId", templateId);
       form.append("videoWidth", String(outW));
@@ -1484,6 +1571,7 @@ export default function useDynamicTemplate() {
         await savePending(eventId, {
           oldUrl,
           overlay: overlayBlob,
+          timed,
           bgVideo: templateMeta.videoUrl,
           bgPosterBlob: await posterPromise, // video ki asli frame
           bgPoster: imageSrc || "", // fallback poster
