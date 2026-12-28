@@ -39,6 +39,7 @@ function MyApp({ Component, pageProps }) {
 
   const pathOnly = (router.asPath || "").split("?")[0];
   const hideWhatsApp =
+    pathOnly === "/scan" ||
     pathOnly === "/item-verification" ||
     pathOnly.startsWith("/item-verification/") ||
     pathOnly === "/weblink-gallery" ||

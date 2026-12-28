@@ -1,3 +1,4 @@
+import { generateId } from "@/utils/analytics";
 import { BASE_URL } from "@/utils/apiconstants";
 import axiosApi from "./axiosApi";
 import { safeSetItem } from "./safeStorage";
@@ -9,7 +10,7 @@ export function getVisitorId() {
 
   let id = localStorage.getItem(VISITOR_ID_KEY);
   if (!id) {
-    id = crypto.randomUUID();
+    id = generateId();
     safeSetItem(VISITOR_ID_KEY, id);
   }
   return id;

@@ -99,3 +99,5 @@ export const ASSIGN_USER_TO_TRACKINGS = "/api/event-dates/assign-user-history";
 export const TRACK_WHATSAPP_CLICKS = "/api/event-dates/user-city/click-count"
 export const SAVE_ERROR_LOGS = "/api/error-log"
 export const VISITOR_TRACKING = "/api/analytics/track-daily-visit"
+// Guest QR (/scan page): backend that serves /api/guest-qr/*. Override with NEXT_PUBLIC_GUEST_QR_API (e.g. http://localhost:9000 for local testing).
+export const GUEST_QR_API = process.env.NEXT_PUBLIC_GUEST_QR_API || "https://horaservices.com";

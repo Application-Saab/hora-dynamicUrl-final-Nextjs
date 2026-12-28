@@ -1,4 +1,5 @@
 "use client";
+import { generateId } from "@/utils/analytics";
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import cityNameToSlug from "@/utils/Citynametoslug.json";
@@ -81,7 +82,7 @@ const getOrCreateVisitorId = () => {
   if (typeof window === "undefined") return "";
   let visitorId = safeGetItem("VISITOR_ID");
   if (!visitorId) {
-    visitorId = crypto.randomUUID();
+    visitorId = generateId();
     safeSetItem("VISITOR_ID", visitorId);
   }
   return visitorId;

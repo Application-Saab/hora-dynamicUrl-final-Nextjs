@@ -1,9 +1,17 @@
 import { safeGetItem, safeSetItem } from "./safeStorage";
 
+// crypto.randomUUID exists only on HTTPS/localhost and newer browsers, so fall back when it is missing
+export function generateId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export function getVisitorId() {
   let id = safeGetItem("VISITOR_ID");
   if (!id) {
-    id = crypto.randomUUID();
+    id = generateId();
     safeSetItem("VISITOR_ID", id);
   }
   return id;
