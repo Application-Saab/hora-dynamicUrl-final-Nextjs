@@ -42,8 +42,8 @@ const VenueFoodCard = ({ item, onView }) => {
     <div
       className="vfc-card"
       onClick={() => {
-        trackViewMenu("card");
-        onView(item);
+        packageItems?.length > 0 &&trackViewMenu("card");
+        packageItems?.length > 0 && onView(item);
       }}
     >
       <div className="vfc-row">
@@ -60,11 +60,17 @@ const VenueFoodCard = ({ item, onView }) => {
           <div className="vfc-body">
             <div className="vfc-titleRow">
               <h3 className="vfc-title">{item.title}</h3>
-              {hasVeg && !hasNonVeg ? (
-                <Image src={VegIcon} alt="Veg" height={15} width={15} />
-              ) : (
-                <Image src={NonVegIcon} alt="Non-Veg" height={15} width={15} />
-              )}
+              {packageItems?.length > 0 &&
+                (hasVeg && !hasNonVeg ? (
+                  <Image src={VegIcon} alt="Veg" height={15} width={15} />
+                ) : (
+                  <Image
+                    src={NonVegIcon}
+                    alt="Non-Veg"
+                    height={15}
+                    width={15}
+                  />
+                ))}
             </div>
 
             {item.subTitle && <p className="vfc-subtitle">{item.subTitle}</p>}
@@ -86,10 +92,11 @@ const VenueFoodCard = ({ item, onView }) => {
               </span>
               <span className="vfc-plusTax"> Plus Taxes</span>
             </div>
+            {packageItems?.length <= 0 && <div style={{margin: "5px 0"}}></div>}
           </div>
 
           {/* FOOTER — CTA */}
-          <div className="vfc-footer">
+          {packageItems?.length > 0 && <div className="vfc-footer">
             <button
               className="vfc-cta"
               onClick={(e) => {
@@ -101,7 +108,7 @@ const VenueFoodCard = ({ item, onView }) => {
               View Menu
               <Image height={14} width={8} alt="arrow" src={arrowImage} />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

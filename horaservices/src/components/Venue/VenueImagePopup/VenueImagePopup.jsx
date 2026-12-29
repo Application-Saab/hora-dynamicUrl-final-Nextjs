@@ -308,6 +308,14 @@ const ThumbItem = memo(function ThumbItem({ item, index, isActive, onSelect }) {
           playsInline
           tabIndex={-1}
         />
+      ) : video && poster ? (
+        <video
+          src={`${item?.postUrl || item?.originalUrl}#t=0.1`}
+          preload="metadata"
+          muted
+          playsInline
+          tabIndex={-1}
+        />
       ) : (
         <img
           src={fallback}
@@ -488,98 +496,108 @@ const VenueImagePopup = ({
 
   if (selectedIndex === null || !images[selectedIndex]) return null;
 
-return (
-  <div
-    className="venue-img-pop-overlay"
-    onClick={() => setSelectedIndex(null)}
-    role="dialog"
-    aria-modal="true"
-    style={{ zIndex: 10000 }}
-  >
-    <div className="venue-img-pop-content" onClick={(e) => e.stopPropagation()}>
-      <div className="venue-img-pop-header">
-        <div className="venue-img-pop-header-left">
-          <button
-            className="venue-img-pop-back-pill"
-            onClick={onClose}
-            aria-label="Close"
-          >
-            <span className="venue-img-pop-back-circle">
-              <Image src={ArrowImg} alt="Back" width={16} height={16} />
-            </span>
-            <span className="venue-img-pop-index">
-              {`${imageNumber} / ${images.length}`}
-            </span>
-          </button>
+  return (
+    <div
+      className="venue-img-pop-overlay"
+      onClick={() => setSelectedIndex(null)}
+      role="dialog"
+      aria-modal="true"
+      style={{ zIndex: 10000 }}
+    >
+      <div
+        className="venue-img-pop-content"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="venue-img-pop-header">
+          <div className="venue-img-pop-header-left">
+            <button
+              className="venue-img-pop-back-pill"
+              onClick={onClose}
+              aria-label="Close"
+            >
+              <span className="venue-img-pop-back-circle">
+                <Image src={ArrowImg} alt="Back" width={16} height={16} />
+              </span>
+              <span className="venue-img-pop-index">
+                {`${imageNumber} / ${images.length}`}
+              </span>
+            </button>
+          </div>
+
+          {renderActions && renderActions(images[selectedIndex], selectedIndex)}
         </div>
 
-        {renderActions && renderActions(images[selectedIndex], selectedIndex)}
-      </div>
+        <div className="venue-img-pop-slider-wrapper">
+          <Slider
+            {...sliderSettings}
+            ref={slickRef}
+            initialSlide={selectedIndex}
+            key="eventwall-slider"
+          >
+            {images.map((item, idx) => {
+              const isVisible = Math.abs(idx - selectedIndex) <= 1;
 
-      <div className="venue-img-pop-slider-wrapper">
-        <Slider
-          {...sliderSettings}
-          ref={slickRef}
-          initialSlide={selectedIndex}
-          key="eventwall-slider"
-        >
-          {images.map((item, idx) => {
-            const isVisible = Math.abs(idx - selectedIndex) <= 1;
+              if (!isVisible) {
+                return <div key={idx} />;
+              }
 
-            if (!isVisible) {
-              return <div key={idx} />;
-            }
+              const isVideo = item.type === "video";
 
-            const isVideo = item.type === "video";
+              return (
+                <div key={item._id || idx} className="venue-img-pop-slide-item">
+                  {isVideo ? (
+                    <video
+                      src={
+                        isEventWall
+                          ? item?.postUrl
+                          : item.originalUrl || item?.postUrl
+                      }
+                      controls
+                      playsInline
+                      muted={false}
+                      preload="metadata"
+                      style={{
+                        maxHeight: "100%",
+                        maxWidth: "100%",
+                        width: "100%",
+                        objectFit: "contain",
+                        background: "#000",
+                      }}
+                    />
+                  ) : (
+                    <ZoomableImage
+                      src={
+                        isEventWall
+                          ? item?.postWebpUrl || item?.postUrl
+                          : item?.thumbnailImageUrl ||
+                            item.originalUrl ||
+                            item?.postWebpUrl ||
+                            item?.postUrl
+                      }
+                      alt={`Media ${idx + 1}`}
+                      active={idx === selectedIndex}
+                      onZoomChange={handleZoomChange}
+                      onZoomIn={onZoomIn}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </Slider>
+        </div>
 
-            return (
-              <div key={item._id || idx} className="venue-img-pop-slide-item">
-                {isVideo ? (
-                  <video
-                    src={isEventWall ? item?.postUrl : item.originalUrl}
-                    controls
-                    playsInline
-                    muted={false}
-                    preload="metadata"
-                    style={{
-                      maxHeight: "100%",
-                      maxWidth: "100%",
-                      width: "100%",
-                      objectFit: "contain",
-                      background: "#000",
-                    }}
-                  />
-                ) : (
-                  <ZoomableImage
-                    src={
-                      isEventWall
-                        ? item?.postWebpUrl || item?.postUrl
-                          : item?.thumbnailImageUrl || item.originalUrl
-                    }
-                    alt={`Media ${idx + 1}`}
-                    active={idx === selectedIndex}
-                    onZoomChange={handleZoomChange}
-                    onZoomIn={onZoomIn}
-                  />
-                )}
-              </div>
-            );
-          })}
-        </Slider>
-      </div>
+        <ThumbnailStrip
+          images={images}
+          selectedIndex={selectedIndex}
+          onSelect={handleThumbSelect}
+        />
 
-      <ThumbnailStrip
-        images={images}
-        selectedIndex={selectedIndex}
-        onSelect={handleThumbSelect}
-      />
-
-      <div className="venue-img-pop-footer">
-        {renderFooter && renderFooter(images[selectedIndex], selectedIndex)}
+        <div className="venue-img-pop-footer">
+          {renderFooter && renderFooter(images[selectedIndex], selectedIndex)}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
 };
 
 export default VenueImagePopup;
