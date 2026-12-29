@@ -17,7 +17,7 @@ import downloadVector from "@/assets/downloadVector.svg";
 import shareVector from "@/assets/shareVector.svg";
 import deleteVector from "@/assets/deleteVector.svg";
 import whiteShareIcon from "@/assets/whiteShareIcon.svg";
-import VenueShareImgPopup from '../../../assets/share_venue_image_popup.svg'
+import VenueShareImgPopup from "../../../assets/share_venue_image_popup.svg";
 import unLike from "@/assets/unLike.svg";
 import like from "@/assets/like.svg";
 import {
@@ -581,18 +581,37 @@ const VenueWallSection = ({
     setSelectedIndex(null);
   }, []);
 
+  const VIDEO_EXTENSIONS = /\.(mp4|mov|webm|mkv|avi|m4v|3gp|ogg)$/i;
+
+  const getMediaType = (item) => {
+    console.log(
+      "%c [ item ]",
+      "font-size:13px; background:pink; color:#bf2c9f;",
+      item,
+    );
+    if (item?.type === "video" || item?.type === "image") {
+      return item.type;
+    }
+    const url = (item?.postUrl || item?.postWebpUrl || "").split(/[?#]/)[0];
+    return VIDEO_EXTENSIONS.test(url) ? "video" : "image";
+  };
+
   const visibleThumbnails = useMemo(() => {
     const normalize = (val) => (val || "").trim().toLowerCase();
 
-    if (!isActualMyPhotos) {
-      if (isEditing) {
-        return allImages;
-      }
+    // Add `type` ("image" | "video") based on URL extension
+    const imagesWithType = allImages.map((img) => ({
+      ...img,
+      type: getMediaType(img),
+    }));
+
+    if (!isActualMyPhotos && isEditing) {
+      return imagesWithType;
     }
 
     // Use myPhotoSearchResults for real-time search filtering
     if (isActualMyPhotos && myPhotoSearchResults.length > 0) {
-      return allImages.filter((img) =>
+      return imagesWithType.filter((img) =>
         myPhotoSearchResults.includes(img.postWebpKey),
       );
     }
@@ -600,30 +619,25 @@ const VenueWallSection = ({
     if (matchedKeys.length > 0 && (isMyPhotosTabActive || isSearchActive)) {
       const normalizedKeys = matchedKeys.map(normalize);
 
-      return allImages.filter((img) => {
+      return imagesWithType.filter((img) => {
         if (img.type !== "image") return false;
-
         return normalizedKeys.includes(normalize(img.postWebpKey));
       });
     }
 
-    if (matchedKeys.length > 0 && (isMyPhotosTabActive || isSearchActive)) {
-      return allImages.filter((img) => matchedKeys.includes(img.postWebpKey));
-    }
-
     if (isMyPhotosTabActive && myPhotosFolder) {
-      return allImages.filter((img) =>
+      return imagesWithType.filter((img) =>
         img.folderIds?.includes(myPhotosFolder._id),
       );
     }
 
     if (activeSubFolderId) {
-      return allImages.filter((img) =>
+      return imagesWithType.filter((img) =>
         img.folderIds?.includes(activeSubFolderId),
       );
     }
 
-    return allImages;
+    return imagesWithType;
   }, [
     allImages,
     matchedKeys,
@@ -637,13 +651,34 @@ const VenueWallSection = ({
     myPhotoSearchResults,
   ]);
 
+  console.log(
+    "%c [ visibleThumbnails ]",
+    "font-size:13px; background:pink; color:#bf2c9f;",
+    visibleThumbnails,
+  );
   const popupImages = useMemo(() => {
-    if (!activeSubFolderId) return allImages;
-
-    return allImages.filter((img) =>
-      img.folderIds?.includes(activeSubFolderId),
+    const imagesWithType = allImages.map((img) => ({
+      ...img,
+      type: getMediaType(img),
+    }));
+    if (!activeSubFolderId) return imagesWithType;
+    console.log(
+      "%c [ imagesWithType ]",
+      "font-size:13px; background:pink; color:#bf2c9f;",
+      imagesWithType,
     );
+
+    return imagesWithType?.filter((img) =>
+      img?.folderIds?.includes(activeSubFolderId),
+    );
+    // return []
   }, [allImages, activeSubFolderId]);
+
+  console.log(
+    "%c [ popupImages ]",
+    "font-size:13px; background:pink; color:#bf2c9f;",
+    popupImages,
+  );
 
   const downloadFile = async (url) => {
     const fileWithExt = url.split("/").pop();
@@ -1011,7 +1046,7 @@ const VenueWallSection = ({
               <ImageGrid
                 data={visibleThumbnails}
                 loading={false}
-                isEventWall={true}
+                isEventWall={false}
                 handleSelectImage={handleSelectImage}
                 handleImageClick={handleImageClick}
                 isEditing={isEditing}
@@ -1027,7 +1062,7 @@ const VenueWallSection = ({
                 selectedIndex={selectedIndex}
                 setSelectedIndex={setSelectedIndex}
                 onClose={closePopup}
-                isEventWall={true}
+                isEventWall={false}
                 renderActions={(currentImage, index) => (
                   <div style={{ position: "relative" }} ref={actionMenuRef}>
                     {/* OLD
@@ -1107,7 +1142,9 @@ const VenueWallSection = ({
                             height={16}
                           />
                         </span>
-                        <span style={{fontSize: "13px", fontWeight : "300"}}>Share</span>
+                        <span style={{ fontSize: "13px", fontWeight: "300" }}>
+                          Share
+                        </span>
                       </button>
                     </div>
                   );

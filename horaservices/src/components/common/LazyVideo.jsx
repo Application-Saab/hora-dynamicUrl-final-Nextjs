@@ -9,6 +9,7 @@ const LazyVideo = ({
   className,
   duration: initialDuration,
 }) => {
+  console.log('%c [ fullVideoSrc ]', 'font-size:13px; background:pink; color:#bf2c9f;', fullVideoSrc)
   const [isLoaded, setIsLoaded] = useState(false);
   const [duration, setDuration] = useState(null);
   
